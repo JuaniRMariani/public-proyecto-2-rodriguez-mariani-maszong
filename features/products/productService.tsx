@@ -17,7 +17,7 @@ export const getProducts = async() => {
     })
 }
 
-export const getProduct = async(id: Number) => {
+export const getProduct = async(id: number) => {
     return await prisma.Product.findUnique({
         where: { id },
     })
@@ -39,14 +39,14 @@ export const createProduct = async (newProduct: CreateProductInput) => {
     })
 }
 
-export const updateProduct = async (id: Number, ProductToUpdate: UpdateProductInput) => {
+export const updateProduct = async (id: number, ProductToUpdate: UpdateProductInput) => {
     return await prisma.Product.update({
         where: {id},
         ProductToUpdate,
     })
 }
 
-export const deleteProduct = async (id: Number) => {
+export const deleteProduct = async (id: number) => {
     return await prisma.Product.delete({
         where: {id},
     })

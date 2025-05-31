@@ -1,30 +1,18 @@
-import constants from "constants";
-import { Product } from "./productType";
+import { Product, CreateProductPayload } from "./productType";
 
 const PRODUCT_URL = "/api/products"
-
-interface CreateProductPayload {
-    name?: string
-    brand: string
-    category: string
-    price?: number
-    stock?: boolean
-    image?: string
-    description?: string
-    details?: string
-}
 
 export const fetchProductsApi = async(): Promise<Product[]> => {
     const response = await fetch(PRODUCT_URL)
     if(!response.ok)
-        throw new Error("Error when get all products")
+        throw new Error("Error when trying to fetch products")
     return response.json();
 }
 
 export const fetchProductApi = async(id: string): Promise<Product> => {
     const response = await fetch(PRODUCT_URL + "/" + {id})
     if(!response)
-        throw new Error("Error when trying to create an product")
+        throw new Error("Error when trying to fetch a product")
     return response.json();
 }
 
