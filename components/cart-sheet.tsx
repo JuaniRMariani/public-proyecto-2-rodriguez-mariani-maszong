@@ -1,0 +1,69 @@
+"use client"
+
+import { useContext } from "react"
+import { Plus, Minus } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Separator } from "@/components/ui/separator"
+import { CartContext } from "@/components/context/cart-context"
+
+export default function CartSheet() {
+  const { cartItems, updateQuantity, getTotalPrice } = useContext(CartContext)
+
+  return (
+    <SheetContent>
+      <SheetHeader>
+        <SheetTitle>Shopping Cart</SheetTitle>
+      </SheetHeader>
+      <div className="mt-6 space-y-4">
+        {cartItems.length === 0 ? (
+          <p className="text-gray-500 text-center py-8">Your cart is empty</p>
+        ) : (
+          <>
+            {cartItems.map((item) => (
+              <div key={item.id} className="flex items-center space-x-4 py-4 border-b">
+                <img
+                  src={item.image || "/placeholder.svg"}
+                  alt={item.name}
+                  className="w-16 h-16 object-cover rounded"
+                />
+                <div className="flex-1">
+                  <h4 className="font-medium text-sm">{item.name}</h4>
+                  <p className="text-green-600 font-semibold">${item.price}</p>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    className="h-8 w-8"
+                  >
+                    <Minus className="h-3 w-3" />
+                  </Button>
+                  <span className="w-8 text-center">{item.quantity}</span>
+                  <Button
+                    variant="outline"
+                    size="icon-sm"
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    className="h-8 w-8"
+                  >
+                    <Plus className="h-3 w-3" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+            <Separator />
+            <div className="space-y-4">
+              <div className="flex justify-between items-center font-semibold text-lg">
+                <span>Total: ${getTotalPrice().toFixed(2)}</span>
+              </div>
+              <Button className="w-full" size="lg" variant="default">
+                Checkout
+              </Button>
+            </div>
+          </>
+        )}
+      </div>
+    </SheetContent>
+  )
+}

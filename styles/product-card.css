@@ -1,0 +1,28 @@
+/* Additional custom styles for product cards */
+.product-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+.product-card-image {
+  overflow: hidden;
+}
+
+.product-card-image img {
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-card-image img {
+  transform: scale(1.05);
+}
+
+.product-price {
+  color: #10b981;
+  font-weight: 700;
+}
+
+/* These styles can be used with @apply in Tailwind if preferred */

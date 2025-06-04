@@ -1,103 +1,114 @@
-import Image from "next/image";
+"use client"
 
-export default function Home() {
+import { useContext } from "react"
+import Header from "@/components/nav/header"
+import HeroSection from "@/components/hero-section"
+import ProductGrid from "@/components/product-grid"
+import Footer from "@/components/nav/footer"
+import { CartProvider, CartContext } from "@/components/context/cart-context"
+import { AuthProvider, AuthContext } from "@/components/context/auth-context"
+
+interface Product {
+  id: number
+  name: string
+  price: number
+  image: string
+  category: string
+  description: string
+}
+
+interface CartItem extends Product {
+  quantity: number
+}
+
+// Sample product data
+const products = [
+  {
+    id: 1,
+    name: "Dynamic Climbing Rope 60m",
+    price: 189.99,
+    image: "https://images.unsplash.com/photo-1647897249565-bd723baf36cd?q=80&w=1935&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    category: "Ropes",
+    description: "High-quality dynamic rope for sport and trad climbing",
+  },
+  {
+    id: 2,
+    name: "Climbing Harness Pro",
+    price: 79.99,
+    image: "https://plus.unsplash.com/premium_photo-1683380297269-43aa239caaed?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    category: "Harnesses",
+    description: "Comfortable and durable climbing harness",
+  },
+  {
+    id: 3,
+    name: "Quickdraw Set (6 pack)",
+    price: 119.99,
+    image: "https://http2.mlstatic.com/D_NQ_NP_826571-MLA84207789715_042025-O.webp",
+    category: "Hardware",
+    description: "Professional quickdraw set for sport climbing",
+  },
+  {
+    id: 4,
+    name: "Climbing Helmet",
+    price: 89.99,
+    image: "https://images.unsplash.com/photo-1606231699039-3f4211407475?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    category: "Safety",
+    description: "Lightweight and ventilated climbing helmet",
+  },
+  {
+    id: 5,
+    name: "Chalk Bag & Belt",
+    price: 24.99,
+    image: "https://www.bfgcdn.com/1500_1500_90/335-0591-1211/ocun-lucky-belt-chalk-bag-bf.jpg",
+    category: "Accessories",
+    description: "Premium chalk bag with adjustable belt",
+  },
+  {
+    id: 6,
+    name: "Climbing Shoes",
+    price: 149.99,
+    image: "https://images.unsplash.com/photo-1691616791156-5f0bf26cd35c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    category: "Footwear",
+    description: "High-performance climbing shoes for all terrains",
+  },
+  {
+    id: 7,
+    name: "Belay Device",
+    price: 34.99,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_xexb5DGBFSywO2YvXQZuySTPKmafhpSERw&s",
+    category: "Hardware",
+    description: "Reliable belay device for safe climbing",
+  },
+  {
+    id: 8,
+    name: "Carabiner Set (12 pack)",
+    price: 89.99,
+    image: "https://media.takealot.com/covers_images/8d490e48b15e48b0a4e9f9a99c2910a8/s-pdpxl.file",
+    category: "Hardware",
+    description: "Assorted carabiner set for various climbing needs",
+  },
+]
+
+function ClimbingStore() {
+  const { addToCart, getTotalItems } = useContext(CartContext)
+  const { isLoggedIn, username, logout } = useContext(AuthContext)
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="min-h-screen bg-gray-50">
+      <Header cartItemCount={getTotalItems()} isLoggedIn={isLoggedIn} username={username} onLogout={logout} />
+      <HeroSection />
+      <ProductGrid products={products} onAddToCart={addToCart} />
+      <Footer />
     </div>
-  );
+  )
+}
+
+export default function ClimbingStorePage() {
+  return (
+    <AuthProvider>
+      <CartProvider>
+        <ClimbingStore />
+      </CartProvider>
+    </AuthProvider>
+  )
 }

@@ -1,0 +1,53 @@
+/* Theme variables and dark mode support */
+:root {
+  /* Brand colors */
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #0ea5e9;
+  --color-brand-accent: #8b5cf6;
+
+  /* UI colors */
+  --color-background: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #64748b;
+  --color-border: #e2e8f0;
+
+  /* Feedback colors */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+}
+
+/* Dark mode theme */
+.dark-mode {
+  --color-background: #0f172a;
+  --color-foreground: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-border: #334155;
+
+  /* Adjust brand colors for dark mode */
+  --color-brand-primary: #34d399;
+  --color-brand-secondary: #38bdf8;
+  --color-brand-accent: #a78bfa;
+
+  /* Adjust feedback colors for dark mode */
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
+  --color-info: #60a5fa;
+}
+
+/* CSS classes that use the theme variables */
+.bg-theme-primary {
+  background-color: var(--color-brand-primary);
+}
+
+.text-theme-primary {
+  color: var(--color-brand-primary);
+}
+
+.border-theme {
+  border-color: var(--color-border);
+}
+
+/* These can be used alongside Tailwind classes */
