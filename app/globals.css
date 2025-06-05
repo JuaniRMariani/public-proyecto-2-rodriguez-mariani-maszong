@@ -260,6 +260,10 @@
   .bg-primary {
     background-color: hsl(var(--primary));
   }
+  .hover\:bg-primary:hover {
+    background-color: hsl(var(--primary));
+  }
+
   .text-primary {
     color: hsl(var(--primary));
   }

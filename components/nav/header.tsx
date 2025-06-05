@@ -43,7 +43,7 @@ export default function Header({ cartItemCount, isLoggedIn, username, onLogout }
             {/* Enhanced Cart Button with special cart variant */}
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="cart" size="icon" className="relative group overflow-visible">
+                <Button variant={"cart"} size="icon" className="relative group overflow-visible">
                   <ShoppingCart className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
                   {cartItemCount > 0 && (
                     <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs animate-pulse hover:animate-none z-50">
