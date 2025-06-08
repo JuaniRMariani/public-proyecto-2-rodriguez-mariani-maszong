@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"; 
-import { getUsers, createUser } from "./userService"
-import { User } from "./userType"
-import { CreateUserInput } from "./userSchema";
+import { getUsers, createUser } from "./service"
+import { User } from "./types"
+import { CreateUserInput } from "./schema";
 
 export function userUser(){
     const [users, setUsers] = useState<User[]>([])

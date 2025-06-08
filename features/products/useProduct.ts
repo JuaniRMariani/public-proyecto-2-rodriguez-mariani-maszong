@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"; 
-import { Product, CreateProductPayload } from "./productType"
+import { Product, CreateProductPayload } from "./types"
 import { createProductApi, fetchProductsApi } from "./productApi";
 
 export function useProduct(){

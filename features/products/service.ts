@@ -1,4 +1,4 @@
-import { CreateProductInput, UpdateProductInput } from "./productSchema";
+import { CreateProductInput, UpdateProductInput } from "./schema";
 import { prisma } from "@/lib/prisma"
 
 export const getProducts = async() => {

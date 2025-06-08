@@ -224,7 +224,7 @@ mi-proyecto/
 ├── styles/                   # Estilos globales o por módulo
 ├── api/                      # Rutas API 
 │   └── users/
-│       ├── index.ts
+│       ├── route.ts
 │       └── [id].ts
 ├── public/                   # Archivos estáticos
 ├── next.config.js            # Configuración de Next.js

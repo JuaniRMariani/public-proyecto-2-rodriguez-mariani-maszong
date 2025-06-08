@@ -1,8 +1,8 @@
 import bcrypt from "bcryptjs";
-import { CreateUserInput, UpdateUserInput } from "./userSchema";
+import { CreateUserInput, UpdateUserInput } from "./schema";
 import { prisma } from "@/lib/prisma"
 
-export const getUsers = async() => {
+export const getAllUsers = async() => {
     return await prisma.user.findMany({
         select: {
             id: true,
@@ -13,7 +13,7 @@ export const getUsers = async() => {
     })
 }
 
-export const getUser = async(id: Number) => {
+export const getUserById = async(id: Number) => {
     return await prisma.user.findUnique({
         where: { id },
     })
