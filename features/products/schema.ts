@@ -5,7 +5,7 @@ export const createProductSchema = z.object({
     brand: z.string().min(1, "The brand has to be completed"),
     category: z.string().min(1, "The category has to be completed"),
     price: z.number().min(0, "The price must be a positive number"),
-    stock: z.number().min(0, "The stock must be a positive number").optional(),
+    stock: z.number().min(0, "The stock must be a positive number"),
     image: z.string().url("Invalid image URL").optional(),
     description: z.string().min(1).optional(),
     details: z.string().min(1).optional()

@@ -16,3 +16,15 @@ model User{
   password  String?
   provider  String?
 }
+
+model Product {
+  id          String  @id @default(uuid())
+  name        String?
+  brand       String?
+  category    String?
+  price       Float
+  stock       Int
+  image       String?
+  description String?
+  details     String?
+}

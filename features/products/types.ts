@@ -15,7 +15,7 @@ export interface CreateProductPayload {
     brand: string
     category: string
     price?: number
-    stock?: boolean
+    stock?: number
     image?: string
     description?: string
     details?: string
