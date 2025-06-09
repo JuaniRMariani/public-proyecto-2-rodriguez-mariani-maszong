@@ -1,8 +1,10 @@
+'use server'
+
 import { CreateProductInput, UpdateProductInput } from "./schema";
 import { prisma } from "@/lib/prisma"
 
 export const getProducts = async() => {
-    return await prisma.Product.findMany({
+    return await prisma.product.findMany({
         select: {
             id: true,
             name: true,
@@ -17,15 +19,15 @@ export const getProducts = async() => {
     })
 }
 
-export const getProduct = async(id: number) => {
-    return await prisma.Product.findUnique({
+export const getProduct = async(id: string) => {
+    return await prisma.product.findUnique({
         where: { id },
     })
 }
 
 export const createProduct = async (newProduct: CreateProductInput) => {
 
-    return await prisma.Product.create({
+    return await prisma.product.create({
         data:{
             name: newProduct.name,
             brand: newProduct.brand,
@@ -39,15 +41,15 @@ export const createProduct = async (newProduct: CreateProductInput) => {
     })
 }
 
-export const updateProduct = async (id: number, ProductToUpdate: UpdateProductInput) => {
-    return await prisma.Product.update({
+export const updateProduct = async (id: string, ProductToUpdate: UpdateProductInput) => {
+    return await prisma.product.update({
         where: {id},
-        ProductToUpdate,
+        data: ProductToUpdate,
     })
 }
 
-export const deleteProduct = async (id: number) => {
-    return await prisma.Product.delete({
+export const deleteProduct = async (id: string) => {
+    return await prisma.product.delete({
         where: {id},
     })
 }

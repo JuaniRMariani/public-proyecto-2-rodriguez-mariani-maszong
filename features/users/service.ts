@@ -1,3 +1,5 @@
+"use server"
+
 import bcrypt from "bcryptjs";
 import { CreateUserInput, UpdateUserInput } from "./schema";
 import { prisma } from "@/lib/prisma"
@@ -13,7 +15,7 @@ export const getAllUsers = async() => {
     })
 }
 
-export const getUserById = async(id: Number) => {
+export const getUserById = async(id: string) => {
     return await prisma.user.findUnique({
         where: { id },
     })
@@ -31,14 +33,14 @@ export const createUser = async (newUser: CreateUserInput) => {
     })
 }
 
-export const updateUser = async (id: Number, userToUpdate: UpdateUserInput) => {
+export const updateUser = async (id: string, userToUpdate: UpdateUserInput) => {
     return await prisma.user.update({
         where: {id},
-        userToUpdate,
+        data: userToUpdate,
     })
 }
 
-export const deleteUser = async (id: Number) => {
+export const deleteUser = async (id: string) => {
     return await prisma.user.delete({
         where: {id},
     })

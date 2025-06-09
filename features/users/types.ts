@@ -1,8 +1,12 @@
 export interface User  {
     id: string
-    name?: string
+    name: string | null
     email: string
-    password?: string
-    provider?: string
+    provider: string | null
 }
 
+export interface CreateUserPayload {
+    name: string
+    email: string
+    password: string
+}
