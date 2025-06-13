@@ -7,8 +7,8 @@ export const createProductSchema = z.object({
     price: z.number().min(0, "The price must be a positive number"),
     stock: z.number().min(0, "The stock must be a positive number"),
     image: z.string().url("Invalid image URL").optional(),
-    description: z.string().min(1).optional(),
-    details: z.string().min(1).optional()
+    description: z.string().optional(),
+    details: z.string().optional()
 })
 
 export type CreateProductInput = z.infer<typeof createProductSchema>

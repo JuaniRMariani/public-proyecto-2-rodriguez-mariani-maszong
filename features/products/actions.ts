@@ -34,7 +34,7 @@ export async function updateProduct(id: string, productData: UpdateProductInput)
     
 }
 
-export async function deleteProductController (id: string) {
+export async function deleteProduct (id: string) {
     const productDeleted = await productService.deleteProduct(id);
     if(!productDeleted){
         throw new ValidationError("Error when delete a Product", 400);

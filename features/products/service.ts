@@ -41,10 +41,10 @@ export const createProduct = async (newProduct: CreateProductInput) => {
     })
 }
 
-export const updateProduct = async (id: string, ProductToUpdate: UpdateProductInput) => {
+export const updateProduct = async (id: string, productToUpdate: UpdateProductInput) => {
     return await prisma.product.update({
         where: {id},
-        data: ProductToUpdate,
+        data: productToUpdate,
     })
 }
 

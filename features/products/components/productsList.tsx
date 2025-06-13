@@ -24,7 +24,7 @@ const ProductsList = ({ products }: ProductsListProps) => {
                     <br />
                     {product.stock}
                     <br />
-                    {product.image && <img src={product.image} alt={product.name} style={{ width: '100px', height: '100px' }} />}
+                    {product.image && <img src={product.image} alt={product.name || ''} style={{ width: '100px', height: '100px' }} />}
                     <br />
                     {product.description}
                     <br />
