@@ -1,12 +1,21 @@
-export interface User  {
+export interface UserDTO  {
     id: string
-    name: string | null
-    email: string
+    username: string 
+    fullname: string | null
     provider: string | null
+    role: string
 }
 
 export interface CreateUserPayload {
-    name: string
-    email: string
+    username: string
+    fullname: string | null
     password: string
+    role: string
+}
+
+
+export enum EnumUser {
+    User = 'user',
+    Admin = 'admin',
+    includes = "includes"
 }

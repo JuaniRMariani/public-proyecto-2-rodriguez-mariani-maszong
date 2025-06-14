@@ -1,5 +1,5 @@
 import { Product } from "../products/types";
-import { User } from "../users/types";
+import { UserDTO } from "../users/types";
 
 export interface CartItem {
     product: Product;
@@ -9,7 +9,7 @@ export interface CartItem {
 export interface Order  {
     id: string
     code: string
-    user: User
+    user: UserDTO
     createdAt: string
     products: CartItem[]
     totalPrice: number

@@ -1,9 +1,9 @@
 "use client"
 
-import { User } from "../types";
+import { UserDTO } from "../types";
 
 interface UsersListProps {
-    users: User[]
+    users: UserDTO[]
 }
 
 const UsersList = ({ users }: UsersListProps) => {

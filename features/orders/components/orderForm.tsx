@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { CartItem, CreateOrderPayload } from "../types"
 import { createOrder } from "../actions";
-import { User } from "@/features/users/types";
+import { UserDTO } from "@/features/users/types";
 import { Product } from "@/features/products/types";
 
-const user: User = {
+const user: UserDTO = {
     id: "4fe7b48d-7934-4e1a-b348-d1f079f5eb56",
     name: "pepas",
     email: "pepa@gmail.com",

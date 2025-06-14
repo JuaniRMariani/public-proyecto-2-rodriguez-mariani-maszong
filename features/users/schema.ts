@@ -1,16 +1,37 @@
-import { z } from "zod"
+import z from "zod"
+import { EnumUser } from "./types"
 
 export const createUserSchema = z.object({
-    name: z.string().min(1, "The name has to ve completed"),
-    email: z.string().email("Invalid email"),
-    password: z.string().min(6, "The password must have at least 6 characters")
+    username: z
+            .string()
+            .min(3, "Username must be at least 3 characters long ")
+            .max(20, "Username can not be longer than 20 characters")
+            .regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores."),
+    password: z
+            .string().min(6, "Password must be at least 6 characters"),
+    fullname:z
+            .string()
+            .optional()
+            .max(45, "Name can not be longer than 20 characters")
+            .regex(/^[a-zA-Z0-9_]+$/, "Name can only contain letters, numbers, and underscores."),
+    role: z.string().optional().default(EnumUser.User).refine(
+        (value: EnumUser) => Object.values(EnumUser).includes(value as EnumUser)),
 })
 
 export type CreateUserInput = z.infer<typeof createUserSchema>
 
 export const updateUserSchema = z.object({
-    name: z.string().min(1).optional(),
-    email: z.string().email().optional(),
+    username: z
+            .string()
+            .optional()
+            .min(3, "Username must be at least 3 characters long ")
+            .max(20, "Username can not be longer than 20 characters")
+            .regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores."),
+    fullname:z
+            .string()
+            .optional()
+            .max(45, "Name can not be longer than 20 characters")
+            .regex(/^[a-zA-Z0-9_]+$/, "Name can only contain letters, numbers, and underscores."),
     password: z.string().min(6).optional()
 })
 

@@ -222,7 +222,7 @@ mi-proyecto/
 ├── lib/                      # Funciones generales (fetchers, helpers)
 ├── constants/                # Valores constantes (enums, roles, rutas)
 ├── styles/                   # Estilos globales o por módulo
-├── api/                      # Rutas API 
+├── api/                      # Rutas API (solamente para autenticacion)
 │   └── users/
 │       ├── route.ts
 │       └── [id].ts

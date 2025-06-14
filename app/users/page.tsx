@@ -1,9 +1,9 @@
 import { getAllUsers } from "@/features/users/actions";
 import UserList from "@/features/users/components/usersList";
-import { User } from "@/features/users/types";
+import { UserDTO } from "@/features/users/types";
 
 export default async function usersPage(){
-    const users: User[] = await getAllUsers();
+    const users: UserDTO[] = await getAllUsers();
 
     return (
         <div>

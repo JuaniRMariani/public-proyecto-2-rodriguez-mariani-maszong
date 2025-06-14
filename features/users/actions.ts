@@ -3,10 +3,11 @@
 import * as userService from "./service"
 import { createUserSchema, updateUserSchema } from "./schema";
 import { ValidationError } from "@/lib/errors";
-import { CreateUserPayload } from "./types";
+import { CreateUserPayload, UserDTO } from "./types";
 
 export async function getAllUsers ()  {
-    return await userService.getAllUsers();
+    const allUsers =  await userService.getAllUsers();
+    return allUsersToDTO(allUsers);
 }
 
 export async function getUser (id: string) {
@@ -14,16 +15,18 @@ export async function getUser (id: string) {
     if(!user){
         throw new ValidationError("Invalid user", 400);
     }
-    return user;
+    return userToDTO(user);
 }
 
 export async function createUser (userData: CreateUserPayload){
     const requestToUserSchema = createUserSchema.safeParse(userData)
-    console.log("requestToUserSchema", JSON.stringify(requestToUserSchema))
     if (!requestToUserSchema.success) {
         throw new ValidationError("Error when creating new User", 400);
     }
-    return await userService.createUser(requestToUserSchema.data);
+    const newUser = await userService.createUser(requestToUserSchema.data);
+
+    return userToDTO(newUser);
+
 }
 
 export async function updateUser (id: string, userData: any) {
@@ -31,7 +34,9 @@ export async function updateUser (id: string, userData: any) {
     if(!requestToUserSchema.success){
         throw new ValidationError("Error when updating new User", 400);
     }
-    return await userService.updateUser(id, requestToUserSchema.data);
+    const updatedUser =  await userService.updateUser(id, requestToUserSchema.data);
+
+    return userToDTO(updatedUser);
 }
 
 export async function deleteUser (id: string) {
@@ -39,5 +44,20 @@ export async function deleteUser (id: string) {
     if(!userDeleted){
         throw new ValidationError("Error when deleting new User", 400);
     }
-    return userDeleted;
+
+    return userToDTO(userDeleted);
+}
+
+function userToDTO(userData: any): UserDTO {
+    return {
+        id: userData.id,
+        username: userData.username, 
+        fullname: userData.fullname,
+        provider: userData.provider,
+        role: userData.role
+    };
+}
+
+function allUsersToDTO(allUsers: any[]): UserDTO[] {
+    return allUsers.map(userToDTO);
 }

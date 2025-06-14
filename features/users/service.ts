@@ -3,16 +3,10 @@
 import bcrypt from "bcryptjs";
 import { CreateUserInput, UpdateUserInput } from "./schema";
 import { prisma } from "@/lib/prisma"
+import { EnumUser } from "./types";
 
 export const getAllUsers = async() => {
-    return await prisma.user.findMany({
-        select: {
-            id: true,
-            name: true,
-            email: true,
-            provider: true
-        }
-    })
+    return await prisma.user.findMany();
 }
 
 export const getUserById = async(id: string) => {
@@ -23,12 +17,15 @@ export const getUserById = async(id: string) => {
 
 export const createUser = async (newUser: CreateUserInput) => {
     const hashedPassword = await bcrypt.hash(newUser.password, 11)
+    const userRole = newUser.role && Object.values(EnumUser).includes(newUser.role) ? newUser.role : 'user'
 
     return await prisma.user.create({
         data:{
-            name: newUser.name,
-            email: newUser.email,
+            username: newUser.username,
+            fullname: newUser.fullname,
             password: hashedPassword,
+            role: userRole,
+            provider: newUser.provider,
         }
     })
 }
