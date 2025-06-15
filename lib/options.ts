@@ -4,6 +4,7 @@ import CredentialsProvider from "next-auth/providers/credentials"
 import { NextAuthOptions } from "next-auth"
 import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/prisma"
+import Google from "next-auth/providers/google"
 
 export const options: NextAuthOptions = {
     adapter: PrismaAdapter(prisma),
@@ -22,16 +23,46 @@ export const options: NextAuthOptions = {
                 }
             },
         }),
+        Google({
+            clientId: process.env.GOOGLE_CLIENT_ID as string,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+        }),
     ],
     session: {
         strategy: "jwt",
         maxAge: 60 * 60,
     },
     callbacks: {
-        async session({ session, user }: { session: any; user: any }) {
-            session.user.role = user.role;
+        async signIn({ account, profile }) {
+            if (account && account.provider === "google" && profile && profile.email) {
+                const existingUser = await prisma.user.findUnique({
+                    where: { email: profile.email },
+                });
+                if (!existingUser) {
+                    await prisma.user.create({
+                        data: {
+                            email: profile.email,
+                            fullname: profile.name, // Mapea "name" a "fullname"
+                            provider: "google",
+                            role: "user",
+                        },
+                    });
+                }
+            }
+            return true;
+        },
+        async session({ session, token }) {
+            if (session.user) {
+                session.user.role = typeof token.role === "string" ? token.role : null;
+            }
             return session;
-        }
+        },
+        async jwt({ token, user }) {
+            if (user) {
+                token.role = user.role;
+            }
+            return token;
+        },
     },
     secret: process.env.NEXTAUTH_SECRET,
 }

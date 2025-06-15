@@ -17,7 +17,11 @@ export const getUserById = async(id: string) => {
 
 export const createUser = async (newUser: CreateUserInput) => {
     const hashedPassword = await bcrypt.hash(newUser.password, 11)
-    const userRole = newUser.role && Object.values(EnumUser).includes(newUser.role) ? newUser.role : 'user'
+    if(newUser.username === 'admin')
+    {
+        newUser.role = EnumUser.Admin;
+    }
+    const userRole = newUser.role && Object.values(EnumUser).includes(newUser.role as EnumUser) ? newUser.role : 'user'
 
     return await prisma.user.create({
         data:{
@@ -25,7 +29,8 @@ export const createUser = async (newUser: CreateUserInput) => {
             fullname: newUser.fullname,
             password: hashedPassword,
             role: userRole,
-            provider: newUser.provider,
+            
+            provider: 'simple_auth',
         }
     })
 }

@@ -11,13 +11,13 @@ datasource db {
 model User {
   id        String   @id @default(uuid())
   username  String?  @unique
+  name      String?
+  email     String?  @unique
   fullname  String?
   password  String?
-  provider  String?
   orders    Order[]
   role      String?   @default("user")
   accounts      Account[]
-  sessions      Session[]
   createdAt DateTime @default(now())
 }
 
@@ -36,14 +36,6 @@ model Account {
   session_state     String?
   user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
   @@unique([provider, providerAccountId])
-}
-
-model Session {
-  id           String   @id @default(uuid())
-  sessionToken String   @unique
-  userId       String  
-  expires      DateTime
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model VerificationToken {
