@@ -1,17 +1,18 @@
 "use client"
 
 import { useContext } from "react"
-import { Plus, Minus } from "lucide-react"
+import { Plus, Minus, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 import { CartContext } from "@/components/context/cart-context"
+import Link from "next/link"
 
 export default function CartSheet() {
-  const { cartItems, updateQuantity, getTotalPrice } = useContext(CartContext)
+  const { cartItems, updateQuantity, getTotalPrice, clearCart } = useContext(CartContext)
 
   return (
-    <SheetContent>
+    <SheetContent className="bg-white">
       <SheetHeader>
         <SheetTitle>Shopping Cart</SheetTitle>
       </SheetHeader>
@@ -49,17 +50,32 @@ export default function CartSheet() {
                   >
                     <Plus className="h-3 w-3" />
                   </Button>
+                  <Button
+                    variant="destructive"
+                    size="icon-sm"
+                    onClick={() => updateQuantity(item.id, 0)}
+                    className="h-8 w-8"
+                  >
+                    <X className="h-3 w-3" />
+                  </Button>
                 </div>
               </div>
             ))}
-            <Separator />
+            <Separator/>
             <div className="space-y-4">
               <div className="flex justify-between items-center font-semibold text-lg">
                 <span>Total: ${getTotalPrice().toFixed(2)}</span>
               </div>
-              <Button className="w-full" size="lg" variant="default">
-                Checkout
-              </Button>
+              <div className="flex space-y-2">
+                <Link href="/orders/checkout" className="w-full">
+                  <Button className="w-full" size="lg" variant="default">
+                    Checkout
+                  </Button>
+                </Link>
+                <Button className="sm" size="lg" variant="outline" onClick={clearCart}>
+                  Clear Cart
+                </Button>
+              </div>
             </div>
           </>
         )}

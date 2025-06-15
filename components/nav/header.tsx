@@ -14,6 +14,9 @@ import {
   Package,
   Settings,
   LogOut,
+  MountainSnow,
+  Pickaxe,
+  Grid,
 } from "lucide-react"
 import {
   NavigationMenu,
@@ -24,6 +27,7 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
 import Link from "next/link"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetTrigger } from "@/components/ui/sheet"
@@ -43,47 +47,69 @@ import { useState } from "react"
 
 const categories = [
     {
+      title: "Climbing",
+      icon: Mountain,
+      items: [
+        { name: "Ropes", href: "/climbing/ropes" },
+        { name: "Quickdraws", href: "/climbing/quickdraws" },
+        { name: "Climbing Shoes", href: "/climbing/shoes" },
+        { name: "Helmets", href: "/climbing/helmets" },
+      ],
+    },
+    {
       title: "Camping",
       icon: Tent,
       items: [
-        { name: "Carpas", href: "/camping/carpas" },
-        { name: "Bolsas de Dormir", href: "/camping/bolsas-dormir" },
-        { name: "Muebles de Camping", href: "/camping/muebles" },
-        { name: "Cocina", href: "/camping/cocina" },
+        { name: "Tents", href: "/camping/tents" },
+        { name: "Sleeping bags", href: "/camping/sleeping-bags" },
+        { name: "Stoves and fuels", href: "/camping/stoves-and-fuels" },
+        { name: "Tools", href: "/camping/tools" },
       ],
     },
     {
-      title: "Trekking",
+      title: "Hiking",
       icon: Backpack,
       items: [
-        { name: "Mochilas", href: "/trekking/mochilas" },
-        { name: "Botas", href: "/trekking/botas" },
-        { name: "Bastones", href: "/trekking/bastones" },
-        { name: "Navegación", href: "/trekking/navegacion" },
+        { name: "Backpakcs", href: "/hiking/backpacks" },
+        { name: "Footwear", href: "/hiking/footwear" },
+        { name: "Hiking Pole", href: "/hiking/hiking-pole" },
+        { name: "Tools", href: "/hiking/tools" },
       ],
     },
     {
-      title: "Indumentaria",
+      title: "Alpinism",
+      icon: MountainSnow,
+      items: [
+        { name: "Insulated jackets", href: "/alpinism/insulated-jackets" },
+        { name: "Ice Axes", href: "/alpinism/ice-axes" },
+        { name: "Accesories", href: "/alpinism/accesories" },
+        { name: "Tools", href: "/alpinism/tools" },
+      ],
+    },
+    {
+      title: "Clothing",
       icon: Shirt,
       items: [
-        { name: "Camperas", href: "/indumentaria/camperas" },
-        { name: "Primera Capa", href: "/indumentaria/primera-capa" },
-        { name: "Pantalones", href: "/indumentaria/pantalones" },
-        { name: "Accesorios", href: "/indumentaria/accesorios" },
+        { name: "Jackets", href: "/clothing/jackets" },
+        { name: "Pants", href: "/clothing/pants" },
+        { name: "Footwear", href: "/clothing/footwear" },
+        { name: "Accesories", href: "/clothing/accesories" },
       ],
     },
-    {
-      title: "Calzado",
-      icon: Boot,
+{
+      title: "Other",
+      icon: Grid,
       items: [
-        { name: "Botas de Trekking", href: "/calzado/botas-trekking" },
-        { name: "Trail Running", href: "/calzado/trail-running" },
-        { name: "Sandalias", href: "/calzado/sandalias" },
-        { name: "Medias", href: "/calzado/medias" },
+        { name: "Yoga", href: "/yoga" },
+        { name: "Cicling", href: "/cicling" },
+        { name: "Water Sports", href: "/water-sports" },
+        { name: "Running", href: "/running" },
       ],
     },
   ]
 interface HeaderProps {
+  searchTerm: string
+  setSearchTerm: (term: string) => void
   cartItemCount: number
   isLoggedIn: boolean
   username: string
@@ -92,7 +118,7 @@ interface HeaderProps {
 
 
 
-export default function Header({ cartItemCount, isLoggedIn, username, onLogout }: HeaderProps) {
+export default function Header({ searchTerm, setSearchTerm, cartItemCount, isLoggedIn, username, onLogout }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
@@ -124,7 +150,13 @@ export default function Header({ cartItemCount, isLoggedIn, username, onLogout }
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
-            <Mountain className="h-8 w-8 text-primary" />
+          <Image
+            src="/carabiner_icon.svg"
+            alt="ClimbGear Logo"
+            width={40}
+            height={40}
+            className="h-8 w-8 sm:h-10 sm:w-10"
+          />
             <span className="text-xl font-bold hidden sm:block">ClimbGear</span>
           </Link>
 
@@ -132,7 +164,12 @@ export default function Header({ cartItemCount, isLoggedIn, username, onLogout }
           <div className="hidden md:flex flex-1 max-w-md mx-6">
             <div className="relative w-full">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input type="search" placeholder="Buscar productos..." className="pl-10 pr-4 w-full" />
+              <Input  
+                  type="search" 
+                  placeholder="Search products..." 
+                  className="pl-10 pr-4 w-full" 
+                  value={searchTerm} 
+                  onChange={(e) => setSearchTerm(e.target.value)}/>
             </div>
           </div>
 
