@@ -209,7 +209,11 @@ Utilizamos este gestor debido a que es mas eficiente, rapido y a diferencia de n
 mi-proyecto/
 ├── app/                      # App Router (si usás Next 13+)
 │   └── users/
-│       └── page.tsx
+│   │   └── page.tsx
+│   ├── api/                      # Rutas API 
+│       └── users/
+│           ├── index.ts
+│           └── [id].ts
 │
 ├── features/                 # Módulos por funcionalidad
 │   └── users/
