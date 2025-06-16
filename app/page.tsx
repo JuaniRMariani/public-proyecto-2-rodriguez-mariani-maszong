@@ -10,8 +10,7 @@ import { AuthProvider, AuthContext } from "@/components/context/auth-context"
 import { Product } from "@/features/products/types"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
-import { set } from "zod"
-import { time } from "console"
+import SearchBar from "@/components/SearchBar"
 
 interface CartItem{
   product: Product
@@ -157,6 +156,7 @@ function ClimbingStore() {
         </DialogContent>
       </Dialog>
       <HeroSection />
+      <SearchBar onSearch={setSearchTerm} placeholder="Search for climb gear..." />
       <ProductGrid products={filteredProducts} onAddToCart={addToCart} onModify={handleModify} onDelete={setProductToDelete}/>
       <Footer />
     </div>

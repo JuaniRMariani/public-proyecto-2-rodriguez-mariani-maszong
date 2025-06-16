@@ -10,7 +10,9 @@ const user: UserDTO = {
     id: "4fe7b48d-7934-4e1a-b348-d1f079f5eb56",
     name: "pepas",
     email: "pepa@gmail.com",
-    provider: ""
+    provider: "",
+    username: "",
+    role: ""
 };
 
 interface OrderFormProps {

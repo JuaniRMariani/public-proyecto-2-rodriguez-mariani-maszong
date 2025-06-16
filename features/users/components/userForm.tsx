@@ -21,6 +21,7 @@ const UserForm = ({ onSuccess }: UserFormProps) =>{
                 name: name,
                 password: password,
                 email: email,
+                username: ""
             }
             await createUser(userData)
             if(onSuccess)

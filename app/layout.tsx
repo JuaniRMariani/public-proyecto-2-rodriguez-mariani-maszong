@@ -1,13 +1,14 @@
-import "./globals.css"
-import type React from "react"
-import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import "./globals.css";
+import type React from "react";
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { ClientSessionProvider } from "@/components/ClientSessionProvider"; // Ajusta la ruta
 
 const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-inter",
-})
+});
 
 export const metadata: Metadata = {
   title: "ClimbGear - Premium Climbing Equipment",
@@ -57,12 +58,12 @@ export const metadata: Metadata = {
     google: "your-google-verification-code",
     yandex: "your-yandex-verification-code",
   },
-}
+};
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
@@ -75,10 +76,8 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
-        <div className="relative flex min-h-screen flex-col">
-          <div className="flex-1">{children}</div>
-        </div>
+        <ClientSessionProvider>{children}</ClientSessionProvider>
       </body>
     </html>
-  )
+  );
 }

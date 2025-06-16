@@ -26,11 +26,11 @@ export const createUser = async (newUser: CreateUserInput) => {
     return await prisma.user.create({
         data:{
             username: newUser.username,
-            fullname: newUser.fullname,
+            name: newUser.name,
+            email: newUser.email || null,
             password: hashedPassword,
             role: userRole,
-            
-            provider: 'simple_auth',
+            provider: newUser.provider || 'credentials',
         }
     })
 }

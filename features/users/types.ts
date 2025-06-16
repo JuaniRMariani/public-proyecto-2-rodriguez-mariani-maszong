@@ -1,16 +1,19 @@
 export interface UserDTO  {
     id: string
     username: string 
-    fullname: string | null
+    name: string | null
+    email: string | null
     provider: string | null
     role: string
 }
 
 export interface CreateUserPayload {
     username: string
-    fullname: string | null
+    name: string | null
     password: string
-    role: string
+    email: string | null
+    provider?: string
+    role?: string
 }
 
 

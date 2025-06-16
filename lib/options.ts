@@ -34,21 +34,6 @@ export const options: NextAuthOptions = {
     },
     callbacks: {
         async signIn({ account, profile }) {
-            if (account && account.provider === "google" && profile && profile.email) {
-                const existingUser = await prisma.user.findUnique({
-                    where: { email: profile.email },
-                });
-                if (!existingUser) {
-                    await prisma.user.create({
-                        data: {
-                            email: profile.email,
-                            fullname: profile.name, // Mapea "name" a "fullname"
-                            provider: "google",
-                            role: "user",
-                        },
-                    });
-                }
-            }
             return true;
         },
         async session({ session, token }) {

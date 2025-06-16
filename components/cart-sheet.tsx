@@ -25,7 +25,7 @@ export default function CartSheet() {
               <div key={item.id} className="flex items-center space-x-4 py-4 border-b">
                 <img
                   src={item.image || "/placeholder.svg"}
-                  alt={item.name}
+                  alt={item.name ?? undefined}
                   className="w-16 h-16 object-cover rounded"
                 />
                 <div className="flex-1">

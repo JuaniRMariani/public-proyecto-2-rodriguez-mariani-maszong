@@ -11,13 +11,15 @@ datasource db {
 model User {
   id        String   @id @default(uuid())
   username  String?  @unique
-  name      String?
   email     String?  @unique
-  fullname  String?
+  name      String?
   password  String?
+  image     String?
+  emailVerified String?
+  provider  String?
   orders    Order[]
-  role      String?   @default("user")
-  accounts      Account[]
+  role      String?  @default("user")
+  accounts           Account[]
   createdAt DateTime @default(now())
 }
 

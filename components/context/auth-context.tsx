@@ -1,6 +1,7 @@
 "use client"
 
-import { createContext, useState, type ReactNode } from "react"
+import { signIn, signOut, useSession } from "next-auth/react"
+import { createContext, type ReactNode } from "react"
 
 interface AuthContextType {
   isLoggedIn: boolean
@@ -19,35 +20,42 @@ export const AuthContext = createContext<AuthContextType>({
 })
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isLoggedIn, setIsLoggedIn] = useState(false)
-  const [username, setUsername] = useState("")
+  const { data: session, status } = useSession();
+  const isLoggedIn = status === 'authenticated';
+  const username = session?.user?.name || '';
 
   const login = async (username: string, password: string) => {
-    // Simulate API call
-    return new Promise<boolean>((resolve) => {
-      setTimeout(() => {
-        setIsLoggedIn(true)
-        setUsername(username)
-        resolve(true)
-      }, 500)
-    })
-  }
+    try {
+      const result = await signIn('credentials', {
+        redirect: false,
+        username,
+        password,
+      });
+      return !!result?.ok;
+    } catch (error) {
+      console.error('Error en login:', error);
+      return false;
+    }
+  };
 
   const loginWithGoogle = async () => {
-    // Simulate Google login
-    return new Promise<boolean>((resolve) => {
-      setTimeout(() => {
-        setIsLoggedIn(true)
-        setUsername("Google User")
-        resolve(true)
-      }, 500)
-    })
-  }
+    try {
+      const result = await signIn('google', { redirect: false });
+      return !!result?.ok;
+    } catch (error) {
+      console.error('Error en login con Google:', error);
+      return false;
+    }
+  };
 
-  const logout = () => {
-    setIsLoggedIn(false)
-    setUsername("")
-  }
+  const logout = async () => {
+    try{
+      await signOut({ redirect: false });
+      console.error('Cerro sesion correctamente:');
+    }catch (error) {
+      console.error('Error en logout:', error);
+    }
+  };
 
   return (
     <AuthContext.Provider value={{ isLoggedIn, username, login, loginWithGoogle, logout }}>

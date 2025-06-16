@@ -9,11 +9,11 @@ export const createUserSchema = z.object({
             .regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores."),
     email: z.string().email("Invalid email address").optional(),
     password: z
-            .string().min(6, "Password must be at least 6 characters"),
-    fullname:z
+            .string().min(5, "Password must be at least 5 characters"),
+    name:z
             .string()
             .max(45, "Name can not be longer than 20 characters")
-            .regex(/^[a-zA-Z0-9_]+$/, "Name can only contain letters, numbers, and underscores.")
+            .regex(/^[a-zA-Z\s'-]+$/, "Name can only contain letters, spaces, hyphens, and apostrophes")
             .optional(),
     role: z.string().optional().default(EnumUser.User).refine(
         (value: string) => Object.values(EnumUser).includes(value as EnumUser)),
@@ -30,12 +30,14 @@ export const updateUserSchema = z.object({
             .regex(/^[a-zA-Z0-9_]+$/, "Username can only contain letters, numbers, and underscores.")
             .optional(),
     email: z.string().email("Invalid email address").optional(),
-    fullname:z
+    name:z
             .string()
             .max(45, "Name can not be longer than 20 characters")
             .regex(/^[a-zA-Z0-9_]+$/, "Name can only contain letters, numbers, and underscores.")
             .optional(),
-    password: z.string().min(6).optional(),
+    password: z.string().min(5, "Password must be at least 5 characters").optional(),
+    role: z.string().optional().default(EnumUser.User).refine(
+        (value: string) => Object.values(EnumUser).includes(value as EnumUser)),
     provider: z.string().optional(),
 })
 

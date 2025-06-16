@@ -20,6 +20,7 @@ export default function ProductGrid({ products, onAddToCart, onModify, onDelete 
             onAddToCart={onAddToCart}
             onModify={onModify}
             onDelete={onDelete}
+            key={product.id}
           />
         ))}
       </div>

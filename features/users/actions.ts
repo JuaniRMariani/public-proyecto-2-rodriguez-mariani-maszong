@@ -21,7 +21,7 @@ export async function getUser (id: string) {
 export async function createUser (userData: CreateUserPayload){
     const requestToUserSchema = createUserSchema.safeParse(userData)
     if (!requestToUserSchema.success) {
-        throw new ValidationError("Error when creating new User", 400);
+        throw new ValidationError(requestToUserSchema.error.message, 400);
     }
     const newUser = await userService.createUser(requestToUserSchema.data);
 
@@ -52,7 +52,8 @@ function userToDTO(userData: any): UserDTO {
     return {
         id: userData.id,
         username: userData.username, 
-        fullname: userData.fullname,
+        name: userData.fullname,
+        email: userData.email || null,
         provider: userData.provider,
         role: userData.role
     };
