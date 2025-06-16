@@ -1,15 +1,7 @@
 "use client"
 
 import { createContext, useState, type ReactNode } from "react"
-
-interface Product {
-  id: number
-  name: string
-  price: number
-  image: string
-  category: string
-  description: string
-}
+import { Product } from "@/features/products/types"
 
 interface CartItem extends Product {
   quantity: number
@@ -18,7 +10,7 @@ interface CartItem extends Product {
 interface CartContextType {
   cartItems: CartItem[]
   addToCart: (product: Product) => void
-  updateQuantity: (id: number, quantity: number) => void
+  updateQuantity: (id: string, quantity: number) => void
   getTotalPrice: () => number
   getTotalItems: () => number
   clearCart: () => void
@@ -46,7 +38,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  const updateQuantity = (id: number, quantity: number) => {
+  const updateQuantity = (id: string, quantity: number) => {
     if (quantity === 0) {
       setCartItems((prev) => prev.filter((item) => item.id !== id))
     } else {

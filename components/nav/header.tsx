@@ -15,7 +15,6 @@ import {
   Settings,
   LogOut,
   MountainSnow,
-  Pickaxe,
   Grid,
 } from "lucide-react"
 import {
@@ -175,7 +174,8 @@ export default function Header({ searchTerm, setSearchTerm, cartItemCount, isLog
 
           {/* Right Side Actions */}
           <div className="flex items-center space-x-2">
-            {/* Enhanced Cart Button with special cart variant */}
+
+            {/* Shopping Cart*/}
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant={"cart"} size="icon" className="relative group overflow-visible">
@@ -236,6 +236,25 @@ export default function Header({ searchTerm, setSearchTerm, cartItemCount, isLog
                 <LoginDialog />
               </Dialog>
             )}
+
+            {/* Mobile Menu Toggle */}
+            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              <span className="sr-only">Abrir menú</span>
+            </Button>
+          </div>
+        </div>
+
+        {/* Search Bar - Mobile */}
+        <div className="md:hidden pb-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input 
+                type="search" 
+                placeholder="Search products..." 
+                className="pl-10 pr-4" 
+                value={searchTerm} 
+            />
           </div>
         </div>
 
@@ -282,6 +301,46 @@ export default function Header({ searchTerm, setSearchTerm, cartItemCount, isLog
           </NavigationMenu>
         </div>
       </div>
+      
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden border-t bg-background">
+          <div className="container px-4 py-4">
+            <div className="grid gap-4">
+              {categories.map((category) => (
+                <div key={category.title} className="space-y-2">
+                  <div className="flex items-center space-x-2 font-medium">
+                    <category.icon className="h-4 w-4" />
+                    <span>{category.title}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 pl-6">
+                    {category.items.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="text-sm text-muted-foreground hover:text-foreground"
+                        onClick={() => setIsMenuOpen(false)}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              <Link
+                href="/ofertas"
+                className="flex items-center space-x-2 font-medium text-red-600"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                <span>Ofertas</span>
+                <Badge variant="destructive" className="text-xs">
+                  50% OFF
+                </Badge>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   )
 }
