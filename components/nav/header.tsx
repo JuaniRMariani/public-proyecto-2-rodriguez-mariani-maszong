@@ -38,7 +38,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useState } from "react"
+import { useContext, useState } from "react"
+import { AuthContext } from "../context/auth-context"
+import { CartContext } from "../context/cart-context"
 
 const categories = [
   {
@@ -103,23 +105,11 @@ const categories = [
   },
 ]
 
-interface HeaderProps {
-  searchTerm: string
-  setSearchTerm: (term: string) => void
-  cartItemCount: number
-  isLoggedIn: boolean
-  username: string
-  onLogout: () => void
-}
 
-export default function Header({
-  searchTerm,
-  setSearchTerm,
-  cartItemCount,
-  isLoggedIn,
-  username,
-  onLogout,
-}: HeaderProps) {
+
+export default function Header() {
+  const { getTotalItems } = useContext(CartContext)
+  const { isLoggedIn, username, logout } = useContext(AuthContext)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
@@ -172,9 +162,9 @@ export default function Header({
               <SheetTrigger asChild>
                 <Button variant="cart" size="icon" className="relative group overflow-visible">
                   <ShoppingCart className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
-                  {cartItemCount > 0 && (
+                  {getTotalItems() > 0 && (
                     <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs animate-pulse hover:animate-none z-[9999] pointer-events-none">
-                      {cartItemCount}
+                      {getTotalItems()}
                     </Badge>
                   )}
                 </Button>
@@ -215,7 +205,7 @@ export default function Header({
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      onClick={onLogout}
+                      onClick={logout}
                       className="transition-colors duration-200 hover:bg-destructive hover:text-destructive-foreground cursor-pointer"
                     >
                       <LogOut className="mr-2 h-4 w-4" />

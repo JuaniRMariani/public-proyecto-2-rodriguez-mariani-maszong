@@ -1,14 +1,14 @@
 import ProductCard from "@/components/product-card"
 import { Product } from "@/features/products/types"
+import { Link } from "lucide-react"
 
 interface ProductGridProps {
   products: Product[]
-  onAddToCart: (product: Product) => void
-  onModify: (id: string) => void
+  onAddToCart: (product: Product, quantity: number) => void
   onDelete: (product: Product) => void
 }
 
-export default function ProductGrid({ products, onAddToCart, onModify, onDelete }: ProductGridProps ) {
+export default function ProductGrid({ products, onAddToCart, onDelete }: ProductGridProps ) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -18,7 +18,6 @@ export default function ProductGrid({ products, onAddToCart, onModify, onDelete 
           <ProductCard
             product={product}
             onAddToCart={onAddToCart}
-            onModify={onModify}
             onDelete={onDelete}
             key={product.id}
           />

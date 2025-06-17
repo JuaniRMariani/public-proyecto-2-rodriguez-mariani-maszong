@@ -9,34 +9,35 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(uuid())
-  username  String?  @unique
-  email     String?  @unique
-  name      String?
-  password  String?
-  image     String?
+  id            String    @id @default(uuid())
+  username      String?   @unique
+  email         String?   @unique
+  name          String?
+  password      String?
+  image         String?
   emailVerified String?
-  provider  String?
-  orders    Order[]
-  role      String?  @default("user")
-  accounts           Account[]
-  createdAt DateTime @default(now())
+  provider      String?
+  role          String?   @default("user")
+  createdAt     DateTime  @default(now())
+  accounts      Account[]
+  orders        Order[]
 }
 
 model Account {
-  id                String   @id @default(uuid())
-  userId            String  
+  id                String  @id @default(uuid())
+  userId            String
   type              String
   provider          String
   providerAccountId String
-  refresh_token     String? @db.Text
-  access_token      String? @db.Text
+  refresh_token     String?
+  access_token      String?
   expires_at        Int?
   token_type        String?
   scope             String?
-  id_token          String? @db.Text
+  id_token          String?
   session_state     String?
   user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
   @@unique([provider, providerAccountId])
 }
 
@@ -44,11 +45,12 @@ model VerificationToken {
   identifier String
   token      String   @unique
   expires    DateTime
+
   @@unique([identifier, token])
 }
 
 model Product {
-  id          String         @id @default(uuid())
+  id          String             @id @default(uuid())
   name        String?
   brand       String?
   category    String?
@@ -61,24 +63,23 @@ model Product {
 }
 
 model Order {
-  id          String         @id @default(uuid())
-  code        String         @unique
-  user        User           @relation(fields: [userId], references: [id])
-  userId      String     
-  products    ProductsOnOrders[]
-  totalPrice  Float
-  status      String
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  id         String             @id @default(uuid())
+  code       String             @unique
+  userId     String
+  totalPrice Float
+  status     String
+  createdAt  DateTime           @default(now())
+  updatedAt  DateTime           @updatedAt
+  user       User               @relation(fields: [userId], references: [id])
+  products   ProductsOnOrders[]
 }
 
 model ProductsOnOrders {
-  order     Order   @relation(fields: [orderId], references: [id])
-  orderId   String  
-  product   Product @relation(fields: [productId], references: [id])
-  productId String  
+  orderId   String
+  productId String
   quantity  Int
-
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
 
   @@id([orderId, productId])
 }

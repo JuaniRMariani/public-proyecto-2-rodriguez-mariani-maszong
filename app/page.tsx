@@ -109,9 +109,8 @@ const products: Product[] = [
   },
 ]
 
-function ClimbingStore() {
-  const { addToCart, getTotalItems } = useContext(CartContext)
-  const { isLoggedIn, username, logout } = useContext(AuthContext)
+export default function ClimbingStore() {
+  const { addToCart } = useContext(CartContext)
   const [searchTerm, setSearchTerm] = useState('')
   const [productToDelete, setProductToDelete] = useState<Product | null>(null)
 
@@ -129,14 +128,8 @@ function ClimbingStore() {
     setProductToDelete(null)
   }
 
-  const handleModify = (id: string) => {
-    // Implement modify functionality here
-    console.log(`Modify product with id: ${id}`)
-  }
-
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header searchTerm={searchTerm} setSearchTerm={setSearchTerm} cartItemCount={getTotalItems()} isLoggedIn={isLoggedIn} username={username} onLogout={logout} />
       <Dialog open={!!productToDelete} onOpenChange={(open) => !open && setProductToDelete(null)}>
         <DialogContent>
           <DialogHeader>
@@ -157,18 +150,7 @@ function ClimbingStore() {
       </Dialog>
       <HeroSection />
       <SearchBar onSearch={setSearchTerm} placeholder="Search for climb gear..." />
-      <ProductGrid products={filteredProducts} onAddToCart={addToCart} onModify={handleModify} onDelete={setProductToDelete}/>
-      <Footer />
+      <ProductGrid products={filteredProducts} onAddToCart={addToCart} onDelete={setProductToDelete}/>
     </div>
-  )
-}
-
-export default function ClimbingStorePage() {
-  return (
-    <AuthProvider>
-      <CartProvider>
-        <ClimbingStore />
-      </CartProvider>
-    </AuthProvider>
   )
 }

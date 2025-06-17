@@ -3,6 +3,10 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ClientSessionProvider } from "@/components/ClientSessionProvider"; // Ajusta la ruta
+import { AuthProvider } from "@/components/context/auth-context";
+import { CartProvider } from "@/components/context/cart-context";
+import Footer from "@/components/nav/footer";
+import Header from "@/components/nav/header";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -65,6 +69,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+
   return (
     <html lang="en" className={`${inter.variable} antialiased`}>
       <head>
@@ -76,7 +81,17 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased">
-        <ClientSessionProvider>{children}</ClientSessionProvider>
+        <ClientSessionProvider>
+          <AuthProvider>
+            <CartProvider>
+              <Header />
+                <div className="relative flex min-h-screen flex-col">
+                  <div className="flex-1">{children}</div>
+                </div>
+              <Footer />
+            </CartProvider>
+          </AuthProvider>
+        </ClientSessionProvider>
       </body>
     </html>
   );

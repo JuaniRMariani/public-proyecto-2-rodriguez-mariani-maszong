@@ -1,0 +1,22 @@
+
+import { getProduct } from "@/features/products/actions";
+import ProductDetails from "@/components/product-details";
+import { Product } from "@/features/products/types";
+
+interface PageProps {
+  params: Promise<{
+    id: string;
+  }>;
+}
+
+export default async function ProductPage( {params}: PageProps ) {
+    
+    const {id} = await params;
+    const product: Product = await getProduct(id);
+    
+    return (
+        <div>
+            <ProductDetails product={product}/>
+        </div>
+    );
+}
