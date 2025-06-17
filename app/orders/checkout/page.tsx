@@ -1,4 +1,4 @@
-import OrderForm from "@/features/orders/components/orderForm";
+import CheckoutPage from "@/components/checkout";
 import { getAllProducts } from "@/features/products/actions";
 import { Product } from "@/features/products/types";
 
@@ -7,7 +7,7 @@ export default async function ProductPage(){
 
     return (
         <div>
-            <Checkout/>
+            <CheckoutPage/>
         </div>
     );
 }
