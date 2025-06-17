@@ -260,7 +260,7 @@ export default function ProductDetails( { product }: ProductDetailsProps) {
 
           {/* Add to Cart Button */}
           <div className="flex flex-col sm:flex-row gap-4 pt-4">
-            <Button className="flex-1" size="lg" onClick={() => addToCart(product, quantity)} disabled={product.stock <= 0}>
+            <Button className="flex-1" size="lg" onClick={() => addToCart({product: product, quantity: quantity})} disabled={product.stock <= 0}>
               <ShoppingCart className="mr-2 h-5 w-5" />
               Agregar al carrito
             </Button>

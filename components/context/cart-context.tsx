@@ -1,15 +1,11 @@
 "use client"
 
 import { createContext, useState, type ReactNode } from "react"
-import { Product } from "@/features/products/types"
-
-interface CartItem extends Product {
-  quantity: number
-}
+import { CartItem } from "@/features/orders/types"
 
 interface CartContextType {
   cartItems: CartItem[]
-  addToCart: (product: Product, quantity: number) => void
+  addToCart: (item: CartItem) => void
   updateQuantity: (id: string, quantity: number) => void
   getTotalPrice: () => number
   getTotalItems: () => number
@@ -28,26 +24,26 @@ export const CartContext = createContext<CartContextType>({
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([])
 
-  const addToCart = (product: Product, quantity: number) => {
+  const addToCart = (newItem: CartItem) => {
     setCartItems((prev) => {
-      const existingItem = prev.find((item) => item.id === product.id)
+      const existingItem = prev.find((item) => item.product.id === newItem.product.id)
       if (existingItem) {
-        return prev.map((item) => (item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item))
+        return prev.map((item) => (item.product.id === newItem.product.id ? { ...item, quantity: item.quantity + newItem.quantity } : item))
       }
-      return [...prev, { ...product, quantity: quantity }]
+      return [...prev, newItem]
     })
   }
 
   const updateQuantity = (id: string, quantity: number) => {
     if (quantity === 0) {
-      setCartItems((prev) => prev.filter((item) => item.id !== id))
+      setCartItems((prev) => prev.filter((item) => item.product.id !== id))
     } else {
-      setCartItems((prev) => prev.map((item) => (item.id === id ? { ...item, quantity } : item)))
+      setCartItems((prev) => prev.map((item) => (item.product.id === id ? { ...item, quantity } : item)))
     }
   }
 
   const getTotalPrice = () => {
-    return cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+    return cartItems.reduce((total, item) => total + item.product.price * item.quantity, 0)
   }
 
   const getTotalItems = () => {

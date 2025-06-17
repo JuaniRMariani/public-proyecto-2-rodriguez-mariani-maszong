@@ -22,21 +22,21 @@ export default function CartSheet() {
         ) : (
           <>
             {cartItems.map((item) => (
-              <div key={item.id} className="flex items-center space-x-4 py-4 border-b">
+              <div key={item.product.id} className="flex items-center space-x-4 py-4 border-b">
                 <img
-                  src={item.image || "/placeholder.svg"}
-                  alt={item.name ?? undefined}
+                  src={item.product.image || "/placeholder.svg"}
+                  alt={item.product.name ?? undefined}
                   className="w-16 h-16 object-cover rounded"
                 />
                 <div className="flex-1">
-                  <h4 className="font-medium text-sm">{item.name}</h4>
-                  <p className="text-green-600 font-semibold">${item.price}</p>
+                  <h4 className="font-medium text-sm">{item.product.name}</h4>
+                  <p className="text-green-600 font-semibold">${item.product.price}</p>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
                     className="h-8 w-8"
                   >
                     <Minus className="h-3 w-3" />
@@ -45,7 +45,7 @@ export default function CartSheet() {
                   <Button
                     variant="outline"
                     size="icon-sm"
-                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
                     className="h-8 w-8"
                   >
                     <Plus className="h-3 w-3" />
@@ -53,7 +53,7 @@ export default function CartSheet() {
                   <Button
                     variant="destructive"
                     size="icon-sm"
-                    onClick={() => updateQuantity(item.id, 0)}
+                    onClick={() => updateQuantity(item.product.id, 0)}
                     className="h-8 w-8"
                   >
                     <X className="h-3 w-3" />

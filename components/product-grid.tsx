@@ -1,10 +1,10 @@
 import ProductCard from "@/components/product-card"
+import { CartItem } from "@/features/orders/types"
 import { Product } from "@/features/products/types"
-import { Link } from "lucide-react"
 
 interface ProductGridProps {
   products: Product[]
-  onAddToCart: (product: Product, quantity: number) => void
+  onAddToCart: (item: CartItem) => void
   onDelete: (product: Product) => void
 }
 

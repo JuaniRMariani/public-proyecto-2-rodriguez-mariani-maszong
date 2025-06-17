@@ -5,10 +5,11 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge"
 import { Product } from "@/features/products/types"
 import { useRouter } from "next/navigation"
+import { CartItem } from "@/features/orders/types"
 
 interface ProductProps {
   product: Product
-  onAddToCart: (product: Product, quantity: number) => void
+  onAddToCart: (item: CartItem) => void
   onDelete: (product: Product) => void
 }
 
@@ -65,7 +66,7 @@ export default function ProductCard( { product, onAddToCart, onDelete }: Product
       <CardFooter className="p-4 pt-0">
         <Button
           className="w-full group"
-          onClick={(e) => {e.stopPropagation(); onAddToCart(product, 1)}}
+          onClick={(e) => {e.stopPropagation(); onAddToCart({product: product, quantity: 1})}}
           variant="default"
         >
           <span className="group-hover:scale-110 transition-transform duration-200">Add to Cart</span>
