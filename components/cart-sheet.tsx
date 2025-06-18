@@ -6,10 +6,22 @@ import { Button } from "@/components/ui/button"
 import { SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 import { CartContext } from "@/components/context/cart-context"
-import Link from "next/link"
+import { useRouter } from "next/navigation"
 
-export default function CartSheet() {
+interface CartSheetProps {
+  isOpen: boolean
+  onOpenChange: (open: boolean) => void
+}
+
+export default function CartSheet( {isOpen, onOpenChange}: CartSheetProps) {
   const { cartItems, updateQuantity, getTotalPrice, clearCart } = useContext(CartContext)
+  const router = useRouter()
+
+  const handleCheckout = () => {
+    if (isOpen)
+      onOpenChange(false)
+    router.push("/orders/checkout")
+  }
 
   return (
     <SheetContent className="bg-white">
@@ -67,11 +79,9 @@ export default function CartSheet() {
                 <span>Total: ${getTotalPrice().toFixed(2)}</span>
               </div>
               <div className="flex space-y-2">
-                <Link href="/orders/checkout" className="w-full">
-                  <Button className="w-full" size="lg" variant="default">
-                    Checkout
-                  </Button>
-                </Link>
+                <Button className="w-full" size="lg" variant="default" onClick={handleCheckout}>
+                  Checkout
+                </Button>
                 <Button className="sm" size="lg" variant="outline" onClick={clearCart}>
                   Clear Cart
                 </Button>

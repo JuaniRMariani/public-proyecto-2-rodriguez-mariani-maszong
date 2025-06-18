@@ -108,8 +108,9 @@ const categories = [
 
 
 export default function Header() {
-  const { getTotalItems } = useContext(CartContext)
-  const { isLoggedIn, username, logout } = useContext(AuthContext)
+  const { getTotalItems } = useContext(CartContext);
+  const { isLoggedIn, username, logout } = useContext(AuthContext);
+  const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
@@ -158,7 +159,7 @@ export default function Header() {
           {/* Right Side Actions */}
           <div className="flex items-center space-x-2">
             {/* Shopping Cart*/}
-            <Sheet>
+            <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
                 <Button variant="cart" size="icon" className="relative group overflow-visible">
                   <ShoppingCart className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
@@ -169,7 +170,7 @@ export default function Header() {
                   )}
                 </Button>
               </SheetTrigger>
-              <CartSheet />
+              <CartSheet isOpen={isOpen} onOpenChange={setIsOpen}/>
             </Sheet>
 
             {/* User Account */}
