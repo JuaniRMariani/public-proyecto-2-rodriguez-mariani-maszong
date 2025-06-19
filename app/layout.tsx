@@ -84,6 +84,7 @@ export default function RootLayout({
         <ClientSessionProvider>
           <AuthProvider>
             <CartProvider>
+              {/*If is admin page dont show the header */}
               <Header />
                 <div className="relative flex min-h-screen flex-col">
                   <div className="flex-1">{children}</div>

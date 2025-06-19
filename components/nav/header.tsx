@@ -199,10 +199,14 @@ export default function Header() {
                       <Heart className="mr-2 h-4 w-4" />
                       <span>My Wishlist</span>
                     </DropdownMenuItem>
+                    {username === "Admin User" && (               
                     <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Configuration</span>
+                      <Link href="/admin" className="flex items-center space-x-2">
+                        <Settings className="mr-2 h-4 w-4" />
+                        <span>Admin Section</span>
+                      </Link>
                     </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={logout}

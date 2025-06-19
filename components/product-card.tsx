@@ -35,27 +35,7 @@ export default function ProductCard( { product, onAddToCart, onDelete }: Product
           />
         </div>
       </CardHeader>
-      <CardContent className="p-4">
-        <button
-          onClick={(e) => {e.stopPropagation(); handleModify(product.id);}}
-          className="absolute top-2 right-10 w-6 h-6 flex items-center justify-center bg-green-500 text-white rounded-full hover:bg-green-700 transition duration-200 ease-in-out"
-          aria-label="Edit product"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-            <path d="M15.232 1.232a3 3 0 00-4.243 0L1.5 10.5V16h5.5l9.489-9.489a3 3 0 000-4.243zM3.5 14H2v-1.5L11.5 2l1.5 1.5L3.5 14z" />
-          </svg>
-        </button>
-      {onDelete && (
-        <button
-          onClick={(e) => {e.stopPropagation(); onDelete(product);}}
-          className="absolute top-2 right-2 w-6 h-6 flex items-center justify-center bg-red-500 text-white rounded-full hover:bg-red-700 transition duration-200 ease-in-out"
-          aria-label="Delete product"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m2 0H7" />
-          </svg>
-        </button>
-      )}
+      <CardContent className="p-4">      
         <Badge variant="secondary" className="mb-2 hover:scale-105 transition-transform duration-200">
           {product.category}
         </Badge>
