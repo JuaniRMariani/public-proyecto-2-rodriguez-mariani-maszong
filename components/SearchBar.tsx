@@ -5,12 +5,10 @@ import { Input } from "@/components/ui/input"
 
 interface SearchBarProps {
   onSearch?: (query: string) => void
-  placeholder?: string
 }
 
 export default function SearchBar({ 
   onSearch = () => {}, 
-  placeholder = "Search for climbing gear..." 
 }: SearchBarProps) {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -27,7 +25,7 @@ export default function SearchBar({
             <Input
               type="text"
               name="search"
-              placeholder={placeholder}
+              placeholder={"Search for climbing equipment..."}
               className="w-full pl-12 pr-4 py-3 text-lg border-2 border-gray-200 rounded-lg focus:border-green-500 focus:ring-2 focus:ring-green-200 transition-all duration-200"
               onChange={(e) => onSearch(e.target.value)}
             />

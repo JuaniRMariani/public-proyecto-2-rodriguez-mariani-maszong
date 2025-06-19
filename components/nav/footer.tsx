@@ -1,4 +1,4 @@
-import { Mountain } from "lucide-react"
+import Image from "next/image"
 
 export default function Footer() {
   return (
@@ -6,9 +6,17 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-2 mb-4">
-              <Mountain className="h-6 w-6 text-green-400" />
-              <h4 className="text-lg font-bold">ClimbGear</h4>
+            <div className="group flex items-center space-x-2 mb-4">
+              <Image
+                src="/carabiner_icon.svg"
+                alt="ClimbGear Logo"
+                width={40}
+                height={40}
+                className="h-8 w-8 sm:h-12 sm:w-12 transition-transform duration-200 group-hover:rotate-12"
+              />
+              <span className="text-2xl font-bold hidden sm:block hover:text-green-600 transition-colors duration-200">
+                ClimbGear
+              </span>
             </div>
             <p className="text-gray-400">Your trusted partner for climbing adventures.</p>
           </div>
