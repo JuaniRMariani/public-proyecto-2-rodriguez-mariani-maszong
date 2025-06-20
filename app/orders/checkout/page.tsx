@@ -1,7 +1,7 @@
 "use client"
 
 import { useContext, useEffect, useState, } from 'react'
-import { CartContext } from '@/components/context/cart-context'
+import { CartContext } from '@/context/cart-context'
 import PaymentBrick from '@/components/mp-payment-brick'
 import { createPreferenceId } from '@/features/checkout/mercadopago'
 import Link from 'next/link'

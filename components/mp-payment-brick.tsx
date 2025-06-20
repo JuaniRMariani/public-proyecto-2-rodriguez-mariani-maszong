@@ -5,6 +5,9 @@ import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
 import { useContext, useEffect } from 'react';
 import { useRouter } from "next/navigation";
 import { CartContext } from '@/context/cart-context';
+import { createOrder } from '@/features/orders/actions';
+import { CreateOrderPayload } from '@/features/orders/types';
+import { useSession } from 'next-auth/react';
 
 interface PaymentBrickProps {
     preferenceId: string;
@@ -12,7 +15,8 @@ interface PaymentBrickProps {
 }
 
 export default function PaymentBrick({ preferenceId, setIsRedirecting }: PaymentBrickProps) {
-    const { clearCart } = useContext(CartContext);
+    const { data } = useSession();
+    const { cartItems, clearCart, getTotalPrice } = useContext(CartContext);
     const router = useRouter();
 
     useEffect(() => {
@@ -35,29 +39,40 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
     };
 
     const onSubmit = async (param: any) => {
-        const result = await paymentAction(param);
-        console.log("Respuesta del pago brick.tsx:", JSON.stringify(result));
+        const paymentResult = await paymentAction(param);
+        console.log("DATA:", JSON.stringify(data));
+        try {
+            if (paymentResult.status === "approved") {
+                const orderData: CreateOrderPayload = {
+                    code: paymentResult.id.toString(),
+                    userId: data?.user?.id.toString() || "Unknown user",
+                    createdAt: new Date(),
+                    products: cartItems.map((item) => ({
+                        productId: item.product.id,
+                        quantity: item.quantity,
+                    })),
+                    totalPrice: getTotalPrice(),
+                    status: paymentResult.status,
+                };
 
-        if (result.status === "approved") {
-            router.push(`/orders/checkout/success?payment_id=${result.id}&status=${result.status}`);
-            clearCart();
-            createOrder(
-                {
-                    code: result.id,
-                    userId: result.userId,
-                    totalPrice: result.transactionAmount, // O el campo que corresponda al total
-                    status: result.status,
-                }
-            )
-        } else if (result.status === "pending") {
-            router.push(`/orders/checkout/pending?payment_id=${result.id}&status=${result.status}`);
-        } else if (result.status === "failure") {
-            router.push(`/orders/checkout/failure?payment_id=${result.id}&status=${result.status}`);
-        } else if (result.status === "redirecting") {
-            setIsRedirecting(true)
-        } else {
+                    const orderResult = createOrder(orderData);
+                    console.log("Orden creada:", orderResult);
+                    clearCart();
+                    router.push(`/orders/checkout/success?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
+                
+            } else if (paymentResult.status === "pending") {
+                router.push(`/orders/checkout/pending?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
+            } else if (paymentResult.status === "redirecting") {
+                setIsRedirecting(true)
+            } else if (paymentResult.status === "failure") {
+                router.push(`/orders/checkout/failure?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
+            } else {
+                router.push(`/orders/checkout/failure?error=Estado no manejado`);
+            }
+        } catch (error) {
+            console.error("Error al crear la orden:", error);
             router.push(`/orders/checkout/failure?error=Estado no manejado`);
-        }
+        }      
     };
 
     const onError = async (error: any) => {

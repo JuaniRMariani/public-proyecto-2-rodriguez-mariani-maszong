@@ -59,8 +59,8 @@ model Product {
   image       String?
   description String?
   details     String?
+  createdAt   DateTime           @default(now())
   orders      ProductsOnOrders[]
-  createdAt     DateTime  @default(now())
 }
 
 model Order {
