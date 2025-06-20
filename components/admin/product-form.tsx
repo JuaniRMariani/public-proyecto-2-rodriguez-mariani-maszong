@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Category } from "@/constants/category"
 
 interface ProductFormProps {
   product?: any
@@ -19,11 +20,13 @@ interface ProductFormProps {
 export default function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   const [formData, setFormData] = useState({
     name: product?.name || "",
-    price: product?.price || "",
+    brand: product?.brand || "",
     category: product?.category || "",
+    price: product?.price?.toString() || "",
     stock: product?.stock || "",
-    status: product?.status || "active",
+    image: product?.image || "",
     description: product?.description || "",
+    details: product?.details || "",
   })
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -62,12 +65,11 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                   <SelectValue placeholder="Select category" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="Ropes">Ropes</SelectItem>
-                  <SelectItem value="Harnesses">Harnesses</SelectItem>
-                  <SelectItem value="Hardware">Hardware</SelectItem>
-                  <SelectItem value="Safety">Safety</SelectItem>
-                  <SelectItem value="Accessories">Accessories</SelectItem>
-                  <SelectItem value="Footwear">Footwear</SelectItem>
+                  {Object.values(Category).map((category) => (
+                    <SelectItem key={category} value={category}>
+                      {category}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
             </div>
@@ -93,18 +95,30 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="status">Status</Label>
-              <Select value={formData.status} onValueChange={(value) => setFormData({ ...formData, status: value })}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="active">Active</SelectItem>
-                  <SelectItem value="inactive">Inactive</SelectItem>
-                  <SelectItem value="low_stock">Low Stock</SelectItem>
-                </SelectContent>
-              </Select>
+              <Label htmlFor="brand">Brand</Label>
+              <Input
+                id="brand"
+                value={formData.brand}
+                onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+              />
             </div>
+            <div className="space-y-2">
+              <Label htmlFor="image">Image URL</Label>
+              <Input
+                id="image"
+                value={formData.image}
+                onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+              />
+              </div>
+            <div className="space-y-2">
+              <Label htmlFor="details">Details</Label>
+              <Textarea
+                id="details"
+                value={formData.details}
+                onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                rows={3}
+              />
+              </div>              
           </div>
           <div className="space-y-2">
             <Label htmlFor="description">Description</Label>

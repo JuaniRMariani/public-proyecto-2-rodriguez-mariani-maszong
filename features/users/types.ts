@@ -1,3 +1,5 @@
+import { Order } from "../orders/types"
+
 export interface UserDTO  {
     id: string
     username: string 
@@ -5,6 +7,8 @@ export interface UserDTO  {
     email: string | null
     provider: string | null
     role: string
+    orders?: Order[]
+    createdAt: Date
 }
 
 export interface CreateUserPayload {
@@ -14,6 +18,17 @@ export interface CreateUserPayload {
     email: string | null
     provider?: string
     role?: string
+    orders?: Order[]
+}
+
+export interface UpdateUserPayload {
+    username?: string
+    name?: string | null
+    password?: string
+    email?: string | null
+    provider?: string
+    role?: string
+    orders?: Order[]
 }
 
 

@@ -4,21 +4,13 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Edit, Trash2 } from "lucide-react"
+import { Product } from "@/features/products/types"
 
-interface Product {
-  id: number
-  name: string
-  price: number
-  category: string
-  stock: number
-  status: string
-  createdAt: string
-}
 
 interface ProductsTableProps {
   products: Product[]
   onEdit: (product: Product) => void
-  onDelete: (id: number) => void
+  onDelete: (id: string) => void
 }
 
 export default function ProductsTable({ products, onEdit, onDelete }: ProductsTableProps) {
@@ -57,19 +49,11 @@ export default function ProductsTable({ products, onEdit, onDelete }: ProductsTa
                     <span className={product.stock < 10 ? "text-orange-600 font-medium" : ""}>{product.stock}</span>
                   </td>
                   <td className="py-3 px-4">
-                    <Badge
-                      variant={
-                        product.status === "active"
-                          ? "default"
-                          : product.status === "low_stock"
-                            ? "secondary"
-                            : "outline"
-                      }
-                    >
-                      {product.status.replace("_", " ")}
+                    <Badge variant={product.stock > 0 ? "default" : "destructive"}>
+                      {product.stock > 0 ? "In Stock" : "Out of Stock"}
                     </Badge>
-                  </td>
-                  <td className="py-3 px-4 text-sm text-muted-foreground">{product.createdAt}</td>
+                  </td>   
+                  <td className="py-3 px-4 text-sm text-muted-foreground">{product.createdAt.toLocaleDateString()}</td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2">
                       <Button variant="ghost" size="sm" onClick={() => onEdit(product)}>

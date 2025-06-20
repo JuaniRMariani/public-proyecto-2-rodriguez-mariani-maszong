@@ -3,17 +3,8 @@
 import { useState } from "react";
 import { CartItem, CreateOrderPayload } from "../types"
 import { createOrder } from "../actions";
-import { UserDTO } from "@/features/users/types";
 import { Product } from "@/features/products/types";
-
-const user: UserDTO = {
-    id: "4fe7b48d-7934-4e1a-b348-d1f079f5eb56",
-    name: "pepas",
-    email: "pepa@gmail.com",
-    provider: "",
-    username: "",
-    role: ""
-};
+import { useSession } from "next-auth/react";
 
 interface OrderFormProps {
     products: Product[];
@@ -25,6 +16,7 @@ const orderForm = ({ onSuccess, products }: OrderFormProps) => {
     const [totalPrice, setTotalPrice] = useState(0);
     const [status, setStatus] = useState("PENDING");
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
+    const {data: session} = useSession()
 
     const [selectedProductId, setSelectedProductId] = useState<string>("");
     const [quantity, setQuantity] = useState<number>(1);
@@ -53,7 +45,7 @@ const orderForm = ({ onSuccess, products }: OrderFormProps) => {
         e.preventDefault();
         try {
             const orderData: CreateOrderPayload = {
-                userId: user.id,
+                userId: session?.user.id || "",
                 code,
                 createdAt: new Date(),
                 products: cartItems.map(item => ({

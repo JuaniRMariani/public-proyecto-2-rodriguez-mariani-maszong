@@ -1,9 +1,9 @@
 'use server'
 
 import * as productService from "./service"
-import { createProductSchema, updateProductSchema, CreateProductInput, UpdateProductInput } from "./schema";
+import { createProductSchema, updateProductSchema } from "./schema";
 import { ValidationError } from "@/lib/errors";
-import { CreateProductPayload } from "./types";
+import { CreateProductPayload, UpdateProductPayload } from "./types";
 
 export async function getAllProducts () {
     return await productService.getProducts()
@@ -25,7 +25,7 @@ export async function createProduct (productData: CreateProductPayload) {
     return await productService.createProduct(requestToProductSchema.data);
 }
 
-export async function updateProduct(id: string, productData: UpdateProductInput) {
+export async function updateProduct(id: string, productData: UpdateProductPayload) {
     const requestToProductSchema = updateProductSchema.safeParse(productData);
     if(!requestToProductSchema.success){
         throw new ValidationError("Error when update a Product", 400);

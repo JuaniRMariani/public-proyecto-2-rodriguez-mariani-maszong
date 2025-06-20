@@ -5,8 +5,8 @@ import { Plus, Minus, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
-import { CartContext } from "@/components/context/cart-context"
 import { useRouter } from "next/navigation"
+import { CartContext } from "@/context/cart-context"
 
 interface CartSheetProps {
   isOpen: boolean

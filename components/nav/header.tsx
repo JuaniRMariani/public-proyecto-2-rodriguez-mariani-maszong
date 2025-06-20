@@ -26,7 +26,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetTrigger } from "@/components/ui/sheet"
-import { Dialog, DialogTrigger } from "@/components/ui/dialog"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import CartSheet from "@/components/cart-sheet"
 import LoginDialog from "@/components/login-dialog"
 import {
@@ -36,9 +36,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useContext, useState } from "react"
-import { AuthContext } from "../context/auth-context"
-import { CartContext } from "../context/cart-context"
+import { use, useContext, useEffect, useState } from "react"
+import { AuthContext } from "../../context/auth-context"
+import { CartContext } from "../../context/cart-context"
 
 const categories = [
   {
@@ -102,6 +102,9 @@ export default function Header() {
   const { isLoggedIn, username, logout } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -204,11 +207,15 @@ export default function Header() {
                     )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      onClick={logout}
+                      onClick={() => {
+                        setIsLoggingOut(true);
+                        logout();
+                        setIsLoggingOut(false);
+                      }}
                       className="transition-colors duration-200 hover:bg-destructive hover:text-destructive-foreground cursor-pointer"
                     >
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Logout</span>
+                      <LogOut className="mr-2 h-4 w-4" />                
+                      <span className="transition-all duration-200">Logout</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -220,8 +227,8 @@ export default function Header() {
                     <User className="h-4 w-4 mr-2 transition-transform duration-200 group-hover:scale-110" />
                     Login
                   </Button>
-                </DialogTrigger>
-                <LoginDialog />
+                </DialogTrigger>        
+                <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} />
               </Dialog>
             )}
 

@@ -1,7 +1,8 @@
 "use client"
 
 import { signIn, signOut, useSession } from "next-auth/react"
-import { createContext, type ReactNode } from "react"
+import { createContext, useState, type ReactNode } from "react"
+import { set } from "zod"
 
 interface AuthContextType {
   isLoggedIn: boolean
@@ -51,7 +52,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = async () => {
     try{
       await signOut({ redirect: false });
-      console.error('Cerro sesion correctamente:');
     }catch (error) {
       console.error('Error en logout:', error);
     }

@@ -4,10 +4,10 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ClientSessionProvider } from "@/components/ClientSessionProvider"; // Ajusta la ruta
-import { AuthProvider } from "@/components/context/auth-context";
-import { CartProvider } from "@/components/context/cart-context";
+import { AuthProvider } from "@/context/auth-context";
+import { CartProvider } from "@/context/cart-context";
 import Footer from "@/components/nav/footer";
-import Header from "@/components/nav/header";
+import LayoutWrapper from "@/components/LayoutWrapper";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -85,11 +85,7 @@ export default function RootLayout({
         <ClientSessionProvider>
           <AuthProvider>
             <CartProvider>
-              {/*If is admin page dont show the header */}
-              <Header />
-                <div className="relative flex min-h-screen flex-col">
-                  <div className="flex-1">{children}</div>
-                </div>
+              <LayoutWrapper>{children}</LayoutWrapper>
               <Footer />
             </CartProvider>
           </AuthProvider>

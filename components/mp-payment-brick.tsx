@@ -4,7 +4,7 @@ import { paymentAction } from '@/features/checkout/mercadopago';
 import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
 import { useContext, useEffect } from 'react';
 import { useRouter } from "next/navigation";
-import { CartContext } from './context/cart-context';
+import { CartContext } from '@/context/cart-context';
 
 interface PaymentBrickProps {
     preferenceId: string;
@@ -40,7 +40,15 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
 
         if (result.status === "approved") {
             router.push(`/orders/checkout/success?payment_id=${result.id}&status=${result.status}`);
-            clearCart()
+            clearCart();
+            createOrder(
+                {
+                    code: result.id,
+                    userId: result.userId,
+                    totalPrice: result.transactionAmount, // O el campo que corresponda al total
+                    status: result.status,
+                }
+            )
         } else if (result.status === "pending") {
             router.push(`/orders/checkout/pending?payment_id=${result.id}&status=${result.status}`);
         } else if (result.status === "failure") {

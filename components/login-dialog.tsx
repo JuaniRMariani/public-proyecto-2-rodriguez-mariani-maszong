@@ -8,8 +8,9 @@ import { DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { set } from "zod"
 
-export default function LoginDialog() {
+export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLoggingIn: (isLoggingIn: boolean) => void; isLoggingIn: boolean }) {
   const [isOpen, setIsOpen] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -34,6 +35,7 @@ export default function LoginDialog() {
   }
 
   const handleGoogleLogin = () => {
+    setIsLoggingIn(true);
     signIn("google", { callbackUrl: "/" });
     setIsOpen(false);
   }
@@ -52,7 +54,7 @@ export default function LoginDialog() {
           <Label htmlFor="password">Password</Label>
           <Input id="password" type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </div>
-        <Button type="submit" className="w-full">
+        <Button type="submit" className="w-full"  onClick={() => setIsLoggingIn(true)}>         
           Login
         </Button>
       </form>
@@ -80,8 +82,16 @@ export default function LoginDialog() {
             fill="#EA4335"
           />
         </svg>
-        Continue with Google
+        {isLoggingIn ? "Redirecting..." : "Continue with Google"}
       </Button>
+      { isLoggingIn && (
+        <div className="text-center text-sm text-black mt-4">
+          Logging in...
+        </div>                
+      )}                      
+      <div className="text-center text-sm text-black mt-4">
+        Don't have an account? <a href="/register" className="text-blue-500 hover:underline">Register</a>
+      </div>
     </DialogContent>
   )
 }
