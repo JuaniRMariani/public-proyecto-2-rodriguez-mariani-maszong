@@ -14,7 +14,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
 import { ChevronRight, Minus, Plus, ShoppingCart, Star, Heart, Share2, Truck, ArrowLeft } from "lucide-react"
-import { CartContext } from "@/components/context/cart-context"
+import { CartContext } from "@/context/cart-context"
 import { Product } from "../features/products/types"
 
 interface ProductDetailsProps {

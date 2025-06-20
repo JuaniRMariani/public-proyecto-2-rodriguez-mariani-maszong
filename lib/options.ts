@@ -36,16 +36,17 @@ export const options: NextAuthOptions = {
         async signIn({ account, profile }) {
             return true;
         },
-        async session({ session, token, user }) {
+        async session({ session, token }) {
             if (session.user) {
                 session.user.role = typeof token.role === "string" ? token.role : null;
-                session.user.id = user.id; 
+                session.user.id = typeof token.id === "string" ? token.id : "";
             }
             return session;
         },
         async jwt({ token, user }) {
             if (user) {
                 token.role = user.role;
+                token.id = user.id;
             }
             return token;
         },

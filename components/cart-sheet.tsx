@@ -5,7 +5,7 @@ import { Plus, Minus, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
-import { CartContext } from "@/components/context/cart-context"
+import { CartContext } from "@/context/cart-context"
 import Link from "next/link"
 
 export default function CartSheet() {

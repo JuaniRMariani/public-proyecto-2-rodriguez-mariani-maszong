@@ -3,8 +3,8 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ClientSessionProvider } from "@/components/ClientSessionProvider"; // Ajusta la ruta
-import { AuthProvider } from "@/components/context/auth-context";
-import { CartProvider } from "@/components/context/cart-context";
+import { AuthProvider } from "@/context/auth-context";
+import { CartProvider } from "@/context/cart-context";
 import Footer from "@/components/nav/footer";
 import LayoutWrapper from "@/components/LayoutWrapper";
 

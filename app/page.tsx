@@ -3,7 +3,7 @@
 import { useContext, useEffect, useState } from "react"
 import HeroSection from "@/components/hero-section"
 import ProductGrid from "@/components/product-grid"
-import { CartContext } from "@/components/context/cart-context"
+import { CartContext } from "@/context/cart-context"
 import { Product } from "@/features/products/types"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
