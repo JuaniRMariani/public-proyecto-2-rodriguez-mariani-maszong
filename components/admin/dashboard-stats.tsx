@@ -11,9 +11,10 @@ interface DashboardStatsProps {
 }
 
 export default function DashboardStats({ users, products, orders }: DashboardStatsProps) {
-  const totalRevenue = orders.reduce((sum, order) => sum + order.total, 0)
-  const lowStockProducts = products.filter((p) => p.status === "low_stock")
-  const activeUsers = users.filter((u) => u.status === "active")
+  const totalRevenue = orders.reduce((total, order) => total + order.total, 0)
+  const orderLastMonth = orders.filter((o) => o.createdAt > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000))
+  const lowStockProducts = products.filter((p) => p.status === "low_stock"  || p.stock < 10)
+  const lastWeekUsers = users.filter((u) => u.createdAt > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
 
   return (
     <div className="space-y-6">
@@ -26,7 +27,9 @@ export default function DashboardStats({ users, products, orders }: DashboardSta
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{users.length}</div>
-            <p className="text-xs text-muted-foreground">{activeUsers.length} active users</p>
+              <p className="text-xs text-muted-foreground">
+              {lastWeekUsers.length} new users this week
+              </p>
           </CardContent>
         </Card>
 
@@ -49,7 +52,7 @@ export default function DashboardStats({ users, products, orders }: DashboardSta
           <CardContent>
             <div className="text-2xl font-bold">{orders.length}</div>
             <p className="text-xs text-muted-foreground">
-              {orders.filter((o) => o.status === "processing").length} processing
+              {orderLastMonth.length} orders in the last month
             </p>
           </CardContent>
         </Card>

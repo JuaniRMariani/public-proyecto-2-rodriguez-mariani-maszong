@@ -4,21 +4,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Edit, Trash2, Mail } from "lucide-react"
-
-interface User {
-  id: number
-  name: string
-  email: string
-  role: string
-  status: string
-  createdAt: string
-  orders: number
-}
+import { UserDTO } from "@/features/users/types"
 
 interface UsersTableProps {
-  users: User[]
-  onEdit: (user: User) => void
-  onDelete: (id: number) => void
+  users: UserDTO[]
+  onEdit: (user: UserDTO) => void
+  onDelete: (id: string) => void
 }
 
 export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps) {
@@ -35,7 +26,6 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
                 <th className="text-left py-3 px-4 font-medium">User</th>
                 <th className="text-left py-3 px-4 font-medium">Email</th>
                 <th className="text-left py-3 px-4 font-medium">Role</th>
-                <th className="text-left py-3 px-4 font-medium">Status</th>
                 <th className="text-left py-3 px-4 font-medium">Orders</th>
                 <th className="text-left py-3 px-4 font-medium">Joined</th>
                 <th className="text-left py-3 px-4 font-medium">Actions</th>
@@ -58,11 +48,8 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
                   <td className="py-3 px-4">
                     <Badge variant={user.role === "admin" ? "default" : "secondary"}>{user.role}</Badge>
                   </td>
-                  <td className="py-3 px-4">
-                    <Badge variant={user.status === "active" ? "default" : "outline"}>{user.status}</Badge>
-                  </td>
-                  <td className="py-3 px-4 font-medium">{user.orders}</td>
-                  <td className="py-3 px-4 text-sm text-muted-foreground">{user.createdAt}</td>
+                  <td className="py-3 px-4 font-medium">{user.orders ? user.orders.length : 0}</td>
+                  <td className="py-3 px-4 text-sm text-muted-foreground">{user.createdAt.toLocaleDateString()}</td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2">
                       <Button variant="ghost" size="sm" onClick={() => onEdit(user)}>

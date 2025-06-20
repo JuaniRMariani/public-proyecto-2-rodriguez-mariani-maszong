@@ -4,9 +4,11 @@ import * as userService from "./service"
 import { createUserSchema, updateUserSchema } from "./schema";
 import { ValidationError } from "@/lib/errors";
 import { CreateUserPayload, UserDTO } from "./types";
+import { UpdateProductPayload } from "../products/types";
 
 export async function getAllUsers ()  {
     const allUsers =  await userService.getAllUsers();
+    console.log("All users fetched:", allUsers);
     return allUsersToDTO(allUsers);
 }
 
@@ -29,7 +31,7 @@ export async function createUser (userData: CreateUserPayload){
 
 }
 
-export async function updateUser (id: string, userData: any) {
+export async function updateUser (id: string, userData: UpdateProductPayload) {
     const requestToUserSchema = updateUserSchema.safeParse(userData)
     if(!requestToUserSchema.success){
         throw new ValidationError("Error when updating new User", 400);
@@ -52,10 +54,12 @@ function userToDTO(userData: any): UserDTO {
     return {
         id: userData.id,
         username: userData.username, 
-        name: userData.fullname,
+        name: userData.name,
         email: userData.email || null,
         provider: userData.provider,
-        role: userData.role
+        role: userData.role,
+        orders: userData.orders,
+        createdAt: userData.createdAt
     };
 }
 

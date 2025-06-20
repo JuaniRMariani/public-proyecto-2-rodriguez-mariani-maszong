@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Users, Package, ShoppingCart, TrendingUp, Plus } from "lucide-react"
 import AdminHeader from "@/components/admin/admin-header"
@@ -10,152 +10,187 @@ import ProductsTable from "@/components/admin/products-table"
 import OrdersTable from "@/components/admin/orders-table"
 import ProductForm from "@/components/admin/product-form"
 import UserForm from "@/components/admin/user-form"
+import { getAllUsers, createUser, updateUser, deleteUser } from "@/features/users/actions"
+import { getAllProducts, createProduct, updateProduct, deleteProduct } from "@/features/products/actions"
+import { getAllOrders } from "@/features/orders/actions"
+import { toast } from "sonner"
+import { CreateUserPayload, UserDTO } from "@/features/users/types"
+import { CreateProductPayload, Product, UpdateProductPayload } from "@/features/products/types"
+import { Order } from "@/features/orders/types"
 
-// Mock data
-const mockUsers = [
-  {
-    id: 1,
-    name: "John Doe",
-    email: "john@example.com",
-    role: "customer",
-    status: "active",
-    createdAt: "2024-01-15",
-    orders: 5,
-  },
-  {
-    id: 2,
-    name: "Jane Smith",
-    email: "jane@example.com",
-    role: "customer",
-    status: "active",
-    createdAt: "2024-01-20",
-    orders: 3,
-  },
-  {
-    id: 3,
-    name: "Admin User",
-    email: "admin@climbgear.com",
-    role: "admin",
-    status: "active",
-    createdAt: "2024-01-01",
-    orders: 0,
-  },
-]
-
-const mockProducts = [
-  {
-    id: 1,
-    name: "Dynamic Climbing Rope 60m",
-    price: 189.99,
-    category: "Ropes",
-    stock: 25,
-    status: "active",
-    createdAt: "2024-01-10",
-  },
-  {
-    id: 2,
-    name: "Climbing Harness Pro",
-    price: 79.99,
-    category: "Harnesses",
-    stock: 15,
-    status: "active",
-    createdAt: "2024-01-12",
-  },
-  {
-    id: 3,
-    name: "Quickdraw Set (6 pack)",
-    price: 119.99,
-    category: "Hardware",
-    stock: 8,
-    status: "low_stock",
-    createdAt: "2024-01-14",
-  },
-]
-
-const mockOrders = [
-  {
-    id: 1,
-    customerName: "John Doe",
-    customerEmail: "john@example.com",
-    total: 269.98,
-    status: "completed",
-    items: 2,
-    createdAt: "2024-01-25",
-  },
-  {
-    id: 2,
-    customerName: "Jane Smith",
-    customerEmail: "jane@example.com",
-    total: 189.99,
-    status: "processing",
-    items: 1,
-    createdAt: "2024-01-26",
-  },
-  {
-    id: 3,
-    customerName: "Mike Johnson",
-    customerEmail: "mike@example.com",
-    total: 79.99,
-    status: "shipped",
-    items: 1,
-    createdAt: "2024-01-24",
-  },
-]
 
 export default function AdminDashboard() {
-  const [users, setUsers] = useState(mockUsers)
-  const [products, setProducts] = useState(mockProducts)
-  const [orders] = useState(mockOrders)
+
+  const [users, setUsers] = useState<UserDTO[]>([])
+  const [isLoadingUsers, setIsLoadingUsers] = useState(true)
+  const [userError, setUserError] = useState<string | null>(null)
+
+  const [products, setProducts] = useState<Product[]>([])
+  const [isLoadingProducts, setIsLoadingProducts] = useState(true)
+  const [productError, setProductError] = useState(null)
+
+  const [orders, setOrders] = useState<Order[]>([])
+  const [isLoadingOrders, setIsLoadingOrders] = useState(true)
+  const [orderError, setOrderError] = useState(null)
+
+
   const [activeTab, setActiveTab] = useState("dashboard")
   const [showProductForm, setShowProductForm] = useState(false)
   const [showUserForm, setShowUserForm] = useState(false)
-  const [editingProduct, setEditingProduct] = useState(null)
-  const [editingUser, setEditingUser] = useState(null)
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null)
+  const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
 
-  const handleAddProduct = (productData: any) => {
-    const newProduct = {
-      id: products.length + 1,
-      ...productData,
-      createdAt: new Date().toISOString().split("T")[0],
+  useEffect(() => {
+    loadUsers()
+    loadProducts()
+    loadOrders()
+  }, [])
+
+  const loadUsers = async () => {
+    try {
+      setIsLoadingUsers(true)
+      setUserError(null)
+      const usersData = await getAllUsers()
+      setUsers(usersData)
+    } catch (error: any) {
+      console.error("Error loading users:", error)
+      setUserError(error.message || "Failed to load users")
+      toast.error(error.message || "Failed to load users")
+    } finally {
+      setIsLoadingUsers(false)
     }
-    setProducts([...products, newProduct])
-    setShowProductForm(false)
   }
 
-  const handleEditProduct = (productData: any) => {
-    setProducts(products.map((p) => (p.id === editingProduct?.id ? { ...p, ...productData } : p)))
-    setEditingProduct(null)
-    setShowProductForm(false)
-  }
-
-  const handleDeleteProduct = (id: number) => {
-    setProducts(products.filter((p) => p.id !== id))
-  }
-
-  const handleAddUser = (userData: any) => {
-    const newUser = {
-      id: users.length + 1,
-      ...userData,
-      createdAt: new Date().toISOString().split("T")[0],
-      orders: 0,
+  const loadProducts = async () => {
+    try {
+      setIsLoadingProducts(true)
+      setProductError(null)
+      const productsData = await getAllProducts()
+      setProducts(productsData)
+    } catch (error: any) {
+      console.error("Error loading products:", error)
+      setProductError(error.message || "Failed to load products")
+      toast.error(error.message || "Failed to load products")
+    } finally {
+      setIsLoadingProducts(false)
     }
-    setUsers([...users, newUser])
-    setShowUserForm(false)
   }
 
-  const handleEditUser = (userData: any) => {
-    setUsers(users.map((u) => (u.id === editingUser?.id ? { ...u, ...userData } : u)))
-    setEditingUser(null)
-    setShowUserForm(false)
+  const loadOrders = async () => {
+    try {
+      setIsLoadingOrders(true)
+      setOrderError(null)
+      const ordersData = await getAllOrders()
+      setOrders(
+        ordersData.map((order: any) => ({
+          ...order,
+          user: {
+            ...order.user,
+            username: order.user.username ?? order.user.name ?? "",
+            role: order.user.role ?? "user",
+          },
+        }))
+      )
+    } catch (error: any) {
+      console.error("Error loading orders:", error)
+      setOrderError(error.message || "Failed to load orders")
+      toast.error(error.message || "Failed to load orders")
+    } finally {
+      setIsLoadingOrders(false)
+    }
   }
 
-  const handleDeleteUser = (id: number) => {
-    setUsers(users.filter((u) => u.id !== id))
+  const handleAddUser = async (userData:  CreateUserPayload) => {
+    try {
+      const newUser = await createUser(userData)
+
+      setUsers((prevUsers) => [...prevUsers, newUser])
+      setShowUserForm(false)
+      toast.success("User created successfully")
+    } catch (error: any) {
+      console.error("Error creating user:", error)
+      toast.error(error.message ||"Failed to create user")
+    }
+  }
+
+  const handleEditUser = async (userData: UpdateProductPayload) => {
+    if (!editingUser) {
+      toast.error("No user selected for editing")
+      return
+    }
+    try {
+      const updatedUser = await updateUser(editingUser.id, userData)
+
+      setUsers((prevUsers) => prevUsers.map((user) => (user.id === editingUser.id ? updatedUser : user)))
+      setEditingUser(null)
+      setShowUserForm(false)
+      toast.success("User updated successfully")
+    } catch (error: any) {
+      console.error("Error updating user:", error)
+      toast.error(error.message || "Failed to update user")
+    }
+  }
+
+  const handleDeleteUser = async (id: string) => {
+    try {
+      await deleteUser(id)
+      setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id))
+      toast.success("User deleted successfully")
+    } catch (error : any) {
+      console.error("Error deleting user:", error)
+      toast.error(error.message || "Failed to delete user")
+    }
+  }
+
+  const handleAddProduct = async (productData: CreateProductPayload) => {
+    try {
+      const newProduct = await createProduct(productData)
+      setProducts((prevProducts) => [
+        ...prevProducts,
+        { ...newProduct, createdAt: newProduct.createdAt instanceof Date ? newProduct.createdAt : new Date(newProduct.createdAt) }
+      ])
+      setShowProductForm(false)
+      toast.success("Product added successfully")
+    } catch (error: any) {
+      console.error("Error adding product:", error)
+      toast.error(error.message || "Failed to add product")
+    }
+  }
+
+  const handleEditProduct = async (productData: UpdateProductPayload) => {
+    try {
+      if (!editingProduct) {
+        toast.error("No product selected for editing")
+        return
+      }
+      const updatedProduct = await updateProduct(editingProduct.id, productData)
+      setProducts((prevProducts) =>
+        prevProducts.map((product) =>
+          product.id === editingProduct.id ? { ...updatedProduct, createdAt: updatedProduct.createdAt instanceof Date ? updatedProduct.createdAt : new Date(updatedProduct.createdAt) } : product
+        )
+      )
+      setEditingProduct(null)
+      setShowProductForm(false)
+      toast.success("Product edited successfully")
+    } catch (error: any) {
+      console.error("Error editing product:", error)
+      toast.error(error.message || "Failed to edit product")
+    }
+  }
+
+  const handleDeleteProduct = (id: any) => {
+    try{
+      deleteProduct(id)
+      setProducts(products.filter((product) => product.id !== id))
+      toast.success("Product deleted successfully")
+    } catch (error: any) {
+      console.error("Error deleting product:", error)
+      toast.error(error.message || "Failed to delete product")
+    }
   }
 
   return (
     <div className="min-h-screen bg-gray-50">
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
@@ -196,6 +231,7 @@ export default function AdminDashboard() {
                     setShowProductForm(true)
                   }}
                   className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 transition-colors"
+                  disabled={isLoadingProducts}
                 >
                   <Plus className="h-4 w-4" />
                   Add Product
@@ -213,14 +249,31 @@ export default function AdminDashboard() {
                 />
               )}
 
-              <ProductsTable
-                products={products}
-                onEdit={(product) => {
-                  setEditingProduct(product)
-                  setShowProductForm(true)
-                }}
-                onDelete={handleDeleteProduct}
-              />
+              {isLoadingProducts ? (
+                <div className="flex justify-center items-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  <span className="ml-2">Loading products...</span>
+                </div>
+              ) : productError ? (
+                <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                  <p className="text-red-600">Error: {productError}</p>
+                  <button
+                    onClick={loadProducts}
+                    className="mt-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : (
+                <ProductsTable
+                  products={products}
+                  onEdit={(product) => {
+                    setEditingProduct(product)
+                    setShowProductForm(true)
+                  }}
+                  onDelete={handleDeleteProduct}
+                />
+              )}
             </div>
           </TabsContent>
 
@@ -234,6 +287,7 @@ export default function AdminDashboard() {
                     setShowUserForm(true)
                   }}
                   className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 transition-colors"
+                  disabled={isLoadingUsers}
                 >
                   <Plus className="h-4 w-4" />
                   Add User
@@ -251,21 +305,63 @@ export default function AdminDashboard() {
                 />
               )}
 
-              <UsersTable
-                users={users}
-                onEdit={(user) => {
-                  setEditingUser(user)
-                  setShowUserForm(true)
-                }}
-                onDelete={handleDeleteUser}
-              />
+              {isLoadingUsers ? (
+                <div className="flex justify-center items-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  <span className="ml-2">Loading users...</span>
+                </div>
+              ) : userError ? (
+                <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                  <p className="text-red-600">Error: {userError}</p>
+                  <button
+                    onClick={loadUsers}
+                    className="mt-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : (
+                <UsersTable
+                  users={users}
+                  onEdit={(user) => {
+                    setEditingUser(user)
+                    setShowUserForm(true)
+                  }}
+                  onDelete={handleDeleteUser}
+                />
+              )}
             </div>
           </TabsContent>
 
           <TabsContent value="orders">
             <div className="space-y-6">
               <h2 className="text-2xl font-bold">Orders Management</h2>
-              <OrdersTable orders={orders} />
+              {isLoadingOrders ? (
+                <div className="flex justify-center items-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  <span className="ml-2">Loading orders...</span>
+                </div>
+              ) : orderError ? (
+                <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                  <p className="text-red-600">Error: {orderError}</p>
+                  <button
+                    onClick={loadOrders}
+                    className="mt-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : (
+                <OrdersTable
+                  orders={orders.map((order: any) => ({
+                    ...order,
+                    customerName: order.user?.username || order.user?.name || "",
+                    customerEmail: order.user?.email || "",
+                    total: order.total || 0,
+                    items: order.items || [],
+                  }))}
+                />
+              )}
             </div>
           </TabsContent>
         </Tabs>

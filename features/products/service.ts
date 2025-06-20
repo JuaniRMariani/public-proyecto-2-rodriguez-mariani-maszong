@@ -14,7 +14,8 @@ export const getProducts = async() => {
             stock: true,
             image: true,
             description: true,
-            details: true
+            details: true,
+            createdAt: true
         }
     })
 }

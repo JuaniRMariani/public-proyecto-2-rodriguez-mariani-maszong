@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ReactNode } from "react";
-import AdminHeader from "@/components/admin/admin-header"; // Asegurate que este componente exista
+import Header from "@/components/admin/admin-header"; 
 
 export const metadata: Metadata = {
   title: "Admin Dashboard - ClimbGear",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen bg-gray-50">
-      <AdminHeader />
+      <Header />
       <main className="p-4">{children}</main>
     </div>
   );

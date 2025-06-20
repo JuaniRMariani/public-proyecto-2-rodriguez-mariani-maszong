@@ -60,6 +60,7 @@ model Product {
   description String?
   details     String?
   orders      ProductsOnOrders[]
+  createdAt     DateTime  @default(now())
 }
 
 model Order {

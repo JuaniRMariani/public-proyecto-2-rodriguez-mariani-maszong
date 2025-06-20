@@ -36,9 +36,10 @@ export const options: NextAuthOptions = {
         async signIn({ account, profile }) {
             return true;
         },
-        async session({ session, token }) {
+        async session({ session, token, user }) {
             if (session.user) {
                 session.user.role = typeof token.role === "string" ? token.role : null;
+                session.user.id = user.id; 
             }
             return session;
         },

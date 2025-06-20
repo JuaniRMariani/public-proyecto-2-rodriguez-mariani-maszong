@@ -7,6 +7,8 @@ export interface CartItem {
 }
 
 export interface Order  {
+    total: number;
+    items: never[];
     id: string
     code: string
     user: UserDTO
