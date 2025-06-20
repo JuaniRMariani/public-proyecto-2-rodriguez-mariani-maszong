@@ -3,7 +3,6 @@
 import { createContext, useState, type ReactNode } from "react"
 import { CartItem } from "@/features/orders/types"
 
-
 interface CartContextType {
   cartItems: CartItem[]
   addToCart: (item: CartItem) => void

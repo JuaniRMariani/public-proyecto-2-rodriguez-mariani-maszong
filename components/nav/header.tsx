@@ -4,17 +4,15 @@ import {
   User,
   Menu,
   X,
-  Mountain,
-  Tent,
-  Backpack,
   Shirt,
   Heart,
   Package,
   Settings,
   LogOut,
-  MountainSnow,
-  Grid,
+  LinkIcon,
+  Tag,
 } from "lucide-react"
+import { PuzzlePieceIcon, CogIcon, LockClosedIcon } from "@heroicons/react/24/outline"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -44,43 +42,32 @@ import { CartContext } from "../context/cart-context"
 
 const categories = [
   {
-    title: "Climbing",
-    icon: Mountain,
+    title: "Gear",
+    icon: CogIcon,
     items: [
-      { name: "Ropes", href: "/climbing/ropes" },
-      { name: "Quickdraws", href: "/climbing/quickdraws" },
-      { name: "Climbing Shoes", href: "/climbing/shoes" },
-      { name: "Helmets", href: "/climbing/helmets" },
+      { name: "Harnesses", href: "/products/harnesses" },
+      { name: "Helmets", href: "/products/helmets" },
+      { name: "Climbing Shoes", href: "/products/climbing-shoes" },
     ],
   },
   {
-    title: "Camping",
-    icon: Tent,
+    title: "Ropes, Slings & Cords",
+    icon: LinkIcon,
     items: [
-      { name: "Tents", href: "/camping/tents" },
-      { name: "Sleeping bags", href: "/camping/sleeping-bags" },
-      { name: "Stoves and fuels", href: "/camping/stoves-and-fuels" },
-      { name: "Tools", href: "/camping/tools" },
+      { name: "Ropes", href: "/products/ropes" },
+      { name: "Slings", href: "/products/slings" },
+      { name: "Cords", href: "/products/cords" },
+      { name: "Anchor Systems", href: "/products/anchor-systems" },
     ],
   },
   {
-    title: "Hiking",
-    icon: Backpack,
+    title: "Hardware",
+    icon: LockClosedIcon,
     items: [
-      { name: "Backpakcs", href: "/hiking/backpacks" },
-      { name: "Footwear", href: "/hiking/footwear" },
-      { name: "Hiking Pole", href: "/hiking/hiking-pole" },
-      { name: "Tools", href: "/hiking/tools" },
-    ],
-  },
-  {
-    title: "Alpinism",
-    icon: MountainSnow,
-    items: [
-      { name: "Insulated jackets", href: "/alpinism/insulated-jackets" },
-      { name: "Ice Axes", href: "/alpinism/ice-axes" },
-      { name: "Accesories", href: "/alpinism/accesories" },
-      { name: "Tools", href: "/alpinism/tools" },
+      { name: "Carabiners - Quickdraws", href: "/hardware/carabiners-quickdraws" },
+      { name: "Belay & Rapel Devices", href: "/hardware/safety-devices" },
+      { name: "Ascenders - Poleys", href: "/hardware/ascenders-poleys" },
+      { name: "Protection", href: "/hardware/protection" },
     ],
   },
   {
@@ -93,14 +80,17 @@ const categories = [
       { name: "Accesories", href: "/clothing/accesories" },
     ],
   },
-  {
-    title: "Other",
-    icon: Grid,
+    {
+    title: "Accesories",
+    icon: PuzzlePieceIcon,
     items: [
-      { name: "Yoga", href: "/yoga" },
-      { name: "Cicling", href: "/cicling" },
-      { name: "Water Sports", href: "/water-sports" },
-      { name: "Running", href: "/running" },
+      { name: "Climbing Holds", href: "/accesories/climbing-holds" },
+      { name: "Chalk", href: "/accesories/chalk" },
+      { name: "Chalk Bags", href: "/accesories/chalk-bags" },
+      { name: "Route Equipment", href: "/accesories/route-equipment" },
+      { name: "Bouldering Pads", href: "/accesories/bouldering-pads" },
+      { name: "Personal Care", href: "/accesories/personal-care" },
+      { name: "Others", href: "/accesories/others" },
     ],
   },
 ]
@@ -121,16 +111,16 @@ export default function Header() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center space-x-2 flex-shrink-0 transition-all duration-200 hover:scale-105"
+            className="group flex items-center space-x-2 flex-shrink-0 transition-all duration-200 hover:scale-105"
           >
             <Image
               src="/carabiner_icon.svg"
               alt="ClimbGear Logo"
               width={40}
               height={40}
-              className="h-8 w-8 sm:h-10 sm:w-10 transition-transform duration-200 hover:rotate-12"
+              className="h-8 w-8 sm:h-12 sm:w-12 transition-transform duration-200 group-hover:rotate-12"
             />
-            <span className="text-xl font-bold hidden sm:block text-gray-900 hover:text-green-600 transition-colors duration-200">
+            <span className="text-2xl font-bold hidden sm:block text-gray-900 hover:text-green-600 transition-colors duration-200">
               ClimbGear
             </span>
           </Link>
@@ -192,18 +182,26 @@ export default function Header() {
                       <User className="mr-2 h-4 w-4" />
                       <span>Mi Account</span>
                     </DropdownMenuItem>
-                    <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                      <Package className="mr-2 h-4 w-4" />
-                      <span>My Purchases</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                      <Heart className="mr-2 h-4 w-4" />
-                      <span>My Wishlist</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Configuration</span>
-                    </DropdownMenuItem>
+
+                    {username === "Admin User" ? (               
+                      <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
+                        <Link href="/admin" className="flex items-center space-x-2">
+                          <Settings className="mr-2 h-4 w-4" />
+                          <span>Admin Section</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ) : (
+                      <>
+                        <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
+                          <Package className="mr-2 h-4 w-4" />
+                          <span>My Purchases</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
+                          <Heart className="mr-2 h-4 w-4" />
+                          <span>My Wishlist</span>
+                        </DropdownMenuItem>
+                      </>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={logout}
@@ -249,7 +247,7 @@ export default function Header() {
           <NavigationMenu className="mx-auto">
             <NavigationMenuList className="flex-wrap justify-center">
               {categories.map((category) => (
-                <NavigationMenuItem key={category.title}>
+                <NavigationMenuItem key={category.title} className="relative">
                   <NavigationMenuTrigger className="flex items-center space-x-1 transition-all duration-200 hover:scale-105 hover:text-green-600">
                     <category.icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
                     <span>{category.title}</span>
@@ -274,10 +272,11 @@ export default function Header() {
               ))}
               <NavigationMenuItem>
                 <Link
-                  href="/ofertas"
+                  href="/products/on-sale"
                   className="flex items-center space-x-1 px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition-all duration-200 hover:scale-105 hover:shadow-sm rounded-md"
                 >
-                  <span>Ofertas</span>
+                  <Tag className="h-4 w-4" />
+                  <span>On Sale!</span>
                   <Badge
                     variant="destructive"
                     className="ml-1 text-xs transition-all duration-200 hover:scale-110 animate-pulse hover:animate-none"

@@ -149,7 +149,7 @@ export default function ClimbingStore() {
         </DialogContent>
       </Dialog>
       <HeroSection />
-      <SearchBar onSearch={setSearchTerm} placeholder="Search for climb gear..." />
+      <SearchBar onSearch={setSearchTerm} />
       <ProductGrid products={filteredProducts} onAddToCart={addToCart} onDelete={setProductToDelete}/>
     </div>
   )
