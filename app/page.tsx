@@ -1,6 +1,6 @@
 "use client"
 
-import { useContext, useEffect, useState } from "react"
+import { use, useContext, useEffect, useState } from "react"
 import HeroSection from "@/components/hero-section"
 import ProductGrid from "@/components/product-grid"
 import { CartContext } from "@/context/cart-context"
@@ -9,15 +9,31 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogC
 import { Button } from "@/components/ui/button"
 import SearchBar from "@/components/SearchBar"
 import { getAllProducts } from "@/features/products/actions"
+import { useSearchParams } from "next/navigation"
+import LoginDialog from "@/components/login-dialog"
+import { set } from "zod"
 
 
 export default function ClimbingStore() {
+  const searchParams = useSearchParams()
   const { addToCart } = useContext(CartContext)
   const [searchTerm, setSearchTerm] = useState('')
   const [productToDelete, setProductToDelete] = useState<Product | null>(null)
   const [products, setProducts] = useState<Product[]>([])
   const [isLoadingProducts, setIsLoadingProducts] = useState(false)
   const [productError, setProductError] = useState<string | null>(null)
+  const [showLoginDialog, setShowLoginDialog] = useState(false)
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
+
+
+  useEffect(() => {
+    const loginParam = searchParams.get('login')
+    if (loginParam === 'true') {
+      setIsLoggingIn(false)
+      setShowLoginDialog(true)
+      window.history.replaceState({}, '', '/')
+    }
+  }, [searchParams])
 
 
   useEffect(() => {
@@ -83,6 +99,9 @@ export default function ClimbingStore() {
       {!isLoadingProducts && !productError && (
         <ProductGrid products={filteredProducts} onAddToCart={addToCart} onDelete={setProductToDelete}/>
       )}
+      <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
+        <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} />
+      </Dialog>
     </div>
   )
 }

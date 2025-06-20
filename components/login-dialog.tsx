@@ -8,6 +8,7 @@ import { DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { set } from "zod"
 
 export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLoggingIn: (isLoggingIn: boolean) => void; isLoggingIn: boolean }) {
   const [isOpen, setIsOpen] = useState(true);
@@ -34,6 +35,7 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
   }
 
   const handleGoogleLogin = () => {
+    setIsLoggingIn(true);
     signIn("google", { callbackUrl: "/" });
     setIsOpen(false);
   }
@@ -80,7 +82,7 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
             fill="#EA4335"
           />
         </svg>
-        Continue with Google
+        {isLoggingIn ? "Redirecting..." : "Continue with Google"}
       </Button>
       { isLoggingIn && (
         <div className="text-center text-sm text-black mt-4">
