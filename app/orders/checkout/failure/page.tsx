@@ -82,13 +82,13 @@ export default function CheckoutFailurePage() {
 
           {/* Action Buttons */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-            <Button asChild className="h-12">
-              <Link href="/checkout" className="flex items-center justify-center">
+            <Button className="h-12">
+              <Link href="/orders/checkout" className="flex items-center justify-center">
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Intentar nuevamente
               </Link>
             </Button>
-            <Button asChild variant="outline" className="h-12">
+            <Button variant="outline" className="h-12">
               <Link href="/" className="flex items-center justify-center">
                 <ArrowLeft className="mr-2 h-4 w-4" />
                 Volver a la tienda
@@ -112,7 +112,7 @@ export default function CheckoutFailurePage() {
                       WhatsApp: +54 9 11 1234-5678
                     </Button>
                     <Button size="sm" variant="outline" className="bg-white">
-                      Email: soporte@nakaoutdoors.com
+                      Email: soporte@climbgear.com
                     </Button>
                   </div>
                 </div>

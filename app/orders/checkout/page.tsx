@@ -13,6 +13,7 @@ import { Separator } from '@radix-ui/react-separator'
 
 export default function CheckoutPage() {
   const [isLoading, setIsLoading] = useState(true)
+  const [isRedirecting, setIsRedirecting] = useState(false)
   const { cartItems, getTotalPrice, getTotalItems } = useContext(CartContext)
   const [preferenceId, setPreferenceId] = useState<string | null>(null)
 
@@ -97,10 +98,15 @@ export default function CheckoutPage() {
                     <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
                     <p className="text-muted-foreground">Cargando métodos de pago...</p>
                   </div>
+                ) : isRedirecting ? (
+                  <div className="flex flex-col items-center justify-center py-12">
+                    <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
+                    <p className="text-muted-foreground">Redirigiendo a Mercado Pago...</p>
+                  </div>
                 ) : preferenceId ? (
                     <div className="border rounded-lg bg-white">
                       <div className="text-center">
-                        <PaymentBrick preferenceId={preferenceId} />
+                        <PaymentBrick preferenceId={preferenceId} setIsRedirecting={setIsRedirecting}/>
                         <Button>
                           <Link href="/checkout/success?payment_id=123456&status=approved">Simular pago exitoso</Link>
                         </Button>
@@ -207,7 +213,7 @@ export default function CheckoutPage() {
                   <Separator />
                   <div className="flex justify-between font-bold text-lg">
                     <span>Total</span>
-                    <span>{'$'+total}</span>
+                    <span>{'$'+total.toFixed(2)}</span>
                   </div>
                 </div>
 

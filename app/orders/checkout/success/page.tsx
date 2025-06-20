@@ -96,7 +96,7 @@ export default function CheckoutSuccessPage() {
 
           {/* Action Buttons */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <Button asChild className="h-12">
+            <Button className="h-12">
               <Link href="/orders" className="flex items-center justify-center">
                 <Package className="mr-2 h-4 w-4" />
                 Ver mis pedidos
@@ -106,7 +106,7 @@ export default function CheckoutSuccessPage() {
               <Download className="mr-2 h-4 w-4" />
               Descargar factura
             </Button>
-            <Button asChild variant="outline" className="h-12">
+            <Button variant="outline" className="h-12">
               <Link href="/" className="flex items-center justify-center">
                 Seguir comprando
                 <ArrowRight className="ml-2 h-4 w-4" />

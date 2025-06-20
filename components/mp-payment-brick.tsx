@@ -2,10 +2,17 @@
 
 import { paymentAction } from '@/features/checkout/mercadopago';
 import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
-import { useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { useRouter } from "next/navigation";
+import { CartContext } from './context/cart-context';
 
-export default function PaymentBrick({ preferenceId }: { preferenceId: string }) {
+interface PaymentBrickProps {
+    preferenceId: string;
+    setIsRedirecting: (isRedirecting: boolean) => void;
+}
+
+export default function PaymentBrick({ preferenceId, setIsRedirecting }: PaymentBrickProps) {
+    const { clearCart } = useContext(CartContext);
     const router = useRouter();
 
     useEffect(() => {
@@ -28,14 +35,20 @@ export default function PaymentBrick({ preferenceId }: { preferenceId: string })
     };
 
     const onSubmit = async (param: any) => {
-        const status = await paymentAction(param);
+        const result = await paymentAction(param);
+        console.log("Respuesta del pago brick.tsx:", JSON.stringify(result));
 
-        if (status === "approved") {
-        router.push("/orders/checkout/success");
-        } else if (status === "pending") {
-        router.push("/orders/checkout/pending");
+        if (result.status === "approved") {
+            router.push(`/orders/checkout/success?payment_id=${result.id}&status=${result.status}`);
+            clearCart()
+        } else if (result.status === "pending") {
+            router.push(`/orders/checkout/pending?payment_id=${result.id}&status=${result.status}`);
+        } else if (result.status === "failure") {
+            router.push(`/orders/checkout/failure?payment_id=${result.id}&status=${result.status}`);
+        } else if (result.status === "redirecting") {
+            setIsRedirecting(true)
         } else {
-        router.push("/orders/checkout/failure");
+            router.push(`/orders/checkout/failure?error=Estado no manejado`);
         }
     };
 

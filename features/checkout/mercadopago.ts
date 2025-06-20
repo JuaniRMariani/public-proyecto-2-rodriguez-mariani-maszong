@@ -38,7 +38,7 @@ export async function createPreferenceId(cartItems: CartItem[]){
   }
 
 
-export async function paymentAction({ selectedPaymentMethod, formData }: { selectedPaymentMethod: string, formData: any }): Promise<string> {
+export async function paymentAction({ selectedPaymentMethod, formData }: { selectedPaymentMethod: string, formData: any }): Promise<any> {
     try {
         console.log("Procesando pago con método:", selectedPaymentMethod);
         console.log("Datos del formulario:", JSON.stringify(formData));
@@ -50,13 +50,12 @@ export async function paymentAction({ selectedPaymentMethod, formData }: { selec
                 body: JSON.stringify(formData),
             });
 
-            if (!response.ok) throw new Error("Error al procesar el pago");
-
-            const result = await response.json();
-            return result.status;   
+            // if (!response.ok) throw new Error("Error al procesar el pago");
+            console.log("Respuesta del pago mercadopago.ts:", JSON.stringify(response));
+            return await response.json();
         }
 
-        return "approved"; // Para pagos con wallet o onboarding_credits, asumimos que el pago es aprobado directamente
+        return {status:"redirecting"}; // Para pagos con wallet o onboarding_credits, asumimos que el pago es aprobado directamente
     } catch (error) {
         console.error("Error en el pago:", error);
         throw error;
