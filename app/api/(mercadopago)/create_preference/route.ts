@@ -8,11 +8,22 @@ const client = new MercadoPagoConfig({
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json()
+    // const body = await req.json()
+    const { items, payer } = await req.json();
     const preference = new Preference(client)
-    const result = await preference.create({
-      body: body
-    })
+
+    const result = await preference.create({ 
+      body: {
+        items,
+        payer,
+        // back_urls: {
+        //     success: "http://localhost:3000/orders/checkout/success",
+        //     failure: "http://localhost:3000/orders/checkout/failure",
+        //     pending: "http://localhost:3000/orders/checkout/pending",
+        // },
+        // auto_return: "approved",
+      },
+  })
 
     return NextResponse.json({ preferenceId: result.id }, { status: 200 })
   } catch (error) {

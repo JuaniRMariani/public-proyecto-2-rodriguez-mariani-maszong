@@ -1,10 +1,13 @@
 "use client"
 
-import { paymentAction } from '@/lib/mercadopago/payment';
+import { paymentAction } from '@/features/checkout/mercadopago';
 import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
 import { useEffect } from 'react';
+import { useRouter } from "next/navigation";
 
 export default function PaymentBrick({ preferenceId }: { preferenceId: string }) {
+    const router = useRouter();
+
     useEffect(() => {
         // Inicializás MercadoPago al montar el componente
         initMercadoPago(process.env.NEXT_PUBLIC_MERCADO_PAGO_PUBLIC_KEY!, { locale: "es-AR" })
@@ -23,28 +26,19 @@ export default function PaymentBrick({ preferenceId }: { preferenceId: string })
             mercadoPago: ["all"],
         },
     };
-    // paymentAction
-    // const onSubmit = async ({ selectedPaymentMethod, formData }: any) => {
-    //     // callback llamado al hacer clic en el botón enviar datos
-    //     return new Promise<void>((resolve, reject) => {
-    //         fetch("/process_payment", {
-    //             method: "POST",
-    //             headers: {
-    //             "Content-Type": "application/json",
-    //             },
-    //             body: JSON.stringify(formData),
-    //         })
-    //         .then((response) => response.json())
-    //         .then((response) => {
-    //         // recibir el resultado del pago
-    //         resolve();
-    //         })
-    //         .catch((error) => {
-    //         // manejar la respuesta de error al intentar crear el pago
-    //         reject();
-    //         });
-    //     });
-    // };
+
+    const onSubmit = async (param: any) => {
+        const status = await paymentAction(param);
+
+        if (status === "approved") {
+        router.push("/orders/checkout/success");
+        } else if (status === "pending") {
+        router.push("/orders/checkout/pending");
+        } else {
+        router.push("/orders/checkout/failure");
+        }
+    };
+
     const onError = async (error: any) => {
         // callback llamado para todos los casos de error de Brick
         console.log(error);
@@ -60,7 +54,7 @@ export default function PaymentBrick({ preferenceId }: { preferenceId: string })
         <Payment
             initialization={initialization}
             customization={customization}
-            onSubmit={paymentAction}
+            onSubmit={onSubmit}
             onReady={onReady}
             onError={onError}
         />
