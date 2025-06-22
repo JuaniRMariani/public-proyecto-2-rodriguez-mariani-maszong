@@ -45,7 +45,7 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
             if (paymentResult.status === "approved") {
                 const orderData: CreateOrderPayload = {
                     code: paymentResult.id.toString(),
-                    userId: data?.user?.id.toString() || "Unknown user",
+                    userId: data?.user?.id.toString(),
                     createdAt: new Date(),
                     products: cartItems.map((item) => ({
                         productId: item.product.id,

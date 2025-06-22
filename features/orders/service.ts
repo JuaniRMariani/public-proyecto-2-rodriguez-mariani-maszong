@@ -72,11 +72,13 @@ export const createOrder = async (newOrder: CreateOrderInput) => {
     return await prisma.order.create({
         data:{
             code: newOrder.code,
-            user: {
-                connect: { 
-                    id: newOrder.userId 
+            ...(newOrder.userId
+                ? {
+                    user: {
+                        connect: { id: newOrder.userId }
+                    }
                 }
-            },
+                : {}),
             totalPrice: newOrder.totalPrice,
             status: newOrder.status,
             products: {
