@@ -100,7 +100,6 @@ export default function RegisterPage() {
   }
 
   const handleGoToLogin = () => {
-    // Redirect to home page with login modal trigger
     router.push("/?login=true")
   }
 
