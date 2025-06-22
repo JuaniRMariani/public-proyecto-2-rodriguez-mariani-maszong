@@ -12,6 +12,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Separator } from "@/components/ui/separator"
 import { Mountain, Eye, EyeOff, ArrowLeft } from "lucide-react"
 import { createUser } from "@/features/users/actions"
+import Image from "next/image"
+import { signIn } from "next-auth/react"
 
 export default function RegisterPage() {
   const router = useRouter()
@@ -93,13 +95,8 @@ export default function RegisterPage() {
   }
 
   const handleGoogleRegister = () => {
-    // Simulate Google registration
-    setIsLoading(true)
-    setTimeout(() => {
-      setIsLoading(false)
-      // You would typically redirect to Google OAuth here
-      console.log("Google registration would happen here")
-    }, 1000)
+    signIn("google", { callbackUrl: "/" });
+  
   }
 
   const handleGoToLogin = () => {
@@ -112,9 +109,13 @@ export default function RegisterPage() {
       <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50 flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
-              <Mountain className="h-6 w-6 text-green-600" />
-            </div>
+            <Image
+                src="/carabiner_icon.svg"
+                alt="ClimbGear Logo"
+                width={40}
+                height={40}
+                className="h-8 w-8 sm:h-12 sm:w-12 transition-transform duration-200 group-hover:rotate-12"
+            />
             <CardTitle className="text-2xl text-green-600">Account Created!</CardTitle>
             <CardDescription>Welcome to ClimbGear! Your account has been successfully created.</CardDescription>
           </CardHeader>
