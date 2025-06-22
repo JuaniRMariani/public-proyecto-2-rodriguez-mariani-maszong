@@ -40,12 +40,17 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
 
     const onSubmit = async (param: any) => {
         const paymentResult = await paymentAction(param);
-        console.log("DATA:", JSON.stringify(data));
+
+        const clientEmail = (param?.selectedPaymentMethod === "wallet_purchase" || param.selectedPaymentMethod === "onboarding_credits") ? 
+            data?.user?.email || "" : 
+            param?.formData?.payer.email || "";
+        
         try {
             if (paymentResult.status === "approved") {
                 const orderData: CreateOrderPayload = {
                     code: paymentResult.id.toString(),
                     userId: data?.user?.id.toString(),
+                    clientEmail: clientEmail,
                     createdAt: new Date(),
                     products: cartItems.map((item) => ({
                         productId: item.product.id,

@@ -79,6 +79,7 @@ export const createOrder = async (newOrder: CreateOrderInput) => {
                     }
                 }
                 : {}),
+            clientEmail: newOrder.clientEmail,
             totalPrice: newOrder.totalPrice,
             status: newOrder.status,
             products: {

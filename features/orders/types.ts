@@ -26,6 +26,7 @@ export interface CartItemPayload {
 export interface CreateOrderPayload  {
     code: string
     userId?: string
+    clientEmail: string
     createdAt: Date
     products: CartItemPayload[]
     totalPrice: number

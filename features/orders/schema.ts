@@ -3,6 +3,7 @@ import  z  from "zod"
 export const createOrderSchema = z.object({
     code: z.string().min(1, 'Order code is required'),
     userId: z.string().uuid('Invalid user ID').optional(),
+    clientEmail: z.string().email('Invalid email address'),
     status: z.string().min(1, 'Status is required'),
     totalPrice: z.number().nonnegative('Total price must be a positive number'),
     products: z.array(
