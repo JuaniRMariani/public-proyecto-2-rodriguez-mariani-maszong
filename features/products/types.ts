@@ -8,7 +8,7 @@ export interface Product  {
     image: string | null
     description: string | null
     details: string | null
-    // createdAt: Date
+    createdAt: Date
 }
 
 export interface CreateProductPayload {

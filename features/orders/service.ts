@@ -4,14 +4,17 @@ import { CreateOrderInput } from "./schema";
 import { prisma } from "@/lib/prisma"
 
 export const getOrders = async() => {
-    const orders = await prisma.order.findMany({
+    return await prisma.order.findMany({
         include: {
             user: {
                 select: {
                     id: true,
+                    username: true,
                     name: true,
                     email: true,
-                    provider: true
+                    provider: true,
+                    role: true,
+                    createdAt: true,
                 }
             },
             products: {
@@ -22,23 +25,6 @@ export const getOrders = async() => {
             }
         },
     })
-
-    return orders.map(order => ({
-        ...order,
-        createdAt: order.createdAt.toISOString(), 
-        // products: order.products.map(product => ({
-        //     id: product.product.id,
-        //     name: product.product.name,
-        //     brand: product.product.brand,
-        //     price: product.product.price,   
-        //     image: product.product.image,
-        //     description: product.product.description,
-        //     category: product.product.category,
-        //     stock: product.product.stock,
-        //     details: product.product.details,
-        //     quantity: product.quantity
-        // })),
-    }));
 }
 
 export const getOrder = async(id: string) => {

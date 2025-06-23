@@ -9,6 +9,9 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { UserRole } from "@/constants/userRole"
+import { useLoading } from "@/hooks/use-loading"
+import LoadingOverlay from "../ui/loading-overlay"
+import { LoadingButton } from "../ui/loading-button"
 
 interface UserFormProps {
   user?: any
@@ -17,6 +20,7 @@ interface UserFormProps {
 }
 
 export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
+  const { isLoading, withLoading } = useLoading()
   const [formData, setFormData] = useState({
     username: user?.username || "",
     name: user?.name || "",
@@ -26,12 +30,15 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
     role: user?.role || "user",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    onSubmit(formData)
+    await withLoading(async () => {
+      await onSubmit(formData)
+    })
   }
 
   return (
+    <div className="relative">
     <Card>
       <CardHeader>
         <CardTitle>{user ? "Edit User" : "Add New User"}</CardTitle>
@@ -45,7 +52,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
                 id="username"
                 value={formData.username}
                 onChange={(e) => setFormData({ ...formData, username: e.target.value })}
-                required
+                disabled={isLoading} 
               />
             </div>
             <div className="space-y-2">
@@ -54,7 +61,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
                 id="name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                required
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -64,7 +71,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
                 type="password"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                required
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -74,7 +81,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                required
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -97,13 +104,25 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
             </div>
           </div>
           <div className="flex gap-4">
-            <Button type="submit">{user ? "Update User" : "Add User"}</Button>
-            <Button type="button" variant="outline" onClick={onCancel}>
-              Cancel
-            </Button>
+            <LoadingButton
+                type="submit"
+                loading={isLoading}
+                loadingText={user ? "Updating User..." : "Creating User..."}
+              >
+                {user ? "Update User" : "Add User"}
+              </LoadingButton>
+              <LoadingButton type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
+                Cancel
+              </LoadingButton>
           </div>
         </form>
       </CardContent>
     </Card>
+    <LoadingOverlay
+        isLoading={isLoading}
+        message={user ? "Updating user..." : "Creating user..."}
+        variant="overlay"
+      />
+  </div>
   )
 }

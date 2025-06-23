@@ -1,8 +1,7 @@
 "use client"
 
 import { signIn, signOut, useSession } from "next-auth/react"
-import { createContext, useState, type ReactNode } from "react"
-import { set } from "zod"
+import { createContext, type ReactNode } from "react"
 
 interface AuthContextType {
   isLoggedIn: boolean

@@ -5,6 +5,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Edit, Trash2, Mail } from "lucide-react"
 import { UserDTO } from "@/features/users/types"
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
+import { AlertDialogHeader, AlertDialogFooter } from "../ui/alert-dialog"
+import { useState } from "react"
 
 interface UsersTableProps {
   users: UserDTO[]
@@ -13,7 +16,30 @@ interface UsersTableProps {
 }
 
 export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps) {
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [userToDelete, setUserToDelete] = useState<UserDTO | null>(null)
+
+  const handleDeleteClick = (user: UserDTO) => {
+    setUserToDelete(user)
+    setDeleteDialogOpen(true)
+  }
+
+  const handleConfirmDelete = () => {
+    if (userToDelete) {
+      onDelete(userToDelete.id)
+      setDeleteDialogOpen(false)
+      setUserToDelete(null)
+    }
+  }
+
+  const handleCancelDelete = () => {
+    setDeleteDialogOpen(false)
+    setUserToDelete(null)
+  }
+
   return (
+    <>
     <Card>
       <CardHeader>
         <CardTitle>Users</CardTitle>
@@ -58,7 +84,7 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => onDelete(user.id)}
+                        onClick={() => handleDeleteClick(user)}
                         className="text-red-600 hover:text-red-700"
                         disabled={user.role === "admin"}
                       >
@@ -73,5 +99,24 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
         </div>
       </CardContent>
     </Card>
+    {/* Delete Confirmation Dialog */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the user{" "}
+              <span className="font-semibold">"{userToDelete?.name}"</span> and remove all its data from the system.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={handleCancelDelete}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmDelete} className="bg-red-600 hover:bg-red-700 focus:ring-red-600">
+              Delete Product
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }

@@ -10,6 +10,9 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Category } from "@/constants/category"
+import { useLoading } from "@/hooks/use-loading"
+import LoadingOverlay from "../ui/loading-overlay"
+import { LoadingButton } from "../ui/loading-button"
 
 interface ProductFormProps {
   product?: any
@@ -18,6 +21,7 @@ interface ProductFormProps {
 }
 
 export default function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
+  const { isLoading, withLoading } = useLoading()
   const [formData, setFormData] = useState({
     name: product?.name || "",
     brand: product?.brand || "",
@@ -29,16 +33,19 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
     details: product?.details || "",
   })
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    onSubmit({
-      ...formData,
-      price: Number.parseFloat(formData.price),
-      stock: Number.parseInt(formData.stock),
+    await withLoading(async () => {
+      await onSubmit({
+        ...formData,
+        price: Number.parseFloat(formData.price),
+        stock: Number.parseInt(formData.stock),
+      })
     })
   }
 
   return (
+    <div className="relative">
     <Card>
       <CardHeader>
         <CardTitle>{product ? "Edit Product" : "Add New Product"}</CardTitle>
@@ -52,6 +59,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 id="name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                disabled={isLoading}
                 required
               />
             </div>
@@ -60,6 +68,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               <Select
                 value={formData.category}
                 onValueChange={(value) => setFormData({ ...formData, category: value })}
+                disabled={isLoading}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select category" />
@@ -81,6 +90,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 step="0.01"
                 value={formData.price}
                 onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                disabled={isLoading}
                 required
               />
             </div>
@@ -91,6 +101,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 type="number"
                 value={formData.stock}
                 onChange={(e) => setFormData({ ...formData, stock: e.target.value })}
+                disabled={isLoading}
                 required
               />
             </div>
@@ -100,6 +111,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 id="brand"
                 value={formData.brand}
                 onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                disabled={isLoading}
               />
             </div>
             <div className="space-y-2">
@@ -108,6 +120,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 id="image"
                 value={formData.image}
                 onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                disabled={isLoading}
               />
               </div>
             <div className="space-y-2">
@@ -117,6 +130,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 value={formData.details}
                 onChange={(e) => setFormData({ ...formData, details: e.target.value })}
                 rows={3}
+                disabled={isLoading}
               />
               </div>              
           </div>
@@ -127,16 +141,29 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               rows={3}
+              disabled={isLoading}
             />
           </div>
           <div className="flex gap-4">
-            <Button type="submit">{product ? "Update Product" : "Add Product"}</Button>
-            <Button type="button" variant="outline" onClick={onCancel}>
-              Cancel
-            </Button>
+            <LoadingButton
+                type="submit"
+                loading={isLoading}
+                loadingText={product ? "Updating Product..." : "Creating Product..."}
+              >
+                {product ? "Update Product" : "Add Product"}
+              </LoadingButton>
+              <LoadingButton type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
+                Cancel
+              </LoadingButton>
           </div>
         </form>
       </CardContent>
     </Card>
+      <LoadingOverlay
+        isLoading={isLoading}
+        message={product ? "Updating product..." : "Creating product..."}
+        variant="overlay"
+      />
+    </div>
   )
 }

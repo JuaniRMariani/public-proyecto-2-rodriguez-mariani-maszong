@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Users, Package, ShoppingCart, TrendingUp, Plus } from "lucide-react"
-import AdminHeader from "@/components/admin/admin-header"
 import DashboardStats from "@/components/admin/dashboard-stats"
 import UsersTable from "@/components/admin/users-table"
 import ProductsTable from "@/components/admin/products-table"
@@ -32,7 +31,6 @@ export default function AdminDashboard() {
   const [orders, setOrders] = useState<Order[]>([])
   const [isLoadingOrders, setIsLoadingOrders] = useState(true)
   const [orderError, setOrderError] = useState(null)
-
 
   const [activeTab, setActiveTab] = useState("dashboard")
   const [showProductForm, setShowProductForm] = useState(false)
@@ -81,16 +79,13 @@ export default function AdminDashboard() {
       setIsLoadingOrders(true)
       setOrderError(null)
       const ordersData = await getAllOrders()
+      console.log("Orders data:", ordersData)
       setOrders(
         ordersData.map((order: any) => ({
           ...order,
-          user: {
-            ...order.user,
-            username: order.user.username ?? order.user.name ?? "",
-            role: order.user.role ?? "user",
-          },
+          userId: order.userId === null ? undefined : order.userId,
         }))
-      )
+      );
     } catch (error: any) {
       console.error("Error loading orders:", error)
       setOrderError(error.message || "Failed to load orders")
@@ -353,13 +348,7 @@ export default function AdminDashboard() {
                 </div>
               ) : (
                 <OrdersTable
-                  orders={orders.map((order: any) => ({
-                    ...order,
-                    customerName: order.user?.username || order.user?.name || "",
-                    customerEmail: order.user?.email || "",
-                    total: order.total || 0,
-                    items: order.items || [],
-                  }))}
+                  orders={orders}
                 />
               )}
             </div>

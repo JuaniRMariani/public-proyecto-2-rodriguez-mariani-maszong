@@ -2,7 +2,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Users, Package, ShoppingCart, DollarSign, TrendingUp, AlertTriangle } from "lucide-react"
+import { Users, Package, ShoppingCart, DollarSign, TrendingUp, AlertTriangle, TrendingDown } from "lucide-react"
 
 interface DashboardStatsProps {
   users: any[]
@@ -11,7 +11,28 @@ interface DashboardStatsProps {
 }
 
 export default function DashboardStats({ users, products, orders }: DashboardStatsProps) {
-  const totalRevenue = orders.reduce((total, order) => total + order.total, 0)
+
+  const currentMonthStart = new Date();
+  currentMonthStart.setDate(currentMonthStart.getDate() - 30);
+  const currentMonthRevenue = orders
+    .filter((o) => o.createdAt >= currentMonthStart)
+    .reduce((total, order) => total + (order.totalPrice || 0), 0);
+
+  const lastMonthStart = new Date(currentMonthStart);
+  lastMonthStart.setDate(lastMonthStart.getDate() - 30);
+  const lastMonthRevenue = orders
+    .filter((o) => o.createdAt >= lastMonthStart && o.createdAt < currentMonthStart)
+    .reduce((total, order) => total + (order.totalPrice || 0), 0);
+
+  const revenueChangePercent = lastMonthRevenue === 0
+    ? currentMonthRevenue > 0 ? 100 : 0
+    : ((currentMonthRevenue - lastMonthRevenue) / lastMonthRevenue) * 100;
+  const revenueChangeText = revenueChangePercent >= 0
+    ? `+${revenueChangePercent.toFixed(1)}% from last month`
+    : `${revenueChangePercent.toFixed(1)}% from last month`;
+
+
+  const totalRevenue = orders.reduce((total, order) => total + order.totalPrice, 0)
   const orderLastMonth = orders.filter((o) => o.createdAt > new Date(Date.now() - 30 * 24 * 60 * 60 * 1000))
   const lowStockProducts = products.filter((p) => p.status === "low_stock"  || p.stock < 10)
   const lastWeekUsers = users.filter((u) => u.createdAt > new Date(Date.now() - 7 * 24 * 60 * 60 * 1000))
@@ -63,10 +84,14 @@ export default function DashboardStats({ users, products, orders }: DashboardSta
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${totalRevenue.toFixed(2)}</div>
-            <p className="text-xs text-muted-foreground">
-              <TrendingUp className="inline h-3 w-3 mr-1" />
-              +12% from last month
+            <div className="text-2xl font-bold">${currentMonthRevenue.toFixed(2)}</div>
+            <p className={`text-xs ${revenueChangePercent >= 0 ? "text-green-600" : "text-red-600"}`}>
+              {revenueChangePercent >= 0 ? (
+                <TrendingUp className="inline h-3 w-3 mr-1" />
+              ) : (
+                <TrendingDown className="inline h-3 w-3 mr-1" />
+              )}
+              {revenueChangeText}
             </p>
           </CardContent>
         </Card>
@@ -84,20 +109,14 @@ export default function DashboardStats({ users, products, orders }: DashboardSta
               {orders.slice(0, 5).map((order) => (
                 <div key={order.id} className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">{order.customerName}</p>
-                    <p className="text-sm text-muted-foreground">{order.createdAt}</p>
+                    <p className="font-medium">{order.user?.name || "N/A"}</p>
+                    <p className="text-sm text-muted-foreground">{order.createdAt.toLocaleDateString()}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-medium">${order.total}</p>
-                    <Badge
-                      variant={
-                        order.status === "completed"
-                          ? "default"
-                          : order.status === "processing"
-                            ? "secondary"
-                            : "outline"
-                      }
-                    >
+                    <p className="font-medium">${order.totalPrice}</p>
+                    <Badge variant={
+                      order.status === "approved" ? "default" :
+                      "destructive"}>
                       {order.status}
                     </Badge>
                   </div>

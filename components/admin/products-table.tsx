@@ -5,6 +5,9 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Edit, Trash2 } from "lucide-react"
 import { Product } from "@/features/products/types"
+import { useState } from "react"
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
+import { AlertDialogHeader, AlertDialogFooter } from "../ui/alert-dialog"
 
 
 interface ProductsTableProps {
@@ -14,7 +17,30 @@ interface ProductsTableProps {
 }
 
 export default function ProductsTable({ products, onEdit, onDelete }: ProductsTableProps) {
+
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [productToDelete, setProductToDelete] = useState<Product | null>(null)
+
+  const handleDeleteClick = (product: Product) => {
+    setProductToDelete(product)
+    setDeleteDialogOpen(true)
+  }
+
+  const handleConfirmDelete = () => {
+    if (productToDelete) {
+      onDelete(productToDelete.id)
+      setDeleteDialogOpen(false)
+      setProductToDelete(null)
+    }
+  }
+
+  const handleCancelDelete = () => {
+    setDeleteDialogOpen(false)
+    setProductToDelete(null)
+  }
+
   return (
+    <>
     <Card>
       <CardHeader>
         <CardTitle>Products</CardTitle>
@@ -62,7 +88,7 @@ export default function ProductsTable({ products, onEdit, onDelete }: ProductsTa
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => onDelete(product.id)}
+                        onClick={() => handleDeleteClick(product)}
                         className="text-red-600 hover:text-red-700"
                       >
                         <Trash2 className="h-4 w-4" />
@@ -76,5 +102,24 @@ export default function ProductsTable({ products, onEdit, onDelete }: ProductsTa
         </div>
       </CardContent>
     </Card>
+    {/* Delete Confirmation Dialog */}
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the product{" "}
+              <span className="font-semibold">"{productToDelete?.name}"</span> and remove all its data from the system.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel onClick={handleCancelDelete}>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmDelete} className="bg-red-600 hover:bg-red-700 focus:ring-red-600">
+              Delete Product
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   )
 }

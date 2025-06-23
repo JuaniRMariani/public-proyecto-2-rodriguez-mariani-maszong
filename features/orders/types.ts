@@ -7,15 +7,15 @@ export interface CartItem {
 }
 
 export interface Order  {
-    total: number;
-    items: never[];
     id: string
     code: string
-    user: UserDTO
-    createdAt: string
-    products: CartItem[]
+    userId?: string
+    clientEmail?: string
     totalPrice: number
     status: string
+    createdAt: Date
+    user?: UserDTO
+    products: CartItem[]
 }
 
 export interface CartItemPayload {

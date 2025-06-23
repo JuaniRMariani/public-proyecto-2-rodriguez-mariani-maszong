@@ -6,14 +6,7 @@ import { CreateOrderPayload } from "./types";
 import { createOrderSchema } from "./schema";
 
 export async function getAllOrders () {
-    const orders = await orderService.getOrders()
-    if(!orders){
-        throw new ValidationError("No orders found", 404);
-    }
-    if(orders.length === 0){
-        return [];
-    }
-    return orders;
+    return await orderService.getOrders()
 }
     
 export async function getOrder (id: string) {
@@ -28,7 +21,7 @@ export async function createOrder (orderData: CreateOrderPayload) {
     const requestToOrderSchema = createOrderSchema.safeParse(orderData);
     console.log("requestToOrderSchema", JSON.stringify(requestToOrderSchema));
     if (!requestToOrderSchema.success) {
-        throw new ValidationError("Error when creating an order", 400);
+        throw new ValidationError(requestToOrderSchema.error.message, 400);
     }
     return await orderService.createOrder(requestToOrderSchema.data);
 }

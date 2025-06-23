@@ -34,7 +34,7 @@ export async function createUser (userData: CreateUserPayload){
 export async function updateUser (id: string, userData: UpdateProductPayload) {
     const requestToUserSchema = updateUserSchema.safeParse(userData)
     if(!requestToUserSchema.success){
-        throw new ValidationError("Error when updating new User", 400);
+        throw new ValidationError(requestToUserSchema.error.message, 400);
     }
     const updatedUser =  await userService.updateUser(id, requestToUserSchema.data);
 
