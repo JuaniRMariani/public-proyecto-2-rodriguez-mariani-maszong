@@ -4,7 +4,7 @@ import { use, useContext, useEffect, useState } from "react"
 import HeroSection from "@/components/hero-section"
 import ProductGrid from "@/components/product-grid"
 import { CartContext } from "@/context/cart-context"
-import { Product } from "@/features/products/types"
+import { ProductDTO } from "@/features/products/types"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogClose } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import SearchBar from "@/components/SearchBar"
@@ -18,8 +18,8 @@ export default function ClimbingStore() {
   const searchParams = useSearchParams()
   const { addToCart } = useContext(CartContext)
   const [searchTerm, setSearchTerm] = useState('')
-  const [productToDelete, setProductToDelete] = useState<Product | null>(null)
-  const [products, setProducts] = useState<Product[]>([])
+  const [productToDelete, setProductToDelete] = useState<ProductDTO | null>(null)
+  const [products, setProducts] = useState<ProductDTO[]>([])
   const [isLoadingProducts, setIsLoadingProducts] = useState(false)
   const [productError, setProductError] = useState<string | null>(null)
   const [showLoginDialog, setShowLoginDialog] = useState(false)
@@ -97,7 +97,7 @@ export default function ClimbingStore() {
       </div>}
       {productError && <p className="text-center text-red-500">{productError}</p>}
       {!isLoadingProducts && !productError && (
-        <ProductGrid products={filteredProducts} onAddToCart={addToCart} onDelete={setProductToDelete}/>
+        <ProductGrid products={filteredProducts} onAddToCart={addToCart}/>
       )}
       <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
         <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} />

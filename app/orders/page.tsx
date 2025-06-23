@@ -1,10 +1,10 @@
 import { getAllOrders } from "@/features/orders/actions";
 import OrderList from "@/features/orders/components/ordersList";
-import { Order } from "@/features/orders/types";
+import { OrderDTO } from "@/features/orders/types";
 
 export default async function OrdersPage(){
     const rawOrders = await getAllOrders();
-    const orders: Order[] = rawOrders.map((order: any) => ({
+    const orders: OrderDTO[] = rawOrders.map((order: any) => ({
         ...order,
         user: {
             ...order.user,

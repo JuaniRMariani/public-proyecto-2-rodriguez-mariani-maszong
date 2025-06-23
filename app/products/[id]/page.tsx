@@ -1,7 +1,7 @@
 
 import { getProduct } from "@/features/products/actions";
 import ProductDetails from "@/components/product-details";
-import { Product } from "@/features/products/types";
+import { ProductDTO } from "@/features/products/types";
 
 interface PageProps {
   params: Promise<{
@@ -12,7 +12,7 @@ interface PageProps {
 export default async function ProductPage( {params}: PageProps ) {
     
     const {id} = await params;
-    const product: Product = await getProduct(id);
+    const product: ProductDTO = await getProduct(id);
     
     return (
         <div>

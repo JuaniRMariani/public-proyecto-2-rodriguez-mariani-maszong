@@ -4,24 +4,24 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Edit, Trash2 } from "lucide-react"
-import { Product } from "@/features/products/types"
+import { ProductDTO } from "@/features/products/types"
 import { useState } from "react"
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
 import { AlertDialogHeader, AlertDialogFooter } from "../ui/alert-dialog"
 
 
 interface ProductsTableProps {
-  products: Product[]
-  onEdit: (product: Product) => void
+  products: ProductDTO[]
+  onEdit: (product: ProductDTO) => void
   onDelete: (id: string) => void
 }
 
 export default function ProductsTable({ products, onEdit, onDelete }: ProductsTableProps) {
 
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [productToDelete, setProductToDelete] = useState<Product | null>(null)
+  const [productToDelete, setProductToDelete] = useState<ProductDTO | null>(null)
 
-  const handleDeleteClick = (product: Product) => {
+  const handleDeleteClick = (product: ProductDTO) => {
     setProductToDelete(product)
     setDeleteDialogOpen(true)
   }

@@ -3,7 +3,7 @@
 import { useContext, useEffect, useState, } from 'react'
 import { CartContext } from '@/context/cart-context'
 import PaymentBrick from '@/components/mp-payment-brick'
-import { createPreferenceId } from '@/features/checkout/mercadopago'
+import { createPreferenceId } from '@/features/mercadopago/service'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'

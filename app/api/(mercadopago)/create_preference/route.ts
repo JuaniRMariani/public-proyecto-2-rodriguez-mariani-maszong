@@ -1,16 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { MercadoPagoConfig, Preference } from 'mercadopago'
-
-const client = new MercadoPagoConfig({
-  accessToken: process.env.MERCADO_PAGO_ACCESS_TOKEN as string,
-  options: { timeout: 5000 },
-})
+import { Preference } from 'mercadopago'
+import { clientMP } from '@/features/mercadopago/client';
 
 export async function POST(req: NextRequest) {
   try {
     // const body = await req.json()
     const { items, payer } = await req.json();
-    const preference = new Preference(client)
+    const preference = new Preference(clientMP)
 
     const result = await preference.create({ 
       body: {

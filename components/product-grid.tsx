@@ -1,14 +1,13 @@
 import ProductCard from "@/components/product-card"
 import { CartItem } from "@/features/orders/types"
-import { Product } from "@/features/products/types"
+import { ProductDTO } from "@/features/products/types"
 
 interface ProductGridProps {
-  products: Product[]
+  products: ProductDTO[]
   onAddToCart: (item: CartItem) => void
-  onDelete: (product: Product) => void
 }
 
-export default function ProductGrid({ products, onAddToCart, onDelete }: ProductGridProps ) {
+export default function ProductGrid({ products, onAddToCart }: ProductGridProps ) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -18,7 +17,6 @@ export default function ProductGrid({ products, onAddToCart, onDelete }: Product
           <ProductCard
             product={product}
             onAddToCart={onAddToCart}
-            onDelete={onDelete}
             key={product.id}
           />
         ))}

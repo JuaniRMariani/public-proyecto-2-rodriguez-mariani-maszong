@@ -1,8 +1,7 @@
 export enum Category {
-    Ropes = "Ropes",
-    Harnesses = "Harnesses",
+    Gear = "Gear",
+    Ropes_Slings_Cords = "Ropes, Slings & Cords",
     Hardware = "Hardware",
-    Safety = "Safety",
-    Accessories = "Accessories",
-    Footwear = "Footwear",
+    Clothing = "Clothing",
+    Accessories = "Accessories"
 }

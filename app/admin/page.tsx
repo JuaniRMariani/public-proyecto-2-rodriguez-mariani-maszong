@@ -14,8 +14,8 @@ import { getAllProducts, createProduct, updateProduct, deleteProduct } from "@/f
 import { getAllOrders } from "@/features/orders/actions"
 import { toast } from "sonner"
 import { CreateUserPayload, UserDTO } from "@/features/users/types"
-import { CreateProductPayload, Product, UpdateProductPayload } from "@/features/products/types"
-import { Order } from "@/features/orders/types"
+import { CreateProductPayload, ProductDTO, UpdateProductPayload } from "@/features/products/types"
+import { OrderDTO } from "@/features/orders/types"
 
 
 export default function AdminDashboard() {
@@ -24,18 +24,18 @@ export default function AdminDashboard() {
   const [isLoadingUsers, setIsLoadingUsers] = useState(true)
   const [userError, setUserError] = useState<string | null>(null)
 
-  const [products, setProducts] = useState<Product[]>([])
+  const [products, setProducts] = useState<ProductDTO[]>([])
   const [isLoadingProducts, setIsLoadingProducts] = useState(true)
   const [productError, setProductError] = useState(null)
 
-  const [orders, setOrders] = useState<Order[]>([])
+  const [orders, setOrders] = useState<OrderDTO[]>([])
   const [isLoadingOrders, setIsLoadingOrders] = useState(true)
   const [orderError, setOrderError] = useState(null)
 
   const [activeTab, setActiveTab] = useState("dashboard")
   const [showProductForm, setShowProductForm] = useState(false)
   const [showUserForm, setShowUserForm] = useState(false)
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null)
+  const [editingProduct, setEditingProduct] = useState<ProductDTO | null>(null)
   const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
 
   useEffect(() => {

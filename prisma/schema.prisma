@@ -55,7 +55,7 @@ model Product {
   brand       String?
   category    String?
   price       Float
-  stock       Int
+  stock       Int                @default(0)
   image       String?
   description String?
   details     String?
@@ -72,7 +72,7 @@ model Order {
   status      String
   createdAt   DateTime           @default(now())
   user        User?              @relation(fields: [userId], references: [id])
-  products    ProductsOnOrders[]
+  items       ProductsOnOrders[]
 }
 
 model ProductsOnOrders {

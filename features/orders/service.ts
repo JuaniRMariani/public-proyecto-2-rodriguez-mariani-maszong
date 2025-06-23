@@ -17,7 +17,7 @@ export const getOrders = async() => {
                     createdAt: true,
                 }
             },
-            products: {
+            items: {
                 select: {
                     quantity: true,
                     product: true
@@ -30,7 +30,7 @@ export const getOrders = async() => {
 export const getOrder = async(id: string) => {
     return await prisma.order.findUnique({
         where: {
-        id: id // string (UUID)
+        id: id
         },
         include: {
             user: {
@@ -41,7 +41,7 @@ export const getOrder = async(id: string) => {
                     provider: true
                 }
             },
-            products: {
+            items: {
                 include: { 
                     product: true // Incluye los detalles del producto
                 },
@@ -55,37 +55,71 @@ export const getOrder = async(id: string) => {
 
 export const createOrder = async (newOrder: CreateOrderInput) => {
 
-    return await prisma.order.create({
-        data:{
-            code: newOrder.code,
-            ...(newOrder.userId
-                ? {
-                    user: {
-                        connect: { id: newOrder.userId }
-                    }
-                }
-                : {}),
-            clientEmail: newOrder.clientEmail,
-            totalPrice: newOrder.totalPrice,
-            status: newOrder.status,
-            products: {
-                create: newOrder.products.map(product => ({
-                    product: {
-                        connect: { id: product.productId }
-                    },
-                    quantity: product.quantity
-                }))
+    return await prisma.$transaction(async (tx) => {
+
+        // Validar stock para cada producto
+        for (const item of newOrder.items) {
+            const product = await tx.product.findUnique({
+                where: { id: item.productId },
+                select: { stock: true, name: true }
+            });
+
+            if (!product) {
+                throw new Error(`Producto con ID ${item.productId} no encontrado.`);
             }
-        },
-        include: {
-            products: {
-                include: { 
-                    product: true 
-                }
+
+            if (product.stock < item.quantity) {
+                throw new Error(`Stock insuficiente para ${product.name}. Stock actual: ${product.stock}, solicitado: ${item.quantity}`);
             }
         }
-    })
-}
+        
+        // Crear la orden
+        const order = await prisma.order.create({
+            data:{
+                code: newOrder.code,
+                ...(newOrder.userId
+                    ? {
+                        user: {
+                            connect: { id: newOrder.userId }
+                        }
+                    }
+                    : {}),
+                clientEmail: newOrder.clientEmail,
+                totalPrice: newOrder.totalPrice,
+                status: newOrder.status,
+                items: {
+                    create: newOrder.items.map(item => ({
+                        product: {
+                            connect: { id: item.productId }
+                        },
+                        quantity: item.quantity
+                    }))
+                }
+            },
+            include: {
+                items: {
+                    include: { 
+                        product: true 
+                    }
+                }
+            }
+        });
+
+        // Restar stock
+        for (const item of newOrder.items) {
+            await tx.product.update({
+                where: { id: item.productId },
+                data: {
+                    stock: {
+                        decrement: item.quantity,
+                    },
+                },
+            });
+        }
+
+        return order;
+    });
+};
 
 // export const updateOrder = async (id: string, orderToUpdate: UpdateOrderInput) => {
 //     return await prisma.order.update({

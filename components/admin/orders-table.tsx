@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import {Calendar, DollarSign, Eye, Package, User } from "lucide-react"
-import { Order } from "@/features/orders/types"
+import { OrderDTO } from "@/features/orders/types"
 import { Badge } from "../ui/badge"
 import { useState } from "react"
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
@@ -11,14 +11,14 @@ import { Separator } from "@/components/ui/separator"
 import { DialogHeader } from "../ui/dialog"
 
 interface OrdersTableProps {
-  orders: Order[]
+  orders: OrderDTO[]
 }
 
 export default function OrdersTable({ orders }: OrdersTableProps) {
-  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null)
+  const [selectedOrder, setSelectedOrder] = useState<OrderDTO | null>(null)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
 
-  const handleViewOrder = (order: Order) => {
+  const handleViewOrder = (order: OrderDTO) => {
     setSelectedOrder(order)
     setIsDialogOpen(true)
   }
@@ -80,7 +80,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                     <div className="flex items-center gap-2">
                       <Package className="h-4 w-4 text-muted-foreground" />
                       <span className="text-sm text-muted-foreground">
-                        {order.products.reduce((total, item) => total + item.quantity, 0)} items
+                        {order.items.reduce((total, item) => total + item.quantity, 0)} items
                       </span>
                     </div>
                   </td>
@@ -154,7 +154,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                     <div className="flex justify-between">
                       <span className="text-sm text-muted-foreground">Total Items:</span>
                       <span className="text-sm">
-                        {selectedOrder.products.reduce((total, item) => total + item.quantity, 0)}
+                        {selectedOrder.items.reduce((total, item) => total + item.quantity, 0)}
                       </span>
                     </div>
                   </CardContent>
@@ -170,30 +170,30 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   Order Items
                 </h3>
                 <div className="space-y-3">
-                  {selectedOrder.products.map((product, index) => (
-                    <Card key={`${product.product.id}-${index}`} className="p-4">
+                  {selectedOrder.items.map((item, index) => (
+                    <Card key={`${item.product.id}-${index}`} className="p-4">
                       <div className="flex justify-between items-start">
                         <div className="flex-1">
-                          <h4 className="font-medium">{product.product.name}</h4>
-                          {product.product.category && (
+                          <h4 className="font-medium">{item.product.name}</h4>
+                          {item.product.category && (
                             <Badge variant="outline" className="mt-1 text-xs">
-                              {product.product.category}
+                              {item.product.category}
                             </Badge>
                           )}
                         </div>
                         <div className="text-right space-y-1">
                           <div className="flex items-center gap-2">
                             <span className="text-sm text-muted-foreground">Qty:</span>
-                            <span className="font-medium">{product.quantity}</span>
+                            <span className="font-medium">{item.quantity}</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="text-sm text-muted-foreground">Price:</span>
-                            <span className="font-medium">${product.product.price}</span>
+                            <span className="font-medium">${item.product.price}</span>
                           </div>
                           <div className="flex items-center gap-2">
                             <span className="text-sm text-muted-foreground">Subtotal:</span>
                             <span className="font-semibold text-primary">
-                              ${(product.product.price * product.quantity).toFixed(2)}
+                              ${(item.product.price * item.quantity).toFixed(2)}
                             </span>
                           </div>
                         </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import { paymentAction } from '@/features/checkout/mercadopago';
+import { paymentAction } from '@/features/mercadopago/service';
 import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
 import { useContext, useEffect } from 'react';
 import { useRouter } from "next/navigation";
@@ -44,15 +44,14 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
         const clientEmail = (param?.selectedPaymentMethod === "wallet_purchase" || param.selectedPaymentMethod === "onboarding_credits") ? 
             data?.user?.email || "" : 
             param?.formData?.payer.email || "";
-        
         try {
-            if (paymentResult.status === "approved") {
+            if (paymentResult.status === "approved" || paymentResult.status === "pending") {
                 const orderData: CreateOrderPayload = {
-                    code: paymentResult.id.toString(),
+                    code: `ORD-${paymentResult.id.toString()}`,
                     userId: data?.user?.id.toString(),
                     clientEmail: clientEmail,
                     createdAt: new Date(),
-                    products: cartItems.map((item) => ({
+                    items: cartItems.map((item) => ({
                         productId: item.product.id,
                         quantity: item.quantity,
                     })),
@@ -60,20 +59,23 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
                     status: paymentResult.status,
                 };
 
-                    const orderResult = createOrder(orderData);
-                    console.log("Orden creada:", orderResult);
-                    clearCart();
-                    router.push(`/orders/checkout/success?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
-                
-            } else if (paymentResult.status === "pending") {
-                router.push(`/orders/checkout/pending?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
-            } else if (paymentResult.status === "redirecting") {
+                const orderResult = await createOrder(orderData);
+                console.log("Orden creada:", orderResult);
+
+                clearCart();
+
+                router.push(`/orders/checkout/${paymentResult.status}?payment_id=${paymentResult.id}&status=${paymentResult.status}`)
+            
+            } 
+            else if (paymentResult.status === "redirecting") {
                 setIsRedirecting(true)
-            } else if (paymentResult.status === "failure") {
+            } 
+            else if (paymentResult.status === "failure") {
                 router.push(`/orders/checkout/failure?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
-            } else {
-                router.push(`/orders/checkout/failure?error=Estado no manejado`);
-            }
+            } 
+            else 
+                throw new Error("Estado de pago no manejado");
+
         } catch (error) {
             console.error("Error al crear la orden:", error);
             router.push(`/orders/checkout/failure?error=Estado no manejado`);

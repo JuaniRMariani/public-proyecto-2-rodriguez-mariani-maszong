@@ -3,25 +3,20 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Product } from "@/features/products/types"
+import { ProductDTO } from "@/features/products/types"
 import { useRouter } from "next/navigation"
 import { CartItem } from "@/features/orders/types"
 
 interface ProductProps {
-  product: Product
+  product: ProductDTO
   onAddToCart: (item: CartItem) => void
-  onDelete: (product: Product) => void
 }
 
-export default function ProductCard( { product, onAddToCart, onDelete }: ProductProps ) {
+export default function ProductCard( { product, onAddToCart }: ProductProps ) {
   const router = useRouter();
 
   const handleCardClick = () => {
-    router.push(`/product/${product.id}`);
-  };
-
-  const handleModify = (id: string) => {
-    router.push(`/product/${id}/modify`);
+    router.push(`/products/${product.id}`);
   };
   
   return (
@@ -48,8 +43,9 @@ export default function ProductCard( { product, onAddToCart, onDelete }: Product
           className="w-full group"
           onClick={(e) => {e.stopPropagation(); onAddToCart({product: product, quantity: 1})}}
           variant="default"
+          disabled={product.stock === 0}
         >
-          <span className="group-hover:scale-110 transition-transform duration-200">Add to Cart</span>
+          <span className="group-hover:scale-110 transition-transform duration-200">{product.stock === 0 ? "Out of stock" : "Add to Cart"}</span>
         </Button>
       </CardFooter>
     </Card>

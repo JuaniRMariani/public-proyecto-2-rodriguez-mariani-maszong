@@ -1,9 +1,9 @@
 import { getAllProducts } from "@/features/products/actions";
 import ProductList from "@/features/products/components/productsList";
-import { Product } from "@/features/products/types";
+import { ProductDTO } from "@/features/products/types";
 
 export default async function ProductsPage(){
-    const products: Product[] = await getAllProducts();
+    const products: ProductDTO[] = await getAllProducts();
 
     return (
         <div>

@@ -1,21 +1,20 @@
-import { Product } from "../products/types";
+import { ProductDTO } from "../products/types";
 import { UserDTO } from "../users/types";
 
 export interface CartItem {
-    product: Product;
+    product: ProductDTO;
     quantity: number;
 }
 
-export interface Order  {
+export interface OrderDTO {
     id: string
     code: string
-    userId?: string
+    user: UserDTO
     clientEmail?: string
+    items: CartItem[]
     totalPrice: number
     status: string
     createdAt: Date
-    user?: UserDTO
-    products: CartItem[]
 }
 
 export interface CartItemPayload {
@@ -27,10 +26,10 @@ export interface CreateOrderPayload  {
     code: string
     userId?: string
     clientEmail: string
-    createdAt: Date
-    products: CartItemPayload[]
+    items: CartItemPayload[]
     totalPrice: number
     status: string
+    createdAt: Date
 }
 
 
