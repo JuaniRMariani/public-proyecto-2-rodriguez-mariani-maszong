@@ -1,6 +1,6 @@
 "use client"
 
-import { use, useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import HeroSection from "@/components/hero-section"
 import ProductGrid from "@/components/product-grid"
 import { CartContext } from "@/context/cart-context"
@@ -11,7 +11,6 @@ import SearchBar from "@/components/SearchBar"
 import { getAllProducts } from "@/features/products/actions"
 import { useSearchParams } from "next/navigation"
 import LoginDialog from "@/components/login-dialog"
-import { set } from "zod"
 
 
 export default function ClimbingStore() {

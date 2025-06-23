@@ -73,7 +73,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   <td className="py-3 px-4">
                     <div>
                       <p className="font-medium">{order.user?.name || "N/A"}</p>
-                      <p className="text-sm text-muted-foreground">{order.user?.email || "N/A"}</p>
+                      <p className="text-sm text-muted-foreground">{order.user?.email || order.clientEmail || "N/A"}</p>
                     </div>
                   </td>
                   <td className="py-3 px-4">
@@ -129,8 +129,8 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   </CardHeader>
                   <CardContent className="space-y-2">
                     <div>
-                      <p className="font-medium">{selectedOrder.user?.name || "N/A"}</p>
-                      <p className="text-sm text-muted-foreground">{selectedOrder.user?.email || "N/A"}</p>
+                      <p className="font-medium">{selectedOrder.user?.name || "No Account"}</p>
+                      <p className="text-sm text-muted-foreground">{selectedOrder.user?.email || selectedOrder.clientEmail || "N/A"}</p>
                     </div>
                   </CardContent>
                 </Card>
