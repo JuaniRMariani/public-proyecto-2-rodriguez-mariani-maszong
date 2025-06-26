@@ -36,7 +36,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { use, useContext, useEffect, useState } from "react"
+import { useContext, useState } from "react"
 import { AuthContext } from "../../context/auth-context"
 import { CartContext } from "../../context/cart-context"
 
@@ -45,9 +45,9 @@ const categories = [
     title: "Gear",
     icon: CogIcon,
     items: [
-      { name: "Harnesses", href: "/products/harnesses" },
-      { name: "Helmets", href: "/products/helmets" },
-      { name: "Climbing Shoes", href: "/products/climbing-shoes" },
+      { name: "Harnesses", href: "/gear/harnesses" },
+      { name: "Helmets", href: "/gear/helmets" },
+      { name: "Climbing Shoes", href: "/gear/climbing-shoes" },
     ],
   },
   {
@@ -265,7 +265,7 @@ export default function Header() {
                         {category.items.map((item) => (
                           <NavigationMenuLink key={item.name} asChild>
                             <Link
-                              href={item.href}
+                              href={"/category/" + item.href}
                               className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-all duration-200 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:scale-105 hover:shadow-sm"
                             >
                               <div className="text-sm font-medium leading-none">{item.name}</div>
@@ -279,7 +279,7 @@ export default function Header() {
               ))}
               <NavigationMenuItem>
                 <Link
-                  href="/products/on-sale"
+                  href="/on-sale"
                   className="flex items-center space-x-1 px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition-all duration-200 hover:scale-105 hover:shadow-sm rounded-md"
                 >
                   <Tag className="h-4 w-4" />
