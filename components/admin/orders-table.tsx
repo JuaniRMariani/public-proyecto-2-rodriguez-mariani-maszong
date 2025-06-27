@@ -88,6 +88,7 @@ export default function OrdersTable({ orders }: OrdersTableProps) {
                   <td className="py-3 px-4">
                     <Badge variant={
                       order.status === "approved" ? "default" :
+                      order.status === "pending" ? "warning" : 
                       "destructive"}>
                       {order.status}
                     </Badge>

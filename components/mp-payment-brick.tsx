@@ -1,6 +1,6 @@
 "use client"
 
-import { paymentAction } from '@/features/mercadopago/service';
+import { paymentAction } from '@/features/mercadopago/useMercadoPago';
 import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
 import { useContext, useEffect } from 'react';
 import { useRouter } from "next/navigation";
