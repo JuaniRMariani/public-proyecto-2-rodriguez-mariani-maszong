@@ -9,18 +9,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator"
 import ProductCard from "@/components/product-card"
 import { CartContext } from "@/context/cart-context"
-import { AuthContext } from "@/context/auth-context"
 import { ProductDTO } from "@/features/products/types"
-import { Category, CategorySlug } from "@/constants/category"
+import { categoryMapBySlug } from "@/constants/categories"
 import { getAllProducts } from "@/features/products/actions"
 
 
 export default function CategoryPage() {
   const params = useParams()
   const router = useRouter()
-  const { addToCart, getTotalItems } = useContext(CartContext)
+  const { addToCart } = useContext(CartContext)
 
-  const category = params.category as string
   const categorySlug = params.slug as string
   const [sortBy, setSortBy] = useState("name")
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
@@ -33,7 +31,7 @@ export default function CategoryPage() {
       setFilteredProducts(products)
     }
     fetchProducts()
-  }, [category])
+  }, [categorySlug])
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
     switch (sortBy) {
@@ -48,15 +46,10 @@ export default function CategoryPage() {
     }
   })
 
-  const categoryExists = Object.values(CategorySlug).includes(categorySlug as CategorySlug) 
-  const categoryNames = Category
-  const displayName = ((categorySlug.toLowerCase() in categoryNames)
-    ? categoryNames[categorySlug.toLowerCase() as keyof typeof categoryNames]
-    : categorySlug).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase())
+  const matchedCategory = categoryMapBySlug[categorySlug]
+  const displayName = matchedCategory?.name ?? categorySlug
 
-  
-
-  if (!categoryExists) {
+  if (!matchedCategory) {
     return (
       <div className="min-h-screen bg-gray-50">      
 
