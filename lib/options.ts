@@ -6,10 +6,8 @@ import { PrismaAdapter } from "@auth/prisma-adapter"
 import { prisma } from "@/lib/prisma"
 import Google from "next-auth/providers/google"
 
-const isBuild = process.env.SKIP_PRISMA_ADAPTER === "true";
-
 export const options: NextAuthOptions = {
-    adapter: isBuild ? undefined : PrismaAdapter(prisma),
+    adapter: PrismaAdapter(prisma),
     providers: [
         CredentialsProvider({
             name: 'Credentials',
