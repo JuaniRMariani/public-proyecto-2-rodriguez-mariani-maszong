@@ -4,12 +4,11 @@ import type React from "react"
 
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Category } from "@/constants/category"
+import { categoryMapBySlug } from "@/constants/categories"
 import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
@@ -74,9 +73,9 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                   <SelectValue placeholder="Select category" />
                 </SelectTrigger>
                 <SelectContent>
-                  {Object.values(Category).map((category) => (
-                    <SelectItem key={category} value={category}>
-                      {category}
+                  {Object.values(categoryMapBySlug).map((category) => (
+                    <SelectItem key={category.name} value={category.name}>
+                      {category.name}
                     </SelectItem>
                   ))}
                 </SelectContent>

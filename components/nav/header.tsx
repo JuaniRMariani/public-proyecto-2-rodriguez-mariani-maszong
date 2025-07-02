@@ -4,15 +4,12 @@ import {
   User,
   Menu,
   X,
-  Shirt,
   Heart,
   Package,
   Settings,
   LogOut,
-  LinkIcon,
   Tag,
 } from "lucide-react"
-import { PuzzlePieceIcon, CogIcon, LockClosedIcon } from "@heroicons/react/24/outline"
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -26,7 +23,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Sheet, SheetTrigger } from "@/components/ui/sheet"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Dialog, DialogTrigger } from "@/components/ui/dialog"
 import CartSheet from "@/components/cart-sheet"
 import LoginDialog from "@/components/login-dialog"
 import {
@@ -36,66 +33,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { use, useContext, useEffect, useState } from "react"
+import { useContext, useState } from "react"
 import { AuthContext } from "../../context/auth-context"
 import { CartContext } from "../../context/cart-context"
-
-const categories = [
-  {
-    title: "Gear",
-    icon: CogIcon,
-    items: [
-      { name: "Harnesses", href: "/products/harnesses" },
-      { name: "Helmets", href: "/products/helmets" },
-      { name: "Climbing Shoes", href: "/products/climbing-shoes" },
-    ],
-  },
-  {
-    title: "Ropes, Slings & Cords",
-    icon: LinkIcon,
-    items: [
-      { name: "Ropes", href: "/products/ropes" },
-      { name: "Slings", href: "/products/slings" },
-      { name: "Cords", href: "/products/cords" },
-      { name: "Anchor Systems", href: "/products/anchor-systems" },
-    ],
-  },
-  {
-    title: "Hardware",
-    icon: LockClosedIcon,
-    items: [
-      { name: "Carabiners - Quickdraws", href: "/hardware/carabiners-quickdraws" },
-      { name: "Belay & Rapel Devices", href: "/hardware/safety-devices" },
-      { name: "Ascenders - Poleys", href: "/hardware/ascenders-poleys" },
-      { name: "Protection", href: "/hardware/protection" },
-    ],
-  },
-  {
-    title: "Clothing",
-    icon: Shirt,
-    items: [
-      { name: "Jackets", href: "/clothing/jackets" },
-      { name: "Pants", href: "/clothing/pants" },
-      { name: "Footwear", href: "/clothing/footwear" },
-      { name: "Accesories", href: "/clothing/accesories" },
-    ],
-  },
-    {
-    title: "Accesories",
-    icon: PuzzlePieceIcon,
-    items: [
-      { name: "Climbing Holds", href: "/accesories/climbing-holds" },
-      { name: "Chalk", href: "/accesories/chalk" },
-      { name: "Chalk Bags", href: "/accesories/chalk-bags" },
-      { name: "Route Equipment", href: "/accesories/route-equipment" },
-      { name: "Bouldering Pads", href: "/accesories/bouldering-pads" },
-      { name: "Personal Care", href: "/accesories/personal-care" },
-      { name: "Others", href: "/accesories/others" },
-    ],
-  },
-]
-
-
+import { categories } from "../../constants/categories"
 
 export default function Header() {
   const { getTotalItems } = useContext(CartContext);
@@ -104,7 +45,6 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
   const [isLoggingOut, setIsLoggingOut] = useState(false)
-
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -265,7 +205,7 @@ export default function Header() {
                         {category.items.map((item) => (
                           <NavigationMenuLink key={item.name} asChild>
                             <Link
-                              href={item.href}
+                              href={`/category/${item.slug}`}
                               className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-all duration-200 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:scale-105 hover:shadow-sm"
                             >
                               <div className="text-sm font-medium leading-none">{item.name}</div>
@@ -279,7 +219,7 @@ export default function Header() {
               ))}
               <NavigationMenuItem>
                 <Link
-                  href="/products/on-sale"
+                  href="/on-sale"
                   className="flex items-center space-x-1 px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition-all duration-200 hover:scale-105 hover:shadow-sm rounded-md"
                 >
                   <Tag className="h-4 w-4" />
@@ -312,7 +252,7 @@ export default function Header() {
                     {category.items.map((item) => (
                       <Link
                         key={item.name}
-                        href={item.href}
+                        href={`/category/${item.slug}`}
                         className="text-sm text-muted-foreground hover:text-foreground transition-all duration-200 hover:scale-105 p-1 rounded"
                         onClick={() => setIsMenuOpen(false)}
                       >
