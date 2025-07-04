@@ -9,6 +9,10 @@ export async function getAllProducts () {
     return await productService.getProducts()
 }
     
+export async function getProductsByPage (page: number, limit: number, query?: string) {
+    return await productService.getProductsByPage(page, limit, query);
+}
+
 export async function getProduct (id: string) {
     const product = await productService.getProduct(id)
     if(!product){
