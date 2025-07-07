@@ -80,13 +80,11 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
         {/* Product Images */}
         <div className="space-y-4">
           <div className="relative aspect-square overflow-hidden rounded-lg border bg-white">
-            <Image
+            <img
               src={product.image || "/placeholder.svg"}
               alt={product.name || ''}
-              fill
-              className="object-contain p-4"
+              className="w-full h-full object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
-              priority
             />
           </div>
         </div>
