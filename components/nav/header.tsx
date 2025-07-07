@@ -44,7 +44,6 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
-  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -70,19 +69,19 @@ export default function Header() {
 
           <div className="flex items-center space-x-4 text-sm">
             <Link
-              href="/ayuda"
+              href="/help"
               className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Help
             </Link>
             <Link
-              href="/contacto"
+              href="/contact"
               className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Contact
             </Link>
             <Link
-              href="/sucursales"
+              href="/stores"
               className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Stores 
@@ -148,9 +147,7 @@ export default function Header() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={() => {
-                        setIsLoggingOut(true);
                         logout();
-                        setIsLoggingOut(false);
                       }}
                       className="transition-colors duration-200 hover:bg-destructive hover:text-destructive-foreground cursor-pointer"
                     >
@@ -216,22 +213,7 @@ export default function Header() {
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
-              ))}
-              <NavigationMenuItem>
-                <Link
-                  href="/on-sale"
-                  className="flex items-center space-x-1 px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition-all duration-200 hover:scale-105 hover:shadow-sm rounded-md"
-                >
-                  <Tag className="h-4 w-4" />
-                  <span>On Sale!</span>
-                  <Badge
-                    variant="destructive"
-                    className="ml-1 text-xs transition-all duration-200 hover:scale-110 animate-pulse hover:animate-none"
-                  >
-                    50% OFF
-                  </Badge>
-                </Link>
-              </NavigationMenuItem>
+              ))}             
             </NavigationMenuList>
           </NavigationMenu>
         </div>
@@ -262,19 +244,7 @@ export default function Header() {
                   </div>
                 </div>
               ))}
-              <Link
-                href="/ofertas"
-                className="flex items-center space-x-2 font-medium text-red-600 transition-all duration-200 hover:scale-105 hover:text-red-700 p-2 rounded-md hover:bg-red-50"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span>Ofertas</span>
-                <Badge
-                  variant="destructive"
-                  className="text-xs transition-all duration-200 hover:scale-110 animate-pulse hover:animate-none"
-                >
-                  50% OFF
-                </Badge>
-              </Link>
+              
             </div>
           </div>
         </div>
