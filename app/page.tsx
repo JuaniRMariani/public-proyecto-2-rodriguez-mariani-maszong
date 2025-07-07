@@ -11,7 +11,7 @@ export default async function ClimbingStorePage(props: {
   }>;
 }) {
 
-  const PRODUCTS_PER_PAGE = 2
+  const PRODUCTS_PER_PAGE = 8
   const searchParams = await props.searchParams;
   const searchTerm = searchParams?.search || '';
   const currentPage = Number(searchParams?.page) || 1;
