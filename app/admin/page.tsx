@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Users, Package, ShoppingCart, TrendingUp, Plus } from "lucide-react"
+import { Users, Package, ShoppingCart, TrendingUp, Plus, Tag } from "lucide-react"
 import DashboardStats from "@/components/admin/dashboard-stats"
 import UsersTable from "@/components/admin/users-table"
 import ProductsTable from "@/components/admin/products-table"
@@ -16,6 +16,7 @@ import { toast } from "sonner"
 import { CreateUserPayload, UserDTO } from "@/features/users/types"
 import { CreateProductPayload, ProductDTO, UpdateProductPayload } from "@/features/products/types"
 import { OrderDTO } from "@/features/orders/types"
+import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush } from "../Push"
 
 
 export default function AdminDashboard() {
@@ -37,6 +38,24 @@ export default function AdminDashboard() {
   const [showUserForm, setShowUserForm] = useState(false)
   const [editingProduct, setEditingProduct] = useState<ProductDTO | null>(null)
   const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
+
+  
+  
+  const [unsupported, setUnsupported] = useState<boolean>(false);
+  const [subscription, setSubscription] = useState<PushSubscription | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const isUnsupported = notificationUnsupported();
+    setUnsupported(isUnsupported);
+    if (isUnsupported) {
+      return;
+    }
+    checkPermissionStateAndAct(setSubscription);
+  }, []);
+
+
+
 
   useEffect(() => {
     loadUsers()
@@ -193,7 +212,7 @@ export default function AdminDashboard() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4">
+          <TabsList className="grid w-full grid-cols-5">
             <TabsTrigger value="dashboard" className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4" />
               Dashboard
@@ -209,6 +228,10 @@ export default function AdminDashboard() {
             <TabsTrigger value="orders" className="flex items-center gap-2">
               <ShoppingCart className="h-4 w-4" />
               Orders
+            </TabsTrigger>
+            <TabsTrigger value="offers" className="flex items-center gap-2">
+              <Tag className="h-4 w-4" />
+              Offers
             </TabsTrigger>
           </TabsList>
 
@@ -350,6 +373,61 @@ export default function AdminDashboard() {
                 <OrdersTable
                   orders={orders}
                 />
+              )}
+            </div>
+          </TabsContent>
+          <TabsContent value="offers">
+            <div className="space-y-6">
+              <h2 className="text-2xl font-bold">Offers Management</h2>
+              {isLoadingOrders ? (
+                <div className="flex justify-center items-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                  <span className="ml-2">Loading offers...</span>
+                </div>
+              ) : orderError ? (
+                <div className="bg-red-50 border border-red-200 rounded-md p-4">
+                  <p className="text-red-600">Error: {orderError}</p>
+                  <button
+                    onClick={loadOrders}
+                    className="mt-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : (
+                <div>
+                  <button
+                    disabled={unsupported}
+                    className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 transition-colors"
+                    onClick={() => registerAndSubscribe(setSubscription)}>
+                    {unsupported
+                      ? 'Notification Unsupported'
+                      : subscription
+                        ? 'Notification allowed'
+                        : 'Allow notification'}
+                  </button>
+                  {subscription ? (
+                    <>
+                      <input
+                        placeholder={'Type push message ...'}
+                        value={message ?? ''}
+                        onChange={e => setMessage(e.target.value)}
+                      />
+                      <button 
+                        onClick={() => sendWebPush(message)}
+                        className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 transition-colors"
+                      >
+                        Test Web Push
+                      </button>
+                    </>
+                  ) : null}
+                  
+                  <code>
+                    {subscription
+                      ? JSON.stringify(subscription?.toJSON(), undefined, 2)
+                      : 'There is no subscription'}
+                  </code>
+                </div>
               )}
             </div>
           </TabsContent>
