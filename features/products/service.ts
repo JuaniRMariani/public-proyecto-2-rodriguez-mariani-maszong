@@ -20,6 +20,31 @@ export const getProducts = async() => {
     })
 }
 
+export const getProductsByPage = async(page: number, limit: number, searchTerm?: string) => {
+    const skip = (page - 1) * limit;
+    const where = searchTerm ? {
+        OR: [
+            { name: { contains: searchTerm, mode: 'insensitive' as const } },
+            { brand: { contains: searchTerm, mode: 'insensitive' as const } },
+            { category: { contains: searchTerm, mode: 'insensitive' as const } }
+        ]
+    } : {};
+    console.log("WHERE:", JSON.stringify(where, null, 2))
+    console.log("searchTerm:", JSON.stringify(searchTerm, null, 2))
+    
+    const [products, total] = await Promise.all([
+        prisma.product.findMany({
+            where,
+            skip,
+            take: limit,
+            orderBy: { name: 'asc' }
+        }),
+        prisma.product.count({ where })
+    ]);
+    console.log("Products SS:", products)
+    return { products, total };
+}
+
 export const getProduct = async(id: string) => {
     return await prisma.product.findUnique({
         where: { id },

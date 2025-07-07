@@ -158,7 +158,6 @@ export default function CategoryPage() {
                   <ProductCard
                     key={product.id}
                     product={product}
-                    onAddToCart={addToCart}
                   />
                 ))}
               </div>

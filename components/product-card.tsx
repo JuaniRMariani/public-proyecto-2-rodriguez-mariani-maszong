@@ -6,13 +6,15 @@ import { Badge } from "@/components/ui/badge"
 import { ProductDTO } from "@/features/products/types"
 import { useRouter } from "next/navigation"
 import { CartItem } from "@/features/orders/types"
+import { CartContext } from "@/context/cart-context"
+import { useContext } from "react"
 
 interface ProductProps {
   product: ProductDTO
-  onAddToCart: (item: CartItem) => void
 }
 
-export default function ProductCard( { product, onAddToCart }: ProductProps ) {
+export default function ProductCard( { product }: ProductProps ) {
+  const { addToCart } = useContext(CartContext)
   const router = useRouter();
 
   const handleCardClick = () => {
@@ -41,7 +43,7 @@ export default function ProductCard( { product, onAddToCart }: ProductProps ) {
       <CardFooter className="p-4 pt-0">
         <Button
           className="w-full group"
-          onClick={(e) => {e.stopPropagation(); onAddToCart({product: product, quantity: 1})}}
+          onClick={(e) => {e.stopPropagation(); addToCart({product: product, quantity: 1})}}
           variant="default"
           disabled={product.stock === 0}
         >

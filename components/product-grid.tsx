@@ -4,10 +4,9 @@ import { ProductDTO } from "@/features/products/types"
 
 interface ProductGridProps {
   products: ProductDTO[]
-  onAddToCart: (item: CartItem) => void
 }
 
-export default function ProductGrid({ products, onAddToCart }: ProductGridProps ) {
+export default function ProductGrid({ products }: ProductGridProps ) {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -16,7 +15,6 @@ export default function ProductGrid({ products, onAddToCart }: ProductGridProps 
         {products.map((product) => (
           <ProductCard
             product={product}
-            onAddToCart={onAddToCart}
             key={product.id}
           />
         ))}
