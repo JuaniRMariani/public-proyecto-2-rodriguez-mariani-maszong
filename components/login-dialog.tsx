@@ -8,31 +8,34 @@ import { DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { set } from "zod"
+import LoadingSpinner from "./ui/loading-spinner"
 
-export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLoggingIn: (isLoggingIn: boolean) => void; isLoggingIn: boolean }) {
+export default function LoginDialog({ setIsLoggingIn, isLoggingIn, Login }: { setIsLoggingIn: (isLoggingIn: boolean) => void; isLoggingIn: boolean; Login: (username: string, password: string) => Promise<{ ok: boolean; error?: string }> }) {
   const [isOpen, setIsOpen] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
 
-  const handleLogin = (e: React.FormEvent) => {
+
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+
     if (!username || !password) {
-      alert("Please enter both username and password.");
+      setError('Username and password are required');
       return;
     }
 
-    signIn("credentials", {
-      username,
-      password,
-      callbackUrl: "/",
-    }).catch((error) => {
-      console.error("Login failed:", error);
-      alert("Login failed. Please check your credentials.");
-    });
-
-    setIsOpen(false);
+    setIsLoggingIn(true);
+    const result = await Login(username, password);
+    if (result.ok) {
+      setIsOpen(false);
+      setIsLoggingIn(false);
+    } else {
+      setError(result.error || 'Login failed');
+      setIsLoggingIn(false);
+    }
   }
+
 
   const handleGoogleLogin = () => {
     setIsLoggingIn(true);
@@ -84,11 +87,10 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
         </svg>
         {isLoggingIn ? "Redirecting..." : "Continue with Google"}
       </Button>
-      { isLoggingIn && (
-        <div className="text-center text-sm text-black mt-4">
-          Logging in...
-        </div>                
-      )}                      
+      {isLoggingIn && <LoadingSpinner text="Logging in..." />}
+      {error && (
+        <p className="text-sm font-semibold text-red-500 mt-2 text-center">{error}</p>
+      )}
       <div className="text-center text-sm text-black mt-4">
         Don't have an account? <a href="/register" className="text-blue-500 hover:underline">Register</a>
       </div>

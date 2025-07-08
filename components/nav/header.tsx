@@ -40,7 +40,7 @@ import { categories } from "../../constants/categories"
 
 export default function Header() {
   const { getTotalItems } = useContext(CartContext);
-  const { isLoggedIn, username, logout } = useContext(AuthContext);
+  const { isLoggedIn, username, logout, login } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
@@ -165,7 +165,7 @@ export default function Header() {
                     Login
                   </Button>
                 </DialogTrigger>        
-                <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} />
+                <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} Login={login}/>
               </Dialog>
             )}
 

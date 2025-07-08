@@ -12,6 +12,7 @@ import { categoryMapBySlug } from "@/constants/categories"
 import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
+import Image from "next/image"
 
 interface ProductFormProps {
   product?: any
@@ -31,6 +32,33 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
     description: product?.description || "",
     details: product?.details || "",
   })
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0]
+  if (!file) return
+
+  try {
+    const signatureRes = await fetch("/api/upload", { method: "POST" })
+    const { timestamp, signature, apiKey, cloudName, folder } = await signatureRes.json()
+
+    const form = new FormData()
+    form.append("file", file)
+    form.append("api_key", apiKey)
+    form.append("timestamp", timestamp)
+    form.append("signature", signature)
+    form.append("folder", folder)
+
+    const uploadRes = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+      method: "POST",
+      body: form,
+    })
+
+    const data = await uploadRes.json()
+    setFormData({ ...formData, image: data.secure_url })
+  } catch (err) {
+    console.error("Upload failed", err)
+  }
+}
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -117,11 +145,21 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               <Label htmlFor="image">Image URL</Label>
               <Input
                 id="image"
-                value={formData.image}
-                onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleImageUpload(e)}
                 disabled={isLoading}
               />
-              </div>
+              {typeof formData.image === "string" && formData.image.startsWith("http") && (
+                <Image
+                  src={formData.image}
+                  alt="Preview"
+                  width={128}
+                  height={128}
+                  className="w-32 mt-2 rounded-md"
+                />
+              )}
+            </div>
             <div className="space-y-2">
               <Label htmlFor="details">Details</Label>
               <Textarea
