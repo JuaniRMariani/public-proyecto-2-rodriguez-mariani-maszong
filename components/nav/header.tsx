@@ -44,7 +44,6 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
-  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -70,20 +69,20 @@ export default function Header() {
 
           <div className="hidden md:flex items-center space-x-4 text-sm">
             <Link
-              href="/ayuda"
-              className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              href="/help"
+              className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Help
             </Link>
             <Link
-              href="/contacto"
+              href="/contact"
               className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Contact
             </Link>
             <Link
-              href="/sucursales"
-              className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              href="/stores"
+              className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Stores 
             </Link>
@@ -145,9 +144,7 @@ export default function Header() {
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={() => {
-                        setIsLoggingOut(true);
                         logout();
-                        setIsLoggingOut(false);
                       }}
                       className="transition-colors duration-200 hover:bg-destructive hover:text-destructive-foreground cursor-pointer"
                     >
@@ -213,7 +210,7 @@ export default function Header() {
                     </div>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
-              ))}
+              ))}             
             </NavigationMenuList>
           </NavigationMenu>
         </div>
@@ -244,6 +241,7 @@ export default function Header() {
                   </div>
                 </div>
               ))}
+              
             </div>
           </div>
         </div>

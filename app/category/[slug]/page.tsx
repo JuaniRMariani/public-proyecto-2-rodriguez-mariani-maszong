@@ -6,8 +6,8 @@ export default async function CategoryPage({
   params,
   searchParams,
 }: {
-  params: { slug: string }
-  searchParams?: { page?: string }
+  params: { slug: string };
+  searchParams?: { page?: string };
 }) {
 
   const PRODUCTS_PER_PAGE = 4
