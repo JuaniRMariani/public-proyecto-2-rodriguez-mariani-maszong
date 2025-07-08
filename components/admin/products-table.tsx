@@ -13,7 +13,7 @@ import { AlertDialogHeader, AlertDialogFooter } from "../ui/alert-dialog"
 interface ProductsTableProps {
   products: ProductDTO[]
   onEdit: (product: ProductDTO) => void
-  onDelete: (id: string) => void
+  onDelete: (product: ProductDTO) => void
 }
 
 export default function ProductsTable({ products, onEdit, onDelete }: ProductsTableProps) {
@@ -28,7 +28,7 @@ export default function ProductsTable({ products, onEdit, onDelete }: ProductsTa
 
   const handleConfirmDelete = () => {
     if (productToDelete) {
-      onDelete(productToDelete.id)
+      onDelete(productToDelete)
       setDeleteDialogOpen(false)
       setProductToDelete(null)
     }

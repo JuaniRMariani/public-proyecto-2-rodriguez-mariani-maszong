@@ -13,10 +13,11 @@ import { getAllUsers, createUser, updateUser, deleteUser } from "@/features/user
 import { getAllProducts, createProduct, updateProduct, deleteProduct } from "@/features/products/actions"
 import { getAllOrders } from "@/features/orders/actions"
 import { toast } from "sonner"
-import { CreateUserPayload, UserDTO } from "@/features/users/types"
+import { CreateUserPayload, UpdateUserPayload, UserDTO } from "@/features/users/types"
 import { CreateProductPayload, ProductDTO, UpdateProductPayload } from "@/features/products/types"
 import { OrderDTO } from "@/features/orders/types"
-import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush } from "../Push"
+import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush, unsubscribe } from "../Push"
+import { Button } from "@/components/ui/button"
 
 
 export default function AdminDashboard() {
@@ -120,6 +121,9 @@ export default function AdminDashboard() {
 
       setUsers((prevUsers) => [...prevUsers, newUser])
       setShowUserForm(false)
+
+      handleNotificationPush("New User Added: "+ userData.username + " - " + userData.email)
+      
       toast.success("User created successfully")
     } catch (error: any) {
       console.error("Error creating user:", error)
@@ -127,7 +131,7 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleEditUser = async (userData: UpdateProductPayload) => {
+  const handleEditUser = async (userData: UpdateUserPayload) => {
     if (!editingUser) {
       toast.error("No user selected for editing")
       return
@@ -138,6 +142,9 @@ export default function AdminDashboard() {
       setUsers((prevUsers) => prevUsers.map((user) => (user.id === editingUser.id ? updatedUser : user)))
       setEditingUser(null)
       setShowUserForm(false)
+
+      handleNotificationPush("User Updated: "+ userData.username + " - " + userData.email)
+
       toast.success("User updated successfully")
     } catch (error: any) {
       console.error("Error updating user:", error)
@@ -145,10 +152,13 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleDeleteUser = async (id: string) => {
+  const handleDeleteUser = async (userData: UserDTO) => {
     try {
-      await deleteUser(id)
-      setUsers((prevUsers) => prevUsers.filter((user) => user.id !== id))
+      await deleteUser(userData.id)
+      setUsers((prevUsers) => prevUsers.filter((user) => user.id !== userData.id))
+
+      handleNotificationPush("User Deleted: "+ userData.username + " - " + userData.email)
+
       toast.success("User deleted successfully")
     } catch (error : any) {
       console.error("Error deleting user:", error)
@@ -164,6 +174,9 @@ export default function AdminDashboard() {
         { ...newProduct, createdAt: newProduct.createdAt instanceof Date ? newProduct.createdAt : new Date(newProduct.createdAt) }
       ])
       setShowProductForm(false)
+
+      handleNotificationPush("New Product Added: "+ productData.brand + " - " + productData.name)
+
       toast.success("Product added successfully")
     } catch (error: any) {
       console.error("Error adding product:", error)
@@ -185,6 +198,9 @@ export default function AdminDashboard() {
       )
       setEditingProduct(null)
       setShowProductForm(false)
+
+      handleNotificationPush("Product Updated: "+ productData.brand + " - " + productData.name)
+
       toast.success("Product edited successfully")
     } catch (error: any) {
       console.error("Error editing product:", error)
@@ -192,10 +208,13 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleDeleteProduct = (id: any) => {
+  const handleDeleteProduct = (productData: ProductDTO) => {
     try{
-      deleteProduct(id)
-      setProducts(products.filter((product) => product.id !== id))
+      deleteProduct(productData.id)
+      setProducts(products.filter((product) => product.id !== productData.id))
+
+      handleNotificationPush("Product Deleted: "+ productData.brand + " - " + productData.name)
+
       toast.success("Product deleted successfully")
     } catch (error: any) {
       console.error("Error deleting product:", error)
@@ -203,16 +222,62 @@ export default function AdminDashboard() {
     }
   }
 
+  const handleNotificationPush = (message: string) => {
+    if (unsupported) {
+      toast.error("Web Push notifications are not supported in this browser")
+      return
+    }
+    if (!message) {
+      toast.error("Please enter a message to send")
+      return
+    }
+    if (!subscription) {
+      registerAndSubscribe(setSubscription)
+    }
+    sendWebPush(message)
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
-          <p className="text-gray-600 mt-2">Manage your ClimbGear store</p>
+        <div className="flex justify-between items-center mb-6">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+            <p className="text-gray-600 mt-2">Manage your ClimbGear store</p>
+          </div>
+          <div className="flex flex-col items-center gap-4">
+            <Button
+              disabled={unsupported}
+              variant={
+                unsupported
+                ? 'default'
+                : subscription
+                  ? 'destructive'
+                  : 'default'
+              }
+              onClick={
+                subscription 
+                  ? () => unsubscribe(setSubscription) 
+                  : () => registerAndSubscribe(setSubscription)
+              }>
+              {unsupported
+                ? 'Notifications Unsupported'
+                : subscription
+                  ? 'Disable Notifications'
+                  : 'Allow Notifications'
+              }
+            </Button>
+              {unsupported
+                ? 'Notifications Unsupported'
+                : subscription
+                  ? 'Notifications Allowed'
+                  : 'Notifications Disabled'
+              }
+            </div>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-5">
+          <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="dashboard" className="flex items-center gap-2">
               <TrendingUp className="h-4 w-4" />
               Dashboard
@@ -228,10 +293,6 @@ export default function AdminDashboard() {
             <TabsTrigger value="orders" className="flex items-center gap-2">
               <ShoppingCart className="h-4 w-4" />
               Orders
-            </TabsTrigger>
-            <TabsTrigger value="offers" className="flex items-center gap-2">
-              <Tag className="h-4 w-4" />
-              Offers
             </TabsTrigger>
           </TabsList>
 
@@ -373,61 +434,6 @@ export default function AdminDashboard() {
                 <OrdersTable
                   orders={orders}
                 />
-              )}
-            </div>
-          </TabsContent>
-          <TabsContent value="offers">
-            <div className="space-y-6">
-              <h2 className="text-2xl font-bold">Offers Management</h2>
-              {isLoadingOrders ? (
-                <div className="flex justify-center items-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                  <span className="ml-2">Loading offers...</span>
-                </div>
-              ) : orderError ? (
-                <div className="bg-red-50 border border-red-200 rounded-md p-4">
-                  <p className="text-red-600">Error: {orderError}</p>
-                  <button
-                    onClick={loadOrders}
-                    className="mt-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
-                  >
-                    Retry
-                  </button>
-                </div>
-              ) : (
-                <div>
-                  <button
-                    disabled={unsupported}
-                    className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 transition-colors"
-                    onClick={() => registerAndSubscribe(setSubscription)}>
-                    {unsupported
-                      ? 'Notification Unsupported'
-                      : subscription
-                        ? 'Notification allowed'
-                        : 'Allow notification'}
-                  </button>
-                  {subscription ? (
-                    <>
-                      <input
-                        placeholder={'Type push message ...'}
-                        value={message ?? ''}
-                        onChange={e => setMessage(e.target.value)}
-                      />
-                      <button 
-                        onClick={() => sendWebPush(message)}
-                        className="bg-primary text-primary-foreground px-4 py-2 rounded-md hover:bg-primary/90 flex items-center gap-2 transition-colors"
-                      >
-                        Test Web Push
-                      </button>
-                    </>
-                  ) : null}
-                  
-                  <code>
-                    {subscription
-                      ? JSON.stringify(subscription?.toJSON(), undefined, 2)
-                      : 'There is no subscription'}
-                  </code>
-                </div>
               )}
             </div>
           </TabsContent>

@@ -12,6 +12,7 @@ import { categoryMapBySlug } from "@/constants/categories"
 import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
+import { subscribe } from "diagnostics_channel"
 
 interface ProductFormProps {
   product?: any
@@ -123,22 +124,22 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               />
               </div>
             <div className="space-y-2">
-              <Label htmlFor="details">Details</Label>
+              <Label htmlFor="description">Description</Label>
               <Textarea
-                id="details"
-                value={formData.details}
-                onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                id="description"
+                value={formData.description}
+                onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 rows={3}
                 disabled={isLoading}
               />
               </div>              
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="details">Details</Label>
             <Textarea
-              id="description"
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              id="details"
+              value={formData.details}
+              onChange={(e) => setFormData({ ...formData, details: e.target.value })}
               rows={3}
               disabled={isLoading}
             />
@@ -148,12 +149,12 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
                 type="submit"
                 loading={isLoading}
                 loadingText={product ? "Updating Product..." : "Creating Product..."}
-              >
-                {product ? "Update Product" : "Add Product"}
-              </LoadingButton>
-              <LoadingButton type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
-                Cancel
-              </LoadingButton>
+            >
+              {product ? "Update Product" : "Add Product"}
+            </LoadingButton>
+            <LoadingButton type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
+              Cancel
+            </LoadingButton>
           </div>
         </form>
       </CardContent>

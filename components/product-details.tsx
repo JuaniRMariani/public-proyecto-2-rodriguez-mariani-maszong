@@ -167,11 +167,7 @@ export default function ProductDetails({ product }: ProductDetailsProps) {
       <div className="mt-12">
         <div className="prose max-w-none">
           <h3 className="text-xl font-semibold mb-4">Technical Specifications and Details</h3>
-          <table className="w-full border-collapse">
-            <tbody>
-              {/* Add technical details if needed */}
-            </tbody>
-          </table>
+          <p style={{ whiteSpace: 'pre-line' }}>{product.details}</p>
         </div>
       </div>
     </div>

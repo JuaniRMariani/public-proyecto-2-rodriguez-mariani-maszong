@@ -12,7 +12,7 @@ import { useState } from "react"
 interface UsersTableProps {
   users: UserDTO[]
   onEdit: (user: UserDTO) => void
-  onDelete: (id: string) => void
+  onDelete: (user: UserDTO) => void
 }
 
 export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps) {
@@ -27,7 +27,7 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
 
   const handleConfirmDelete = () => {
     if (userToDelete) {
-      onDelete(userToDelete.id)
+      onDelete(userToDelete)
       setDeleteDialogOpen(false)
       setUserToDelete(null)
     }

@@ -42,14 +42,9 @@ async function subscribe(onSubscribe: (subs: PushSubscription | null) => void): 
   
   try {
     const registration = await navigator.serviceWorker.ready;
-
-    // Obtener suscripción existente
-    const existingSubscription = await registration.pushManager.getSubscription();
-
-    if (existingSubscription) {
-      console.log('Unsubscribing existing push subscription...');
-      await existingSubscription.unsubscribe();
-    }
+    
+    // Si ya existe una suscripción, la eliminamos
+    unsubscribe(onSubscribe);
 
     // Crear nueva suscripción con la VAPID actual
     const newSubscription = await registration.pushManager.subscribe({
@@ -64,6 +59,23 @@ async function subscribe(onSubscribe: (subs: PushSubscription | null) => void): 
   } catch (e) {
     console.error('Failed to subscribe cause of: ', e);
   }
+}
+
+export async function unsubscribe(onSubscribe: (subs: PushSubscription | null) => void): Promise<void> {
+    try{
+        const registration = await navigator.serviceWorker.ready;
+        const existingSubscription = await registration.pushManager.getSubscription();
+        
+        if (existingSubscription) {
+            console.log('Unsubscribing existing push subscription...');
+            await existingSubscription.unsubscribe();
+            onSubscribe(null);
+            console.log('Unsubscribed successfully.');
+        }
+    }
+    catch (e) {
+        console.error('Failed to unsubscribe cause of: ', e);
+    }
 }
 
 async function submitSubscription(subscription: PushSubscription): Promise<void> {
