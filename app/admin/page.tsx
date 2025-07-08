@@ -99,7 +99,6 @@ export default function AdminDashboard() {
       setIsLoadingOrders(true)
       setOrderError(null)
       const ordersData = await getAllOrders()
-      console.log("Orders data:", ordersData)
       setOrders(
         ordersData.map((order: any) => ({
           ...order,

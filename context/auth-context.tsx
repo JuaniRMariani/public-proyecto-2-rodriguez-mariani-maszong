@@ -6,16 +6,16 @@ import { createContext, type ReactNode } from "react"
 interface AuthContextType {
   isLoggedIn: boolean
   username: string
-  login: (username: string, password: string) => Promise<boolean>
-  loginWithGoogle: () => Promise<boolean>
+  login: (username: string, password: string) => Promise<{ ok: boolean; error?: string }>
+  loginWithGoogle: () => Promise<{ ok: boolean; error?: string }>
   logout: () => void
 }
 
 export const AuthContext = createContext<AuthContextType>({
   isLoggedIn: false,
   username: "",
-  login: async () => false,
-  loginWithGoogle: async () => false,
+  login: async () => ({ ok: false }),
+  loginWithGoogle: async () => ({ ok: false }),
   logout: () => {},
 })
 
@@ -31,20 +31,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         username,
         password,
       });
-      return !!result?.ok;
+      if (result?.error) {
+        return { ok: false, error: result.error };
+      }
+      return { ok: true };
     } catch (error) {
-      console.error('Error en login:', error);
-      return false;
+      return { ok: false, error: 'Error en login' };
     }
   };
 
   const loginWithGoogle = async () => {
     try {
       const result = await signIn('google', { redirect: false });
-      return !!result?.ok;
+      if (result?.error) {
+        console.error('Error en login con Google:', result.error);
+        return { ok: false, error: result.error };
+      }
+      return { ok: true };
     } catch (error) {
       console.error('Error en login con Google:', error);
-      return false;
+      return { ok: false, error: 'Error en login con Google' };
     }
   };
 
