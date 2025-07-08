@@ -3,16 +3,14 @@
 import type React from "react"
 
 import { useState, useContext } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { ChevronRight, Minus, Plus, ShoppingCart, Truck, ArrowLeft } from "lucide-react"
 import { CartContext } from "@/context/cart-context"
-import { ProductDTO } from "../features/products/types"
+import { ProductDTO } from "../../features/products/types"
 
 interface ProductDetailsProps {
   product: ProductDTO

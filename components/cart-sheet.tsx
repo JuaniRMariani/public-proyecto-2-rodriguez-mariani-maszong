@@ -24,7 +24,7 @@ export default function CartSheet( {isOpen, onOpenChange}: CartSheetProps) {
   }
 
   return (
-    <SheetContent className="bg-white">
+    <SheetContent className="bg-white max-w-5/6 w-full">
       <SheetHeader>
         <SheetTitle>Shopping Cart</SheetTitle>
       </SheetHeader>

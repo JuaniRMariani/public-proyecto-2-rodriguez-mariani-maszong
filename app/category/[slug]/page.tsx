@@ -1,4 +1,4 @@
-import CategoryPageContent from "@/components/category-page";
+import CategoryPageContent from "@/components/pages/CategoryPage";
 import { getProductsByCategoryByPage } from "@/features/products/actions"
 
 

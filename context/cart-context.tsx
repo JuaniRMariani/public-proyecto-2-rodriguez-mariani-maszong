@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useState, type ReactNode } from "react"
+import { createContext, useEffect, useState, type ReactNode } from "react"
 import { CartItem } from "@/features/orders/types"
 
 interface CartContextType {
@@ -23,6 +23,18 @@ export const CartContext = createContext<CartContextType>({
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItem[]>([])
+
+  useEffect(() => {
+    const storedCart = localStorage.getItem("cartItems");
+    if (storedCart) {
+      setCartItems(JSON.parse(storedCart));
+    }
+  }, []);
+
+  // guardar carrito cada vez que cambia
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }, [cartItems]);
 
   const addToCart = (newItem: CartItem) => {
     setCartItems((prev) => {

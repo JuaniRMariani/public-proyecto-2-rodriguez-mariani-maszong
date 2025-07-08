@@ -1,6 +1,6 @@
 
+import ProductDetails from "@/components/pages/ProductPage";
 import { getProduct } from "@/features/products/actions";
-import ProductDetails from "@/components/product-details";
 import { ProductDTO } from "@/features/products/types";
 
 interface PageProps {

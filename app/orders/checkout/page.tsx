@@ -18,7 +18,7 @@ export default function CheckoutPage() {
   const [preferenceId, setPreferenceId] = useState<string | null>(null)
 
   const subtotal = getTotalPrice()
-  const shipping = subtotal >= 50000 ? 0 : 2500
+  const shipping = subtotal >= 50 ? 0 : 10
   const tax = Math.round(subtotal * 0.21) // 21% IVA
   const total = subtotal + shipping + tax
 
@@ -60,7 +60,7 @@ export default function CheckoutPage() {
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between w-full mx-auto py-8 gap-4">
           <div className="flex items-center space-x-4">
             <Button variant="ghost">
               <Link href="/" className="flex items-center">
@@ -107,9 +107,6 @@ export default function CheckoutPage() {
                     <div className="border rounded-lg bg-white">
                       <div className="text-center">
                         <PaymentBrick preferenceId={preferenceId} setIsRedirecting={setIsRedirecting}/>
-                        <Button>
-                          <Link href="/checkout/success?payment_id=123456&status=approved">Simular pago exitoso</Link>
-                        </Button>
                       </div>
                     </div>
                 ) : (

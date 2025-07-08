@@ -41,7 +41,7 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
   }
 
   return (
-    <DialogContent className="sm:max-w-md">
+    <DialogContent className="sm:max-w-md bg-white">
       <DialogHeader>
         <DialogTitle>Login to ClimbGear</DialogTitle>
       </DialogHeader>
