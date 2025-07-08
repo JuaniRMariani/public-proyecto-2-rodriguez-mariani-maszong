@@ -1,10 +1,10 @@
 "use client"
 
 import type React from "react"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
 
-import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -12,6 +12,7 @@ import { UserRole } from "@/constants/userRole"
 import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
+import { createUserSchema, CreateUserInput } from "@/features/users/schema"
 
 interface UserFormProps {
   user?: any
@@ -21,17 +22,35 @@ interface UserFormProps {
 
 export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
   const { isLoading, withLoading } = useLoading()
-  const [formData, setFormData] = useState({
-    username: user?.username || "",
-    name: user?.name || "",
-    password: user?.password || "",
-    email: user?.email || "",
-    provider: user?.provider || "local",
-    role: user?.role || "user",
+  // const [formData, setFormData] = useState({
+  //   username: user?.username || "",
+  //   name: user?.name || "",
+  //   password: user?.password || "",
+  //   email: user?.email || "",
+  //   provider: user?.provider || "local",
+  //   role: user?.role || "user",
+  // })
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors }
+  } = useForm<CreateUserInput>({
+    resolver: zodResolver(createUserSchema) as any,
+    defaultValues: {
+      username: user?.username || "",
+      name: user?.name || "",
+      password: user?.password || "",
+      email: user?.email || "",
+      provider: user?.provider || "local",
+      role: user?.role || "user",
+    }
   })
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
+  const watchedRole = watch("role")
+
+  const submitHandler = async (formData: CreateUserInput) => {
     await withLoading(async () => {
       await onSubmit(formData)
     })
@@ -44,49 +63,53 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
         <CardTitle>{user ? "Edit User" : "Add New User"}</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={handleSubmit} className="space-y-4">          
+        <form onSubmit={handleSubmit(submitHandler)} className="space-y-4">          
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="username">Username</Label>
+              <Label htmlFor="username">Username *</Label>
               <Input
                 id="username"
-                value={formData.username}
-                onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                {...register("username")}
                 disabled={isLoading} 
+                required
               />
+              {errors.username && <p className="text-sm text-red-500">{errors.username.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="name">Full Name</Label>
+              <Label htmlFor="name">Full Name *</Label>
               <Input
                 id="name"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                {...register("name")}
                 disabled={isLoading}
+                required
               />
+              {errors.name && <p className="text-sm text-red-500">{errors.name.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Password *</Label>
               <Input
                 id="password"
                 type="password"
-                value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                {...register("password")}
                 disabled={isLoading}
+                required
               />
+              {errors.password && <p className="text-sm text-red-500">{errors.password.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">Email *</Label>
               <Input
                 id="email"
                 type="email"
-                value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                disabled={isLoading}
+               {...register("email")}
+               disabled={isLoading}
+                required
               />
+              {errors.email && <p className="text-sm text-red-500">{errors.email.message}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="role">Role</Label>
-              <Select value={formData.role} onValueChange={(value) => setFormData({ ...formData, role: value })}>
+              <Label htmlFor="role">Role *</Label>
+              <Select value={watchedRole} onValueChange={(value) => setValue("role", value)} disabled={isLoading} required>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
@@ -98,6 +121,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
                   ))}
                 </SelectContent>
               </Select>
+              {errors.role && <p className="text-sm text-red-500">{errors.role.message}</p>}
             </div>
             <div className="space-y-2">
               

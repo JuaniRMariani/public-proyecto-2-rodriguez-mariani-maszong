@@ -12,7 +12,6 @@ import { categoryMapBySlug } from "@/constants/categories"
 import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
-import { subscribe } from "diagnostics_channel"
 
 interface ProductFormProps {
   product?: any
@@ -25,10 +24,10 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
   const [formData, setFormData] = useState({
     name: product?.name || "",
     brand: product?.brand || "",
-    category: product?.category || "",
+    category: product?.category,
     price: product?.price?.toString() || "",
     stock: product?.stock || "",
-    image: product?.image || "",
+    image: product?.image,
     description: product?.description || "",
     details: product?.details || "",
   })
@@ -54,7 +53,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Product Name</Label>
+              <Label htmlFor="name">Product Name *</Label>
               <Input
                 id="name"
                 value={formData.name}
@@ -64,11 +63,12 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="category">Category</Label>
+              <Label htmlFor="category">Category *</Label>
               <Select
                 value={formData.category}
                 onValueChange={(value) => setFormData({ ...formData, category: value })}
                 disabled={isLoading}
+                required
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select category" />
@@ -83,7 +83,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="price">Price</Label>
+              <Label htmlFor="price">Price *</Label>
               <Input
                 id="price"
                 type="number"
@@ -95,7 +95,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="stock">Stock</Label>
+              <Label htmlFor="stock">Stock *</Label>
               <Input
                 id="stock"
                 type="number"
@@ -106,12 +106,13 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="brand">Brand</Label>
+              <Label htmlFor="brand">Brand *</Label>
               <Input
                 id="brand"
                 value={formData.brand}
                 onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
                 disabled={isLoading}
+                required
               />
             </div>
             <div className="space-y-2">
