@@ -217,21 +217,6 @@ export default function Header() {
                   </NavigationMenuContent>
                 </NavigationMenuItem>
               ))}
-              <NavigationMenuItem>
-                <Link
-                  href="/on-sale"
-                  className="flex items-center space-x-1 px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 transition-all duration-200 hover:scale-105 hover:shadow-sm rounded-md"
-                >
-                  <Tag className="h-4 w-4" />
-                  <span>On Sale!</span>
-                  <Badge
-                    variant="destructive"
-                    className="ml-1 text-xs transition-all duration-200 hover:scale-110 animate-pulse hover:animate-none"
-                  >
-                    50% OFF
-                  </Badge>
-                </Link>
-              </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
         </div>
