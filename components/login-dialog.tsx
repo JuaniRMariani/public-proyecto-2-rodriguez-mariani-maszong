@@ -14,6 +14,7 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
   const [isOpen, setIsOpen] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [isLoggingInWithGoogle, setIsLoggingInWithGoogle] = useState(false);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -36,6 +37,7 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
 
   const handleGoogleLogin = () => {
     setIsLoggingIn(true);
+    setIsLoggingInWithGoogle(true);
     signIn("google", { callbackUrl: "/" });
     setIsOpen(false);
   }
@@ -82,7 +84,12 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn }: { setIsLogg
             fill="#EA4335"
           />
         </svg>
-        {isLoggingIn ? "Redirecting..." : "Continue with Google"}
+        {isLoggingInWithGoogle 
+          ? "Redirecting..." 
+          : isLoggingIn 
+            ? "Logging in..." 
+            : "Continue with Google"
+        }
       </Button>
       { isLoggingIn && (
         <div className="text-center text-sm text-black mt-4">
