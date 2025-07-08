@@ -22,14 +22,7 @@ interface UserFormProps {
 
 export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
   const { isLoading, withLoading } = useLoading()
-  // const [formData, setFormData] = useState({
-  //   username: user?.username || "",
-  //   name: user?.name || "",
-  //   password: user?.password || "",
-  //   email: user?.email || "",
-  //   provider: user?.provider || "local",
-  //   role: user?.role || "user",
-  // })
+
   const {
     register,
     handleSubmit,

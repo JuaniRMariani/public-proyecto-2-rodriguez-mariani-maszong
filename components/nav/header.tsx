@@ -63,15 +63,15 @@ export default function Header() {
               height={40}
               className="h-8 w-8 sm:h-12 sm:w-12 transition-transform duration-200 group-hover:rotate-12"
             />
-            <span className="text-2xl font-bold hidden sm:block text-gray-900 hover:text-green-600 transition-colors duration-200">
+            <span className="text-2xl font-bold text-gray-900 hover:text-green-600 transition-colors duration-200">
               ClimbGear
             </span>
           </Link>
 
-          <div className="flex items-center space-x-4 text-sm">
+          <div className="hidden md:flex items-center space-x-4 text-sm">
             <Link
               href="/ayuda"
-              className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Help
             </Link>
@@ -83,7 +83,7 @@ export default function Header() {
             </Link>
             <Link
               href="/sucursales"
-              className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
             >
               Stores 
             </Link>
@@ -116,11 +116,14 @@ export default function Header() {
                       size="sm"
                       className="relative group transition-all duration-200 hover:scale-105"
                     >
-                      <User className="h-5 w-5 mr-2 transition-transform duration-200 group-hover:scale-110" />
-                      {username}
+                      <User className="h-4 w-4  transition-transform duration-200 group-hover:scale-110 md:mr-2" />
+                      <div className="hidden md:block">{username}</div>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-56">
+                    <h4 className="ml-2 mb-2 text-l font-semibold">{username}</h4>
+                    <DropdownMenuSeparator />
+
                     <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
                       <User className="mr-2 h-4 w-4" />
                       <span>Mi Account</span>
@@ -134,16 +137,10 @@ export default function Header() {
                         </Link>
                       </DropdownMenuItem>
                     ) : (
-                      <>
-                        <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                          <Package className="mr-2 h-4 w-4" />
-                          <span>My Purchases</span>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                          <Heart className="mr-2 h-4 w-4" />
-                          <span>My Wishlist</span>
-                        </DropdownMenuItem>
-                      </>
+                      <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
+                        <Package className="mr-2 h-4 w-4" />
+                        <span>My Purchases</span>
+                      </DropdownMenuItem>
                     )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
@@ -247,19 +244,6 @@ export default function Header() {
                   </div>
                 </div>
               ))}
-              <Link
-                href="/ofertas"
-                className="flex items-center space-x-2 font-medium text-red-600 transition-all duration-200 hover:scale-105 hover:text-red-700 p-2 rounded-md hover:bg-red-50"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                <span>Ofertas</span>
-                <Badge
-                  variant="destructive"
-                  className="text-xs transition-all duration-200 hover:scale-110 animate-pulse hover:animate-none"
-                >
-                  50% OFF
-                </Badge>
-              </Link>
             </div>
           </div>
         </div>
