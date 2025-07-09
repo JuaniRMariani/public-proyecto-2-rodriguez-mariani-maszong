@@ -40,8 +40,6 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<ProductDTO | null>(null)
   const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
 
-  
-  
   const [unsupported, setUnsupported] = useState<boolean>(false);
   const [subscription, setSubscription] = useState<PushSubscription | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -54,8 +52,6 @@ export default function AdminDashboard() {
     }
     checkPermissionStateAndAct(setSubscription);
   }, []);
-
-
 
 
   useEffect(() => {

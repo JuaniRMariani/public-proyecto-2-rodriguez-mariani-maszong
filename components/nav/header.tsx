@@ -4,11 +4,8 @@ import {
   User,
   Menu,
   X,
-  Heart,
-  Package,
   Settings,
   LogOut,
-  Tag,
 } from "lucide-react"
 import {
   NavigationMenu,
@@ -33,17 +30,34 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useContext, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import { AuthContext } from "../../context/auth-context"
 import { CartContext } from "../../context/cart-context"
 import { categories } from "../../constants/categories"
+import { useSession } from "next-auth/react"
+import { UserDTO } from "@/features/users/types"
+import { getUser } from "@/features/users/actions"
+import { useRouter } from "next/navigation"
 
 export default function Header() {
+  const router = useRouter();
+  const { data: session } = useSession()
   const { getTotalItems } = useContext(CartContext);
   const { isLoggedIn, username, logout, login } = useContext(AuthContext);
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
+  const [user, setUser] = useState<UserDTO | null>(null);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      if (session?.user) {
+        const dataUser = await getUser(session.user.id)
+        setUser(dataUser);
+      }
+    };
+    fetchUser();
+  }, [session?.user])
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -123,24 +137,17 @@ export default function Header() {
                     <h4 className="ml-2 mb-2 text-l font-semibold">{username}</h4>
                     <DropdownMenuSeparator />
 
-                    <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                      <User className="mr-2 h-4 w-4" />
-                      <span>Mi Account</span>
+                    <DropdownMenuItem onClick={() => { router.push("/profile") }} className="transition-colors duration-200 hover:bg-accent cursor-pointer">
+                          <User className="mr-2 h-4 w-4" />
+                          <span>Mi Account</span>
                     </DropdownMenuItem>
 
-                    {username === "Admin User" ? (               
-                      <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                        <Link href="/admin" className="flex items-center space-x-2">
+                    {user?.role === "admin" ? (               
+                      <DropdownMenuItem onClick={() => { router.push("/admin") }} className="transition-colors duration-200 hover:bg-accent cursor-pointer">
                           <Settings className="mr-2 h-4 w-4" />
                           <span>Admin Section</span>
-                        </Link>
                       </DropdownMenuItem>
-                    ) : (
-                      <DropdownMenuItem className="transition-colors duration-200 hover:bg-accent cursor-pointer">
-                        <Package className="mr-2 h-4 w-4" />
-                        <span>My Purchases</span>
-                      </DropdownMenuItem>
-                    )}
+                    ) : null}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
                       onClick={() => {

@@ -3,7 +3,7 @@
 import * as userService from "./service"
 import { createUserSchema, updateUserSchema } from "./schema";
 import { ValidationError } from "@/lib/errors";
-import { CreateUserPayload, UserDTO } from "./types";
+import { CreateUserPayload, UpdateUserPayload, UserDTO } from "./types";
 import { UpdateProductPayload } from "../products/types";
 
 export async function getAllUsers ()  {
@@ -31,7 +31,7 @@ export async function createUser (userData: CreateUserPayload){
 
 }
 
-export async function updateUser (id: string, userData: UpdateProductPayload) {
+export async function updateUser (id: string, userData: UpdateUserPayload) {
     const requestToUserSchema = updateUserSchema.safeParse(userData)
     if(!requestToUserSchema.success){
         throw new ValidationError(requestToUserSchema.error.message, 400);
