@@ -20,7 +20,7 @@ interface UserFormProps {
   onCancel: () => void
 }
 
-export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
+export default function UserCreationForm({ onSubmit, onCancel }: UserFormProps) {
   const { isLoading, withLoading } = useLoading()
 
   const {
@@ -32,12 +32,12 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
   } = useForm<CreateUserInput>({
     resolver: zodResolver(createUserSchema) as any,
     defaultValues: {
-      username: user?.username || "",
-      name: user?.name || "",
-      password: user?.password || "",
-      email: user?.email || "",
-      provider: user?.provider || "local",
-      role: user?.role || "user",
+      username: "",
+      name: "",
+      password: "",
+      email: "",
+      provider: "local",
+      role: "user",
     }
   })
 
@@ -53,7 +53,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
     <div className="relative">
     <Card>
       <CardHeader>
-        <CardTitle>{user ? "Edit User" : "Add New User"}</CardTitle>
+        <CardTitle>{"Add New User"}</CardTitle>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(submitHandler)} className="space-y-4">          
@@ -124,9 +124,9 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
             <LoadingButton
                 type="submit"
                 loading={isLoading}
-                loadingText={user ? "Updating User..." : "Creating User..."}
+                loadingText={"Creating User..."}
               >
-                {user ? "Update User" : "Add User"}
+                {"Add User"}
               </LoadingButton>
               <LoadingButton type="button" variant="outline" onClick={onCancel} disabled={isLoading}>
                 Cancel
@@ -137,7 +137,7 @@ export default function UserForm({ user, onSubmit, onCancel }: UserFormProps) {
     </Card>
     <LoadingOverlay
         isLoading={isLoading}
-        message={user ? "Updating user..." : "Creating user..."}
+        message={"Creating user..."}
         variant="overlay"
       />
   </div>

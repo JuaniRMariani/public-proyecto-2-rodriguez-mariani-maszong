@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -13,6 +13,7 @@ import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
 import Image from "next/image"
+import { get } from "react-hook-form"
 
 interface ProductFormProps {
   product?: any
@@ -22,7 +23,8 @@ interface ProductFormProps {
 
 export default function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   const { isLoading, withLoading } = useLoading()
-  const [formData, setFormData] = useState({
+  
+  const getInitialFormData = (product?: any) => ({
     name: product?.name || "",
     brand: product?.brand || "",
     category: product?.category,
@@ -31,7 +33,14 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
     image: product?.image,
     description: product?.description || "",
     details: product?.details || "",
-  })
+  });
+  
+  const [formData, setFormData] = useState(getInitialFormData(product))
+
+  
+  useEffect(() => {
+    setFormData(getInitialFormData(product));
+  }, [product]);
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
   const file = e.target.files?.[0]

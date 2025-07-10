@@ -3,17 +3,18 @@ const nextConfig = {
   images: {
     domains: [
       'res.cloudinary.com',
-      'images.unsplash.com'
+      'images.unsplash.com',
+      'www.bfgcdn.com',
+      'media.takealot.com',
+      'http2.mlstatic.com',
+      "plus.unsplash.com",
+      "encrypted-tbn0.gstatic.com",
+      "www.nakaoutdoors.com.ar"
     ],
   },
   sassOptions: {
     includePaths: ['./styles', './components'],
   },
-}
-
-module.exports = nextConfig
-
-module.exports = {
   async headers() {
     return [
       {
@@ -53,3 +54,5 @@ module.exports = {
     ]
   },
 }
+
+module.exports = nextConfig
