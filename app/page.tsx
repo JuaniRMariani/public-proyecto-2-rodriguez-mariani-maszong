@@ -1,7 +1,4 @@
-import HeroSection from "@/components/hero-section"
 import ClimbingStore from "@/components/pages/HomePage";
-import ProductGrid from "@/components/product-grid"
-import SearchBar from "@/components/SearchBar"
 import { getProductsByPage } from "@/features/products/actions"
 
 export default async function ClimbingStorePage(props: {

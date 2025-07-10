@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 import Header from "@/components/nav/header";
-import Footer from "@/components/nav/footer";
 import React from "react";
 
 export default function LayoutWrapper({ children }: { children: React.ReactNode }) {

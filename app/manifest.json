@@ -1,0 +1,27 @@
+{
+  "name": "ClimbGear",
+  "short_name": "CG",
+  "description": "ClimbGear Progressive Web App.",
+  "icons": [
+    {
+      "src": "/carabiner_icon.svg",
+      "sizes": "128x128",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/carabiner_icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/carabiner_icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#2F2F2F",
+  "theme_color": "#000000",
+  "orientation": "portrait-primary"
+}
