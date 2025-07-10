@@ -2,6 +2,8 @@
 
 import { useSearchParams, usePathname, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
+import { useTransition } from 'react'
+import LoadingOverlay from './ui/loading-overlay'
 
 interface Props {
   totalPages: number
@@ -13,6 +15,7 @@ export default function PaginationControls({ totalPages }: Props) {
   const router = useRouter()
   const currentPage = Number(searchParams.get('page')) || 1
   const searchTerm = searchParams.get('search') || ''
+  const [isPending, startTransition ] = useTransition()
 
   const createPageLink = (page: number) => {
     const params = new URLSearchParams(searchParams)
@@ -22,7 +25,9 @@ export default function PaginationControls({ totalPages }: Props) {
   }
 
   const goToPage = (page: number) => {
-    router.push(createPageLink(page))
+    startTransition(() => {
+      router.push(createPageLink(page))
+    })
   }
 
   return (
@@ -52,6 +57,7 @@ export default function PaginationControls({ totalPages }: Props) {
       >
         Next »
       </Button>
+      <LoadingOverlay isLoading={isPending} message='Loading products...' />
     </div>
   )
 }

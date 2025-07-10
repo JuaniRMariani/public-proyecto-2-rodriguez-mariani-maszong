@@ -20,10 +20,11 @@ import { Button } from "@/components/ui/button"
 import LoadingSpinner from "@/components/ui/loading-spinner"
 import UserCreationForm from "@/components/admin/user-creation-form"
 import UserUpdateForm from "@/components/admin/user-update-form"
+import LoadingOverlay from "@/components/ui/loading-overlay"
 
 
 export default function AdminDashboard() {
-
+  const [deleteSomething, setDeleteSomething] = useState<string>("")
 
   const [users, setUsers] = useState<UserDTO[]>([])
   const [isLoadingUsers, setIsLoadingUsers] = useState(true)
@@ -43,7 +44,6 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<ProductDTO | null>(null)
   const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
 
-  
   const [unsupported, setUnsupported] = useState<boolean>(false);
   const [subscription, setSubscription] = useState<PushSubscription | null>(null);
 
@@ -152,6 +152,7 @@ export default function AdminDashboard() {
 
   const handleDeleteUser = async (userData: UserDTO) => {
     try {
+      setDeleteSomething("user")
       await deleteUser(userData.id)
       setUsers((prevUsers) => prevUsers.filter((user) => user.id !== userData.id))
 
@@ -161,6 +162,8 @@ export default function AdminDashboard() {
     } catch (error : any) {
       console.error("Error deleting user:", error)
       toast.error(error.message || "Failed to delete user")
+    } finally {
+      setDeleteSomething("")
     }
   }
 
@@ -206,9 +209,10 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleDeleteProduct = (productData: ProductDTO) => {
-    try{
-      deleteProduct(productData.id)
+  const handleDeleteProduct = async (productData: ProductDTO) => {
+    try {
+      setDeleteSomething("product")
+      await deleteProduct(productData.id)
       setProducts(products.filter((product) => product.id !== productData.id))
 
       handleNotificationPush("Product Deleted: "+ productData.brand + " - " + productData.name)
@@ -217,6 +221,8 @@ export default function AdminDashboard() {
     } catch (error: any) {
       console.error("Error deleting product:", error)
       toast.error(error.message || "Failed to delete product")
+    } finally {
+      setDeleteSomething("")
     }
   }
 
@@ -338,6 +344,7 @@ export default function AdminDashboard() {
                   <p className="text-red-600">Error: {productError}</p>
                   <button
                     onClick={loadProducts}
+                    disabled={isLoadingProducts}
                     className="mt-2 bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
                   >
                     Retry
@@ -441,6 +448,7 @@ export default function AdminDashboard() {
             </div>
           </TabsContent>
         </Tabs>
+        <LoadingOverlay isLoading={deleteSomething !== ""} message={`Deleting ${deleteSomething}...`} />
       </div>
     </div>
   )

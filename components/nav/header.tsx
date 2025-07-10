@@ -30,7 +30,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { useContext, useEffect, useState } from "react"
+import { useContext, useEffect, useState, useTransition } from "react"
 import { AuthContext } from "../../context/auth-context"
 import { CartContext } from "../../context/cart-context"
 import { categories } from "../../constants/categories"
@@ -38,8 +38,9 @@ import { useSession } from "next-auth/react"
 import { UserDTO } from "@/features/users/types"
 import { getUser } from "@/features/users/actions"
 import { useRouter } from "next/navigation"
-import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
 import { AlertDialogHeader, AlertDialogFooter } from "../ui/alert-dialog"
+import LoadingOverlay from "../ui/loading-overlay"
 
 export default function Header() {
   const router = useRouter();
@@ -51,6 +52,9 @@ export default function Header() {
   const [isLoggingIn, setIsLoggingIn] = useState(false)
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [user, setUser] = useState<UserDTO | null>(null);
+  const [confirmClearCart, setConfirmClearCart] = useState(false);
+  const { clearCart } = useContext(CartContext)
+  const [isPending, startTransition] = useTransition()
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -61,6 +65,13 @@ export default function Header() {
     };
     fetchUser();
   }, [session?.user])
+
+  const handleRoutePush = (path: string) => {
+    startTransition(() => {
+      router.push(path);
+      setIsMenuOpen(false); // Close mobile menu after navigation
+    })
+  }
 
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
@@ -119,7 +130,7 @@ export default function Header() {
                   )}
                 </Button>
               </SheetTrigger>
-              <CartSheet isOpen={isOpen} onOpenChange={setIsOpen}/>
+              <CartSheet isOpen={isOpen} onOpenChange={setIsOpen} setConfirmClearCart={setConfirmClearCart} />
             </Sheet>
 
             {/* User Account */}
@@ -174,7 +185,6 @@ export default function Header() {
               </Dialog>
             )}
 
-            {/* Mobile Menu Toggle */}
             <Button
               variant="ghost"
               size="icon"
@@ -191,7 +201,6 @@ export default function Header() {
           </div>
         </div>
 
-        {/* Desktop Navigation - Segunda fila */}
         <div className="hidden md:block border-t">
           <NavigationMenu className="mx-auto">
             <NavigationMenuList className="flex-wrap justify-center">
@@ -206,12 +215,12 @@ export default function Header() {
                       <div className="grid grid-cols-1">
                         {category.items.map((item) => (
                           <NavigationMenuLink key={item.name} asChild>
-                            <Link
-                              href={`/category/${item.slug}`}
+                            <button
+                              onClick={() => handleRoutePush(`/category/${item.slug}`)}
                               className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-all duration-200 hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground hover:scale-105 hover:shadow-sm"
                             >
                               <div className="text-sm font-medium leading-none">{item.name}</div>
-                            </Link>
+                            </button>
                           </NavigationMenuLink>
                         ))}
                       </div>
@@ -270,6 +279,24 @@ export default function Header() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <AlertDialog open={confirmClearCart} onOpenChange={setConfirmClearCart}>
+        <AlertDialogContent className="bg-white">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure you want to clear your cart?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={clearCart} className="bg-green-600 hover:bg-green-700 focus:ring-green-600">
+              Confirm
+            </AlertDialogAction>
+            <AlertDialogCancel onClick={() => setConfirmClearCart(false)}>
+              Cancel
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <LoadingOverlay isLoading={isPending} message="Loading category products..." />
     </header>
   )
 }

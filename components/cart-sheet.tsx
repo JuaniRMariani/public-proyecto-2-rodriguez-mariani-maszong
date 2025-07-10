@@ -1,20 +1,22 @@
 "use client"
 
-import { useContext } from "react"
+import { useContext, useState } from "react"
 import { Plus, Minus, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 import { useRouter } from "next/navigation"
 import { CartContext } from "@/context/cart-context"
+import { set } from "zod"
 
 interface CartSheetProps {
   isOpen: boolean
   onOpenChange: (open: boolean) => void
+  setConfirmClearCart: (value: boolean) => void
 }
 
-export default function CartSheet( {isOpen, onOpenChange}: CartSheetProps) {
-  const { cartItems, updateQuantity, getTotalPrice, clearCart } = useContext(CartContext)
+export default function CartSheet( {isOpen, onOpenChange, setConfirmClearCart}: CartSheetProps) {
+  const { cartItems, updateQuantity, getTotalPrice } = useContext(CartContext)
   const router = useRouter()
 
   const handleCheckout = () => {
@@ -82,14 +84,14 @@ export default function CartSheet( {isOpen, onOpenChange}: CartSheetProps) {
                 <Button className="w-full" size="lg" variant="default" onClick={handleCheckout}>
                   Checkout
                 </Button>
-                <Button className="sm" size="lg" variant="outline" onClick={clearCart}>
+                <Button className="sm" size="lg" variant="outline" onClick={() => setConfirmClearCart(true)}>
                   Clear Cart
                 </Button>
               </div>
             </div>
           </>
-        )}
-      </div>
+        )}       
+      </div>      
     </SheetContent>
   )
 }

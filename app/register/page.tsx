@@ -36,7 +36,6 @@ export default function RegisterPage() {
       ...prev,
       [name]: value,
     }))
-    // Clear error when user starts typing
     if (error) setError("")
   }
 
@@ -306,7 +305,7 @@ export default function RegisterPage() {
                 <button
                   type="button"
                   onClick={handleGoToLogin}
-                  className="text-green-600 hover:text-green-700 font-medium underline-offset-4 hover:underline"
+                  className="text-green-600 hover:text-green-700 font-medium underline-offset-4 hover:underline cursor-pointer"
                 >
                   Sign in
                 </button>

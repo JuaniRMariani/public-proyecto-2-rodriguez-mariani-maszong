@@ -13,7 +13,6 @@ import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
 import { LoadingButton } from "../ui/loading-button"
 import Image from "next/image"
-import { get } from "react-hook-form"
 
 interface ProductFormProps {
   product?: any

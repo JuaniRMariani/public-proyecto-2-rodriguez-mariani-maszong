@@ -10,7 +10,14 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import LoadingSpinner from "./ui/loading-spinner"
 
-export default function LoginDialog({ setIsLoggingIn, isLoggingIn, Login }: { setIsLoggingIn: (isLoggingIn: boolean) => void; isLoggingIn: boolean; Login: (username: string, password: string) => Promise<{ ok: boolean; error?: string }> }) {
+interface LoginDialogProps {
+  setIsLoggingIn: (isLoggingIn: boolean) => void;
+  isLoggingIn: boolean;
+  Login: (username: string, password: string) => Promise<{ ok: boolean; error?: string }>;
+  setShowLoginDialog?: (show: boolean) => void;
+}
+
+export default function LoginDialog({ setIsLoggingIn, isLoggingIn, Login, setShowLoginDialog }: LoginDialogProps) {
   const [isOpen, setIsOpen] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -30,6 +37,7 @@ export default function LoginDialog({ setIsLoggingIn, isLoggingIn, Login }: { se
     if (result.ok) {
       setIsOpen(false);
       setIsLoggingIn(false);
+      setShowLoginDialog?.(false);
     } else {
       setError(result.error || 'Login failed');
       setIsLoggingIn(false);

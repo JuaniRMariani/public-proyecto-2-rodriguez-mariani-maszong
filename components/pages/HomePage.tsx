@@ -33,7 +33,7 @@ export default function ClimbingStore({ products, totalPages }: { products: Prod
       <SearchBar />
       <ProductGrid products={products} totalPages={totalPages} />
       <Dialog open={showLoginDialog} onOpenChange={setShowLoginDialog}>
-        <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} Login={login} />
+        <LoginDialog setIsLoggingIn={setIsLoggingIn} isLoggingIn={isLoggingIn} Login={login} setShowLoginDialog={setShowLoginDialog} />
       </Dialog>
     </div>
   )
