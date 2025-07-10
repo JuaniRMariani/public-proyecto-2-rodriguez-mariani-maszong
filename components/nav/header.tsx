@@ -38,6 +38,8 @@ import { useSession } from "next-auth/react"
 import { UserDTO } from "@/features/users/types"
 import { getUser } from "@/features/users/actions"
 import { useRouter } from "next/navigation"
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog"
+import { AlertDialogHeader, AlertDialogFooter } from "../ui/alert-dialog"
 
 export default function Header() {
   const router = useRouter();
@@ -47,6 +49,7 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
+  const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [user, setUser] = useState<UserDTO | null>(null);
 
   useEffect(() => {
@@ -150,9 +153,7 @@ export default function Header() {
                     ) : null}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      onClick={() => {
-                        logout();
-                      }}
+                      onClick={() => setLogoutDialogOpen(true)}
                       className="transition-colors duration-200 hover:bg-destructive hover:text-destructive-foreground cursor-pointer"
                     >
                       <LogOut className="mr-2 h-4 w-4" />                
@@ -253,6 +254,22 @@ export default function Header() {
           </div>
         </div>
       )}
+
+      <AlertDialog open={logoutDialogOpen} onOpenChange={setLogoutDialogOpen}>
+        <AlertDialogContent className="bg-white">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure you want to logout?</AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction onClick={() => logout()} className="bg-green-600 hover:bg-green-700 focus:ring-green-600">
+              Confirm
+            </AlertDialogAction>
+            <AlertDialogCancel onClick={() => setLogoutDialogOpen(false)}>
+              Cancel
+            </AlertDialogCancel>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </header>
   )
 }
