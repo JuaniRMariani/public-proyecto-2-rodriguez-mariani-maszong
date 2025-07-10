@@ -10,8 +10,6 @@ import { Separator } from "@/components/ui/separator"
 import { ProductDTO } from "@/features/products/types"
 import { categoryMapBySlug } from "@/constants/categories"
 import ProductGrid from "@/components/product-grid"
-import LoadingOverlay from "../ui/loading-overlay"
-import { useLoading } from "@/hooks/use-loading"
 
 interface CategoryPageProps {
   products: ProductDTO[]
@@ -24,7 +22,6 @@ export default function CategoryPageContent( {products, totalPages }: CategoryPa
 
   const categorySlug = params.slug as string
   const [sortBy, setSortBy] = useState("name")
-  const { isLoading } = useLoading()
   
   const sortedProducts = [...products].sort((a, b) => {
     switch (sortBy) {
@@ -127,12 +124,6 @@ export default function CategoryPageContent( {products, totalPages }: CategoryPa
           <ProductGrid products={sortedProducts} totalPages={totalPages}/>
         )}
       </section>
-      {isLoading && (
-        <LoadingOverlay
-          isLoading={isLoading}
-          message="Loading categories..."
-        />
-      )}
     </div>
   )
 }

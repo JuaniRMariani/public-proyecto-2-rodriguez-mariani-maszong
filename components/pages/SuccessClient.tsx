@@ -18,11 +18,6 @@ export default function CheckoutSuccessPage() {
 
   const orderNumber = orderDetails.externalReference || `NK-${Date.now().toString().slice(-6)}`
 
-  useEffect(() => {
-    // Here you could fetch additional order details from your API
-    // using the payment_id or external_reference
-  }, [orderDetails.paymentId])
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
       <div className="container mx-auto px-4 py-8">
@@ -96,16 +91,12 @@ export default function CheckoutSuccessPage() {
 
           {/* Action Buttons */}
           <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mb-6">
-            {/* <Button className="h-12">
-              <Link href="/orders" className="flex items-center justify-center">
+            <Button className="h-12">
+              <Link href="/profile" className="flex items-center justify-center">
                 <Package className="mr-2 h-4 w-4" />
                 Ver mis pedidos
               </Link>
-            </Button> */}
-            {/* <Button variant="outline" className="h-12">
-              <Download className="mr-2 h-4 w-4" />
-              Descargar factura
-            </Button> */}
+            </Button>
             <Button variant="outline" className="h-12">
               <Link href="/" className="flex items-center justify-center">
                 Seguir comprando
