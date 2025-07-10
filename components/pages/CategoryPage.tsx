@@ -2,16 +2,16 @@
 
 import { useParams, useRouter } from "next/navigation"
 import { useState } from "react"
-import { ArrowLeft, Filter, Grid, List, } from "lucide-react"
+import { ArrowLeft, Filter } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Separator } from "@/components/ui/separator"
 import { ProductDTO } from "@/features/products/types"
 import { categoryMapBySlug } from "@/constants/categories"
 import ProductGrid from "@/components/product-grid"
-import { useLoading } from "@/hooks/use-loading"
 import LoadingOverlay from "../ui/loading-overlay"
-import { Separator } from "@radix-ui/react-separator"
+import { useLoading } from "@/hooks/use-loading"
 
 interface CategoryPageProps {
   products: ProductDTO[]
@@ -25,8 +25,7 @@ export default function CategoryPageContent( {products, totalPages }: CategoryPa
   const categorySlug = params.slug as string
   const [sortBy, setSortBy] = useState("name")
   const { isLoading } = useLoading()
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid")
-
+  
   const sortedProducts = [...products].sort((a, b) => {
     switch (sortBy) {
       case "price-low":
@@ -46,18 +45,17 @@ export default function CategoryPageContent( {products, totalPages }: CategoryPa
 
   if(!matchedCategory) {
     return (
-      <div className="min-h-screen bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-900 mb-4">Category Not Found</h1>
-            <p className="text-gray-600 mb-8">The category "{matchedCategory}" doesn't exist.</p>
-            <Button onClick={() => router.push("/")} className="flex items-center gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Back to Home
-            </Button>
+      <div className="min-h-screen bg-gray-50">      
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="text-center">
+              <h1 className="text-4xl font-bold text-gray-900 mb-4">Category Not Found</h1>
+              <p className="text-gray-600 mb-8">The category "{displayName}" doesn't exist.</p>
+              <Button onClick={() => router.push("/")} className="flex items-center gap-2">
+                <ArrowLeft className="h-4 w-4" />
+                Back to Home
+              </Button>
           </div>
         </div>
-
       </div>
     )
   }
@@ -65,74 +63,57 @@ export default function CategoryPageContent( {products, totalPages }: CategoryPa
   return (
     <div className="min-h-screen bg-gray-50">
       <section className="bg-white border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Button variant="ghost" onClick={() => router.push("/")} className="flex items-center gap-2">
-                <ArrowLeft className="h-4 w-4" />
-                Back
-              </Button>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between w-full mx-auto py-8 gap-4">
+          <div className="flex items-center gap-4 ">  
 
-              <Separator orientation="vertical" className="h-8" />
+            <Button variant="ghost" onClick={() => router.push("/")} className="flex items-center gap-2">
+              <ArrowLeft className="h-4 w-4" />
+              Back
+            </Button>
 
-              <div className="flex items-center gap-3">
-                <div>
-                  <h1 className="text-3xl font-bold text-gray-900">{displayName}</h1>
-                  <p className="text-gray-600">
-                    {products.length} {products.length === 1 ? "product" : "products"} available
-                  </p>
+            <Separator orientation="vertical" className="h-8" />
+
+            <div className="flex items-center gap-3">
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900">{displayName}</h1>
+                <p className="text-gray-600">
+                  {products.length} {products.length === 1 ? "product" : "products"} available
+                </p>
+              </div>
+            </div>
+          </div>
+          
+          {/* Filters and Controls */}
+          <div className="flex items-center gap-4">  
+            <div className="max-w-7xl mx-auto lg:px-8 py-2 flex items-center justify-between">
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <Filter className="h-4 w-4 text-gray-500" />
+                  <span className="text-sm font-medium">Sort by:</span>
                 </div>
+
+                <Select value={sortBy} onValueChange={setSortBy}>
+                  <SelectTrigger className="w-48">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="name">Name (A-Z)</SelectItem>
+                    <SelectItem value="price-low">Price (Low to High)</SelectItem>
+                    <SelectItem value="price-high">Price (High to Low)</SelectItem>
+                  </SelectContent>
+                </Select>
               </div>
-            </div>
-
-            {/* Filters and Controls */}
-        <div className="max-w-7xl mx-auto lg:px-8 py-2">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2">
-                <Filter className="h-4 w-4 text-gray-500" />
-                <span className="text-sm font-medium">Sort by:</span>
-              </div>
-
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-48">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="name">Name (A-Z)</SelectItem>
-                  <SelectItem value="price-low">Price (Low to High)</SelectItem>
-                  <SelectItem value="price-high">Price (High to Low)</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex items-center gap-2 ml-3">
-              <Button
-                variant={viewMode === "grid" ? "default" : "outline"}
-                size="sm"
-                onClick={() => setViewMode("grid")}
-              >
-                <Grid className="h-4 w-4" />
-              </Button>
-              <Button
-                variant={viewMode === "list" ? "default" : "outline"}
-                size="sm"
-                onClick={() => setViewMode("list")}
-              >
-                <List className="h-4 w-4" />
-              </Button>
-            </div>
             </div>
           </div>
 
-            <Badge variant="outline" className="text-sm">
-              {products.length} items
-            </Badge>
-          </div>
+          <Badge variant="outline" className="text-sm w-fit px-2 py-1 whitespace-nowrap ml-4 mr-4">
+            {products.length} {products.length === 1 ? "item" : "items"}
+          </Badge>
         </div>
         
       </section>      
 
+      {/* Products Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         {sortedProducts.length === 0 ? (
           <div className="text-center py-16">
@@ -143,16 +124,15 @@ export default function CategoryPageContent( {products, totalPages }: CategoryPa
             </Button>
           </div>
         ) : (
-          <ProductGrid products={sortedProducts} totalPages={totalPages} />
+          <ProductGrid products={sortedProducts} totalPages={totalPages}/>
         )}
       </section>
       {isLoading && (
-            <LoadingOverlay
-              isLoading={isLoading}
-              message="Cargando categorías..."
-            />
-        )}
-
+        <LoadingOverlay
+          isLoading={isLoading}
+          message="Loading categories..."
+        />
+      )}
     </div>
   )
 }
