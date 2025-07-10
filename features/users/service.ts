@@ -54,6 +54,9 @@ export const createUser = async (newUser: CreateUserInput) => {
 }
 
 export const updateUser = async (id: string, userToUpdate: UpdateUserInput) => {
+    if(userToUpdate.password) {
+        userToUpdate.password = await bcrypt.hash(userToUpdate.password, 11)
+    }
     return await prisma.user.update({
         where: {id},
         data: userToUpdate,

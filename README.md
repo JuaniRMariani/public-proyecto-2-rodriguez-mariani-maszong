@@ -202,34 +202,30 @@ Sí. Aunque no se requiere un panel de administración completo, debe haber algu
 
 **Gestor de Paquetes: pnpm**
 
-Utilizamos este gestor debido a que es mas eficiente, rapido y a diferencia de npm este siempre descarga las dependencias necesarias.
+Utilizamos este gestor debido a que es mas eficiente, rapido y a diferencia de npm, este siempre descarga las dependencias necesarias.
 
 **Estructura de carpetas: Feature-based Modular Architecture + Layered Structure**
 
 mi-proyecto/
-├── app/                      # App Router (si usás Next 13+)
-│   └── users/
+├── app/                      
+│   └── profile/
 │   │   └── page.tsx
 │   ├── api/                      # Rutas API 
-│       └── users/
-│           ├── index.ts
-│           └── [id].ts
+│       └── auth/
+│           ├── route.ts
 │
 ├── features/                 # Módulos por funcionalidad
 │   └── users/
-│       ├── components/
-│       ├── hooks/
-│       ├── services/
-│       ├── types/
-│       └── utils/
+│       ├── components
+│       ├── hooks
+│       ├── services
+│       ├── types
+│       └── utils
 │
 ├── lib/                      # Funciones generales (fetchers, helpers)
+|── components/               # Components 
 ├── constants/                # Valores constantes (enums, roles, rutas)
 ├── styles/                   # Estilos globales o por módulo
-├── api/                      # Rutas API (solamente para autenticacion)
-│   └── users/
-│       ├── route.ts
-│       └── [id].ts
 ├── public/                   # Archivos estáticos
 ├── next.config.js            # Configuración de Next.js
 ├── tsconfig.json             # Configuración de TypeScript
