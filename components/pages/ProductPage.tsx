@@ -18,7 +18,7 @@ interface ProductDetailsProps {
 
 export default function ProductDetails({ product }: ProductDetailsProps) {
   const { addToCart } = useContext(CartContext)
-  const [loading, setLoading] = useState(false)
+  const [loading] = useState(false)
   const [quantity, setQuantity] = useState(1)
 
   const handleQuantityChange = (value: number) => {

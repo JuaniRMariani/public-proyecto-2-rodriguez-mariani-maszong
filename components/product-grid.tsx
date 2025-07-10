@@ -1,5 +1,4 @@
 import ProductCard from "@/components/product-card"
-import { CartItem } from "@/features/orders/types"
 import { ProductDTO } from "@/features/products/types"
 import PaginationControls from "./pagination-controls"
 

@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
-import { Mountain, Eye, EyeOff, ArrowLeft } from "lucide-react"
+import { Eye, EyeOff, ArrowLeft } from "lucide-react"
 import { createUser } from "@/features/users/actions"
 import Image from "next/image"
 import { signIn } from "next-auth/react"
@@ -146,7 +146,13 @@ export default function RegisterPage() {
         <Card>
           <CardHeader className="text-center">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
-              <Mountain className="h-6 w-6 text-green-600" />
+              <Image
+                  src="/carabiner_icon.svg"
+                  alt="ClimbGear Logo"
+                  width={40}
+                  height={40}
+                  className="h-8 w-8 sm:h-12 sm:w-12 transition-transform duration-200 group-hover:rotate-12"
+              />
             </div>
             <CardTitle className="text-2xl">Create Account</CardTitle>
             <CardDescription>Join ClimbGear and start your climbing adventure</CardDescription>

@@ -1,4 +1,5 @@
 import HeroSection from "@/components/hero-section"
+import ClimbingStore from "@/components/pages/HomePage";
 import ProductGrid from "@/components/product-grid"
 import SearchBar from "@/components/SearchBar"
 import { getProductsByPage } from "@/features/products/actions"
@@ -18,10 +19,6 @@ export default async function ClimbingStorePage(props: {
   const totalPages = Math.ceil(total / PRODUCTS_PER_PAGE)
 
   return (
-      <div className="min-h-screen bg-gray-50">
-        <HeroSection />
-        <SearchBar />
-        <ProductGrid products={products} totalPages={totalPages}/>
-      </div>
+    <ClimbingStore products={products} totalPages={totalPages}/>
   )
 }

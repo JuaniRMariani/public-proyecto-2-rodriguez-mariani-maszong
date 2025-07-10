@@ -5,7 +5,6 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge"
 import { ProductDTO } from "@/features/products/types"
 import { useRouter } from "next/navigation"
-import { CartItem } from "@/features/orders/types"
 import { CartContext } from "@/context/cart-context"
 import { useContext } from "react"
 
