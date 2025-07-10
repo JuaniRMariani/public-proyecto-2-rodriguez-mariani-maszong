@@ -23,6 +23,24 @@ export const metadata: Metadata = {
   authors: [{ name: "ClimbGear Team" }],
   creator: "ClimbGear",
   publisher: "ClimbGear",
+  manifest: "/manifest.json",
+  icons: {
+    apple: [
+      {
+        rel: "icon",
+        url: "/carabiner_icon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+    other: [
+      {
+        rel: "icon",
+        url: "/carabiner_icon.svg",
+        type: "image/svg+xml",
+      },
+    ],
+  },
+  
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -76,8 +94,7 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <link rel="manifest" href="/manifest.json" />
+        <link rel="apple-touch-icon" href="/carabiner_icon.svg" />
         <meta name="theme-color" content="#10b981" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>

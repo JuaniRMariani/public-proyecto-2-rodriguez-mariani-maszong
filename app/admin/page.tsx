@@ -8,7 +8,6 @@ import UsersTable from "@/components/admin/users-table"
 import ProductsTable from "@/components/admin/products-table"
 import OrdersTable from "@/components/admin/orders-table"
 import ProductForm from "@/components/admin/product-form"
-import UserForm from "@/components/admin/user-form"
 import { getAllUsers, createUser, updateUser, deleteUser } from "@/features/users/actions"
 import { getAllProducts, createProduct, updateProduct, deleteProduct } from "@/features/products/actions"
 import { getAllOrders } from "@/features/orders/actions"
@@ -19,6 +18,8 @@ import { OrderDTO } from "@/features/orders/types"
 import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush, unsubscribe } from "../Push"
 import { Button } from "@/components/ui/button"
 import LoadingSpinner from "@/components/ui/loading-spinner"
+import UserCreationForm from "@/components/admin/user-creation-form"
+import UserUpdateForm from "@/components/admin/user-update-form"
 
 
 export default function AdminDashboard() {
@@ -373,14 +374,23 @@ export default function AdminDashboard() {
               </div>
 
               {showUserForm && (
-                <UserForm
-                  user={editingUser}
-                  onSubmit={editingUser ? handleEditUser : handleAddUser}
-                  onCancel={() => {
-                    setShowUserForm(false)
-                    setEditingUser(null)
-                  }}
-                />
+                editingUser ? (
+                  <UserUpdateForm
+                    user={editingUser}
+                    onSubmit={handleEditUser}
+                    onCancel={() => {
+                      setShowUserForm(false)
+                      setEditingUser(null)
+                    }}
+                  />
+                ) : (
+                  <UserCreationForm
+                    onSubmit={handleAddUser}
+                    onCancel={() => {
+                      setShowUserForm(false)
+                    }}
+                  />
+                )
               )}
 
               {isLoadingUsers ? (

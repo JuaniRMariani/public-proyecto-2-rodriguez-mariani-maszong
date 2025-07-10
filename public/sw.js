@@ -1,5 +1,5 @@
 self.addEventListener('install', () => {
-  console.info('service worker installed.');
+  console.info('Service worker installed.');
 });
 
 const sendDeliveryReportAction = () => {
