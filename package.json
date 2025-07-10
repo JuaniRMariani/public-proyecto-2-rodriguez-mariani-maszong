@@ -1,6 +1,7 @@
 {
   "name": "proyecto-2-rodriguez-mariani-maszong",
   "version": "0.1.0",
+  "type": "module",
   "private": true,
   "scripts": {
     "dev": "tsx ./generateVapidKeys.ts && next dev --turbopack",

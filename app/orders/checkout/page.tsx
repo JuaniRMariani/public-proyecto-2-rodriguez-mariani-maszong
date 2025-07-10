@@ -10,9 +10,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowLeft, CheckCircle, Clock, CreditCard, Shield, Truck } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Separator } from '@radix-ui/react-separator'
+import LoadingSpinner from '@/components/ui/loading-spinner'
 
 export default function CheckoutPage() {
   const [isLoading, setIsLoading] = useState(true)
+  const [isProcessingPayment, setIsProcessingPayment] = useState(false)
   const [isRedirecting, setIsRedirecting] = useState(false)
   const { cartItems, getTotalPrice, getTotalItems } = useContext(CartContext)
   const [preferenceId, setPreferenceId] = useState<string | null>(null)
@@ -41,6 +43,27 @@ export default function CheckoutPage() {
 
     createPreference()
   }, [cartItems])
+  
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex flex-col items-center justify-center min-h-[50vh]">
+          <LoadingSpinner text="Preparing everything for your purchase..." />
+        </div>
+      </div>
+    )
+  }
+
+  if (isProcessingPayment) {
+    return (
+      <div className="container mx-auto px-4 py-8">
+        <div className="flex flex-col items-center justify-center min-h-[50vh]">
+          <LoadingSpinner text="Almost done! Your payment is being processed…" />
+        </div>
+      </div>
+    )
+  }
 
   if (cartItems.length === 0) {
     return (
@@ -94,26 +117,17 @@ export default function CheckoutPage() {
               </CardHeader>
               <CardContent>
                 {isLoading ? (
-                  <div className="flex flex-col items-center justify-center py-12">
-                    <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
-                    <p className="text-muted-foreground">Cargando métodos de pago...</p>
-                  </div>
+                  <LoadingSpinner text="Loading payment methods..." />
                 ) : isRedirecting ? (
-                  <div className="flex flex-col items-center justify-center py-12">
-                    <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mb-4"></div>
-                    <p className="text-muted-foreground">Redirigiendo a Mercado Pago...</p>
-                  </div>
+                  <LoadingSpinner text="Redirecting to Mercado Pago..." />
                 ) : preferenceId ? (
                     <div className="border rounded-lg bg-white">
                       <div className="text-center">
-                        <PaymentBrick preferenceId={preferenceId} setIsRedirecting={setIsRedirecting}/>
+                        <PaymentBrick preferenceId={preferenceId} setIsRedirecting={setIsRedirecting} setIsProcessingPayment={setIsProcessingPayment} />
                       </div>
                     </div>
                 ) : (
-                  <div className="flex flex-col items-center justify-center py-12">
-                    <p className="text-red-600 mb-4">Error al cargar los métodos de pago</p>
-                    <Button onClick={() => window.location.reload()}>Reintentar</Button>
-                  </div>
+                  <LoadingSpinner text="Loading payment methods..." />
                 )}
               </CardContent>
             </Card>

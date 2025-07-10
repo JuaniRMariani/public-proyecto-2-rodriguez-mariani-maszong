@@ -9,6 +9,7 @@ import {
   Eye,
   Truck,
   Star,
+  DollarSign,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Label } from "@/components/ui/label"
@@ -22,8 +23,9 @@ import { useSession } from "next-auth/react"
 import { getUser } from "@/features/users/actions"
 import LoadingOverlay from "@/components/ui/loading-overlay"
 import { DialogHeader } from "@/components/ui/dialog"
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@radix-ui/react-dialog"
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { OrderDTO } from "@/features/orders/types"
+import { Separator } from "@/components/ui/separator"
 
 
 export default function MyAccountPage() {
@@ -33,8 +35,9 @@ export default function MyAccountPage() {
   const { isLoggedIn } = useContext(AuthContext)
   const [user, setUser] = useState<UserDTO>()
   const [showOrderDetails, setShowOrderDetails] = useState(false)
-  const [selectedOrder, setSelectedOrder] = useState<OrderDTO | null>(null)
   const [hasFetchedUser, setHasFetchedUser] = useState(false)
+  const [selectedOrder, setSelectedOrder] = useState<OrderDTO | null>(null)
+
 
   useEffect(() => {
   const fetchUser = async () => {
@@ -66,9 +69,32 @@ export default function MyAccountPage() {
     }
   }
 
+    const getStatusVariant = (status: string) => {
+    switch (status.toLowerCase()) {
+      case "approved":
+      case "completed":
+        return "default"
+      case "pending":
+      case "processing":
+        return "secondary"
+      case "cancelled":
+      case "rejected":
+        return "destructive"
+      case "shipped":
+        return "outline"
+      default:
+        return "secondary"
+    }
+  }
+
   const handleViewOrder = (order: OrderDTO) => {
     setSelectedOrder(order)
     setShowOrderDetails(true)
+  }
+   
+  const handleCloseDialog = () => {
+    setShowOrderDetails(false)
+    setSelectedOrder(null)
   }
 
   useEffect(() => {
@@ -260,94 +286,117 @@ export default function MyAccountPage() {
                 )}
               </CardContent>
             </Card>
-          </TabsContent>         
-            
-        </Tabs>
-      </div>
+            {/* Order Details Dialog */}
+            <Dialog open={showOrderDetails} onOpenChange={setShowOrderDetails}>
+              <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto bg-white">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <Package className="h-5 w-5" />
+                    Order Details - #{selectedOrder?.code}
+                  </DialogTitle>
+                  <DialogDescription>Complete information about this order</DialogDescription>
+                </DialogHeader>
 
-      {/* Order Details Dialog */}
-      <Dialog open={showOrderDetails} onOpenChange={setShowOrderDetails}>
-        <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Package className="h-5 w-5" />
-              Order Details - #{selectedOrder?.code}
-            </DialogTitle>
-            <DialogDescription>Complete information about your order</DialogDescription>
-          </DialogHeader>
-
-          {selectedOrder && (
-            <div className="space-y-6">
-              {/* Order Summary */}
-              <Card>
-                <CardContent className="p-4">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label className="text-sm text-gray-600">Order Date</Label>
-                      <p className="font-medium">{selectedOrder.createdAt.toLocaleDateString()}</p>
+                {selectedOrder && (
+                  <div className="space-y-6">
+                    {/* Order Summary */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Card>
+                        <CardHeader className="pb-3">
+                          <CardTitle className="text-sm flex items-center gap-2">
+                            <Calendar className="h-4 w-4" />
+                            Order Information
+                          </CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-sm text-muted-foreground">Status:</span>
+                            <Badge variant={getStatusVariant(selectedOrder.status)}>{selectedOrder.status}</Badge>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-muted-foreground">Date:</span>
+                            <span className="text-sm">{selectedOrder.createdAt.toLocaleDateString()}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-sm text-muted-foreground">Total Items:</span>
+                            <span className="text-sm">
+                              {selectedOrder.items.reduce((total, item) => total + item.quantity, 0)}
+                            </span>
+                          </div>
+                        </CardContent>
+                      </Card>
                     </div>
+
+                    <Separator />
+
+                    {/* Products List */}
                     <div>
-                      <Label className="text-sm text-gray-600">Status</Label>
-                      <div className="mt-1">
-                        <Badge variant={getStatusColor(selectedOrder.status)}>{selectedOrder.status}</Badge>
+                      <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <Package className="h-5 w-5" />
+                        Order Items
+                      </h3>
+                      <div className="space-y-3">
+                        {selectedOrder.items.map((item, index) => (
+                          <Card key={`${item.product.id}-${index}`} className="p-4">
+                            <div className="flex justify-between items-start">
+                              <div className="flex-1">
+                                <h4 className="font-medium">{item.product.name}</h4>
+                                {item.product.category && (
+                                  <Badge variant="outline" className="mt-1 text-xs">
+                                    {item.product.category}
+                                  </Badge>
+                                )}
+                              </div>
+                              <div className="text-right space-y-1">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-sm text-muted-foreground">Qty:</span>
+                                  <span className="font-medium">{item.quantity}</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-sm text-muted-foreground">Price:</span>
+                                  <span className="font-medium">${item.product.price}</span>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                  <span className="text-sm text-muted-foreground">Subtotal:</span>
+                                  <span className="font-semibold text-primary">
+                                    ${(item.product.price * item.quantity).toFixed(2)}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </Card>
+                        ))}
                       </div>
                     </div>
-                    <div>
-                      <Label className="text-sm text-gray-600">Total Items</Label>
-                      <p className="font-medium">{selectedOrder.items.length}</p>
-                    </div>
-                    <div>
-                      <Label className="text-sm text-gray-600">Total Amount</Label>
-                      <p className="font-medium text-green-600">${selectedOrder.totalPrice}</p>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
 
-              {/* Products */}
-              <div>
-                <h3 className="font-semibold mb-4">Order Items</h3>
-                <div className="space-y-3">
-                  {selectedOrder.items.map((product, index) => (
-                    <Card key={`${product.product.id}-${index}`}>
+                    <Separator />
+
+                    {/* Order Total */}
+                    <Card className="bg-muted/50">
                       <CardContent className="p-4">
-                        <div className="flex items-center gap-4">
-                          <img
-                            src={product.product.image || "/placeholder.svg"}
-                            alt={product.product.name || "Product Image"}
-                            className="w-16 h-16 object-cover rounded-lg"
-                          />
-                          <div className="flex-1">
-                            <h4 className="font-medium">{product.product.name}</h4>
-                            <div className="flex items-center gap-4 mt-1">
-                              <span className="text-sm text-gray-600">Qty: {product.quantity}</span>
-                              <span className="font-medium">${product.product.price}</span>
-                            </div>
+                        <div className="flex justify-between items-center">
+                          <div className="flex items-center gap-2">
+                            <DollarSign className="h-5 w-5" />
+                            <span className="text-lg font-semibold">Order Total</span>
                           </div>
-                          <div className="text-right">
-                            <p className="font-semibold">${(product.product.price * product.quantity).toFixed(2)}</p>
-                          </div>
+                          <span className="text-2xl font-bold text-primary">${selectedOrder.totalPrice}</span>
                         </div>
                       </CardContent>
                     </Card>
-                  ))}
-                </div>
-              </div>
 
-              {/* Actions */}
-              <div className="flex justify-end gap-2 pt-4">
-                <Button variant="outline" onClick={() => setShowOrderDetails(false)}>
-                  Close
-                </Button>
-                <Button>
-                  <Truck className="h-4 w-4 mr-2" />
-                  Track Order
-                </Button>
-              </div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+                    {/* Action Buttons */}
+                    <div className="flex justify-end gap-2 pt-4">
+                      <Button variant="outline" onClick={handleCloseDialog}>
+                        Close
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </DialogContent>
+            </Dialog>
+          </TabsContent>         
+        </Tabs>
+      </div>
       <LoadingOverlay isLoading={isLoading} message="Loading profile..." />
     </div>
   )

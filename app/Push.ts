@@ -32,6 +32,10 @@ export async function registerAndSubscribe(
 ): Promise<void> {
   try {
     await navigator.serviceWorker.register(SERVICE_WORKER_FILE_PATH);
+    // Si ya existe una suscripción, la eliminamos
+    
+    await unsubscribe(onSubscribe);
+
     await subscribe(onSubscribe);
   } catch (e) {
     console.error('Failed to register service-worker: ', e);
@@ -43,9 +47,6 @@ async function subscribe(onSubscribe: (subs: PushSubscription | null) => void): 
   try {
     const registration = await navigator.serviceWorker.ready;
     
-    // Si ya existe una suscripción, la eliminamos
-    unsubscribe(onSubscribe);
-
     // Crear nueva suscripción con la VAPID actual
     const newSubscription = await registration.pushManager.subscribe({
       userVisibleOnly: true,

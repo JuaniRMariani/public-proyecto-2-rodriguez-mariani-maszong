@@ -6,12 +6,30 @@ import { prisma } from "@/lib/prisma"
 import { EnumUser } from "./types";
 
 export const getAllUsers = async() => {
-    return await prisma.user.findMany();
+    return await prisma.user.findMany({
+        include: {
+            orders: true
+        },
+        orderBy: {
+            role: 'asc',
+        }
+    });
 }
 
 export const getUserById = async(id: string) => {
     return await prisma.user.findUnique({
         where: { id },
+        include: {
+            orders: {
+                include: {
+                    items: {
+                        include: {
+                            product: true
+                        }
+                    }
+                }
+            }
+        },
     })
 }
 

@@ -4,7 +4,6 @@ import * as userService from "./service"
 import { createUserSchema, updateUserSchema } from "./schema";
 import { ValidationError } from "@/lib/errors";
 import { CreateUserPayload, UpdateUserPayload, UserDTO } from "./types";
-import { UpdateProductPayload } from "../products/types";
 
 export async function getAllUsers ()  {
     const allUsers =  await userService.getAllUsers();

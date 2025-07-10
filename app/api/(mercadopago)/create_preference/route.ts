@@ -13,9 +13,9 @@ export async function POST(req: NextRequest) {
         items,
         payer,
         // back_urls: {
-        //     success: "http://localhost:3000/orders/checkout/success",
-        //     failure: "http://localhost:3000/orders/checkout/failure",
-        //     pending: "http://localhost:3000/orders/checkout/pending",
+        //     success: "https://climbgear.vercel.app/orders/checkout/success",
+        //     failure: "https://climbgear.vercel.app/orders/checkout/failure",
+        //     pending: "https://climbgear.vercel.app/orders/checkout/pending",
         // },
         // auto_return: "approved",
       },

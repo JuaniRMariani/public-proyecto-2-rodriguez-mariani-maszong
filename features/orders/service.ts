@@ -24,6 +24,9 @@ export const getOrders = async() => {
                 }
             }
         },
+        orderBy: {
+            createdAt: 'desc'
+        }
     })
 }
 

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Users, Package, ShoppingCart, TrendingUp, Plus, Tag } from "lucide-react"
+import { Users, Package, ShoppingCart, TrendingUp, Plus } from "lucide-react"
 import DashboardStats from "@/components/admin/dashboard-stats"
 import UsersTable from "@/components/admin/users-table"
 import ProductsTable from "@/components/admin/products-table"
@@ -18,9 +18,11 @@ import { CreateProductPayload, ProductDTO, UpdateProductPayload } from "@/featur
 import { OrderDTO } from "@/features/orders/types"
 import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush, unsubscribe } from "../Push"
 import { Button } from "@/components/ui/button"
+import LoadingSpinner from "@/components/ui/loading-spinner"
 
 
 export default function AdminDashboard() {
+
 
   const [users, setUsers] = useState<UserDTO[]>([])
   const [isLoadingUsers, setIsLoadingUsers] = useState(true)
@@ -40,9 +42,9 @@ export default function AdminDashboard() {
   const [editingProduct, setEditingProduct] = useState<ProductDTO | null>(null)
   const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
 
+  
   const [unsupported, setUnsupported] = useState<boolean>(false);
   const [subscription, setSubscription] = useState<PushSubscription | null>(null);
-  const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const isUnsupported = notificationUnsupported();
@@ -226,9 +228,10 @@ export default function AdminDashboard() {
       toast.error("Please enter a message to send")
       return
     }
-    if (!subscription) {
+    if (!subscription ){
       registerAndSubscribe(setSubscription)
     }
+
     sendWebPush(message)
   }
 
@@ -292,7 +295,11 @@ export default function AdminDashboard() {
           </TabsList>
 
           <TabsContent value="dashboard">
-            <DashboardStats users={users} products={products} orders={orders} />
+            { isLoadingUsers && isLoadingOrders && isLoadingProducts ? (
+              <LoadingSpinner text="Loading dashboard stats..." />
+            ) : (
+              <DashboardStats users={users} products={products} orders={orders} />
+            )}
           </TabsContent>
 
           <TabsContent value="products">
@@ -324,10 +331,7 @@ export default function AdminDashboard() {
               )}
 
               {isLoadingProducts ? (
-                <div className="flex justify-center items-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                  <span className="ml-2">Loading products...</span>
-                </div>
+                <LoadingSpinner text="Loading products..." />
               ) : productError ? (
                 <div className="bg-red-50 border border-red-200 rounded-md p-4">
                   <p className="text-red-600">Error: {productError}</p>
@@ -380,10 +384,7 @@ export default function AdminDashboard() {
               )}
 
               {isLoadingUsers ? (
-                <div className="flex justify-center items-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                  <span className="ml-2">Loading users...</span>
-                </div>
+                <LoadingSpinner text="Loading users..." />
               ) : userError ? (
                 <div className="bg-red-50 border border-red-200 rounded-md p-4">
                   <p className="text-red-600">Error: {userError}</p>
@@ -411,10 +412,7 @@ export default function AdminDashboard() {
             <div className="space-y-6">
               <h2 className="text-2xl font-bold">Orders Management</h2>
               {isLoadingOrders ? (
-                <div className="flex justify-center items-center py-8">
-                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-                  <span className="ml-2">Loading orders...</span>
-                </div>
+                <LoadingSpinner text="Loading orders..." />
               ) : orderError ? (
                 <div className="bg-red-50 border border-red-200 rounded-md p-4">
                   <p className="text-red-600">Error: {orderError}</p>

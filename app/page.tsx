@@ -1,4 +1,3 @@
-import { Suspense } from "react"
 import HeroSection from "@/components/hero-section"
 import ProductGrid from "@/components/product-grid"
 import SearchBar from "@/components/SearchBar"
@@ -19,12 +18,10 @@ export default async function ClimbingStorePage(props: {
   const totalPages = Math.ceil(total / PRODUCTS_PER_PAGE)
 
   return (
-    <Suspense fallback={<div className="p-8 text-center">Trayendo productos recomendados para vos...</div>}>
       <div className="min-h-screen bg-gray-50">
         <HeroSection />
         <SearchBar />
         <ProductGrid products={products} totalPages={totalPages}/>
       </div>
-    </Suspense>
   )
 }

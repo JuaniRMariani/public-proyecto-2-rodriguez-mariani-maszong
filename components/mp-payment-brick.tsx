@@ -12,9 +12,10 @@ import { useSession } from 'next-auth/react';
 interface PaymentBrickProps {
     preferenceId: string;
     setIsRedirecting: (isRedirecting: boolean) => void;
+    setIsProcessingPayment: (isLoading: boolean) => void;
 }
 
-export default function PaymentBrick({ preferenceId, setIsRedirecting }: PaymentBrickProps) {
+export default function PaymentBrick({ preferenceId, setIsRedirecting, setIsProcessingPayment }: PaymentBrickProps) {
     const { data } = useSession();
     const { cartItems, clearCart, getTotalPrice } = useContext(CartContext);
     const router = useRouter();
@@ -41,6 +42,9 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
     const onSubmit = async (param: any) => {
         const paymentResult = await paymentAction(param);
 
+        setIsProcessingPayment(true);
+
+
         const clientEmail = (param?.selectedPaymentMethod === "wallet_purchase" || param.selectedPaymentMethod === "onboarding_credits") ? 
             data?.user?.email || "" : 
             param?.formData?.payer.email || "";
@@ -64,42 +68,29 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting }: Payment
 
                 clearCart();
 
-                router.push(`/orders/checkout/${paymentResult.status}?payment_id=${paymentResult.id}&status=${paymentResult.status}`)
-            
+                router.push(`/orders/checkout/${paymentResult.status}?payment_id=${paymentResult.id}&status=${paymentResult.status}`)                        
             } 
             else if (paymentResult.status === "redirecting") {
                 setIsRedirecting(true)
             } 
-            else if (paymentResult.status === "failure") {
-                router.push(`/orders/checkout/failure?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
+            else if (paymentResult.status === "rejected") {
+                router.push(`/orders/checkout/rejected?payment_id=${paymentResult.id}&status=${paymentResult.status}`);
             } 
             else 
                 throw new Error("Estado de pago no manejado");
 
         } catch (error) {
             console.error("Error al crear la orden:", error);
-            router.push(`/orders/checkout/failure?error=Estado no manejado`);
+            router.push(`/orders/checkout/rejected?error=Estado no manejado`);
         }      
     };
 
-    const onError = async (error: any) => {
-        // callback llamado para todos los casos de error de Brick
-        console.log(error);
-    };
-    const onReady = async () => {
-        /*
-        Callback llamado cuando el Brick está listo.
-        Aquí puede ocultar cargamentos de su sitio, por ejemplo.
-        */
-    }; 
 
     return (
         <Payment
             initialization={initialization}
             customization={customization}
             onSubmit={onSubmit}
-            onReady={onReady}
-            onError={onError}
         />
     )
 }

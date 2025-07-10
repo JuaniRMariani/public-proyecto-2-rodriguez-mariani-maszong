@@ -19,5 +19,6 @@ const lines = envContent
 lines.push(`NEXT_PUBLIC_VAPID_PUBLIC_KEY=${vapidKeys.publicKey}`);
 lines.push(`NEXT_PUBLIC_VAPID_PRIVATE_KEY=${vapidKeys.privateKey}`);
 
-
 fs.writeFileSync('.env', lines.join('\n'));
+
+console.log('VAPID keys generated and saved to .env file:');
