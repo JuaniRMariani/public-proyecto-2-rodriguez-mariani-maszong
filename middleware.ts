@@ -25,5 +25,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/api/auth/:path*"], // Aplica a rutas /admin/* y /api/auth/*
+  matcher: ["/admin/:path*", "/api/auth/:path*", "/profile/:path*"], // Aplica a rutas /admin/* y /api/auth/*
 };

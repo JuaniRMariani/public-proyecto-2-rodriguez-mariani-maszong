@@ -142,7 +142,7 @@ export default function Header() {
 
                     <DropdownMenuItem onClick={() => { router.push("/profile") }} className="transition-colors duration-200 hover:bg-accent cursor-pointer">
                           <User className="mr-2 h-4 w-4" />
-                          <span>Mi Account</span>
+                          <span>My Account</span>
                     </DropdownMenuItem>
 
                     {user?.role === "admin" ? (               

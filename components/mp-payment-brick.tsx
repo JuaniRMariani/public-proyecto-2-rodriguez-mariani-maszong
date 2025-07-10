@@ -2,7 +2,7 @@
 
 import { paymentAction } from '@/features/mercadopago/useMercadoPago';
 import { Payment, initMercadoPago  } from '@mercadopago/sdk-react';
-import { useContext, useEffect } from 'react';
+import { useContext, useEffect, useRef } from 'react';
 import { useRouter } from "next/navigation";
 import { CartContext } from '@/context/cart-context';
 import { createOrder } from '@/features/orders/actions';
@@ -12,13 +12,14 @@ import { useSession } from 'next-auth/react';
 interface PaymentBrickProps {
     preferenceId: string;
     setIsRedirecting: (isRedirecting: boolean) => void;
-    setIsProcessingPayment: (isLoading: boolean) => void;
+    setIsProcessingPayment: (isProcessingPayment: boolean) => void;
 }
 
 export default function PaymentBrick({ preferenceId, setIsRedirecting, setIsProcessingPayment }: PaymentBrickProps) {
     const { data } = useSession();
     const { cartItems, clearCart, getTotalPrice } = useContext(CartContext);
     const router = useRouter();
+    const hasPushedRef = useRef(false);
 
     useEffect(() => {
         // Inicializás MercadoPago al montar el componente
@@ -65,9 +66,8 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting, setIsProc
 
                 const orderResult = await createOrder(orderData);
                 console.log("Orden creada:", orderResult);
-
-                clearCart();
-
+                
+                hasPushedRef.current = true;
                 router.push(`/orders/checkout/${paymentResult.status}?payment_id=${paymentResult.id}&status=${paymentResult.status}`)                        
             } 
             else if (paymentResult.status === "redirecting") {
@@ -84,6 +84,14 @@ export default function PaymentBrick({ preferenceId, setIsRedirecting, setIsProc
             router.push(`/orders/checkout/rejected?error=Estado no manejado`);
         }      
     };
+
+    useEffect(() => {
+        return () => {
+            if (hasPushedRef.current) {
+                clearCart();
+            }
+        };
+    }, []);
 
 
     return (
