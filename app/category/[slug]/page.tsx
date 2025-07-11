@@ -10,7 +10,7 @@ export default async function CategoryPage({params, searchParams}: CategoryPageP
   const { slug } = await params;
   const searchParamsObj = searchParams ? await searchParams : {};
 
-  const PRODUCTS_PER_PAGE = 1
+  const PRODUCTS_PER_PAGE = 8
   const category = slug || '';
   const currentPage = Number(searchParamsObj.page) || 1;
 

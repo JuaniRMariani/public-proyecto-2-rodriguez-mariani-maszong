@@ -73,15 +73,22 @@ export default function Header() {
     })
   }
 
+
+  const goToPage = (url: string) => {
+    startTransition(() => {
+      router.push(url)
+    })
+  }
+
   return (
     <header className="bg-white shadow-sm border-b sticky top-0 z-50">
       {/* Main Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link
-            href="/"
-            className="group flex items-center space-x-2 flex-shrink-0 transition-all duration-200 hover:scale-105"
+          <button
+            className="cursor-pointer group flex items-center space-x-2 flex-shrink-0 transition-all duration-200 hover:scale-105"
+            onClick={() => goToPage("/")}
           >
             <Image
               src="/carabiner_icon.svg"
@@ -93,27 +100,27 @@ export default function Header() {
             <span className="text-2xl font-bold text-gray-900 hover:text-green-600 transition-colors duration-200">
               ClimbGear
             </span>
-          </Link>
+          </button>
 
           <div className="hidden md:flex items-center space-x-4 text-sm">
-            <Link
-              href="/help"
-              className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+            <button
+              className="cursor-pointer hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              onClick={() => goToPage("/help")}
             >
               Help
-            </Link>
-            <Link
-              href="/contact"
-              className="hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+            </button>
+            <button
+              className="cursor-pointer hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              onClick={() => goToPage("/contact")}
             >
               Contact
-            </Link>
-            <Link
-              href="/stores"
-              className="hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+            </button>
+            <button
+              className="cursor-pointer hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
+              onClick={() => goToPage("/stores")}
             >
               Stores 
-            </Link>
+            </button>
           </div>
 
           {/* Right Side Actions */}
@@ -296,7 +303,7 @@ export default function Header() {
         </AlertDialogContent>
       </AlertDialog>
 
-      <LoadingOverlay isLoading={isPending} message="Loading category products..." />
+      <LoadingOverlay isLoading={isPending} message="Loading..." />
     </header>
   )
 }

@@ -14,22 +14,22 @@ export default function CheckoutFailurePage() {
   const getErrorMessage = () => {
     switch (status) {
       case "rejected":
-        return "Tu pago fue rechazado. Esto puede deberse a fondos insuficientes o problemas con la tarjeta."
+        return "Your payment was rejected. This may be due to insufficient funds or issues with the card."
       case "cancelled":
-        return "El pago fue cancelado. Puedes intentar nuevamente cuando gustes."
+        return "The payment was cancelled. You can try again anytime."
       default:
-        return "Hubo un problema al procesar tu pago. Por favor, intenta nuevamente."
+        return "There was a problem processing your payment. Please try again."
     }
   }
 
   const getErrorTitle = () => {
     switch (status) {
       case "rejected":
-        return "Pago rechazado"
+        return "Payment Rejected"
       case "cancelled":
-        return "Pago cancelado"
+        return "Payment Cancelled"
       default:
-        return "Error en el pago"
+        return "Payment Error"
     }
   }
 
@@ -49,31 +49,31 @@ export default function CheckoutFailurePage() {
           {/* Error Details Card */}
           <Card className="mb-6 border-red-200">
             <CardContent className="p-6">
-              <h3 className="font-semibold text-lg mb-4">¿Qué puedes hacer?</h3>
+              <h3 className="font-semibold text-lg mb-4">What can you do?</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
                   <RefreshCw className="h-5 w-5 text-blue-600 mt-0.5" />
                   <div>
-                    <p className="font-medium text-sm">Intentar nuevamente</p>
+                    <p className="font-medium text-sm">Try again</p>
                     <p className="text-xs text-muted-foreground">
-                      Verifica los datos de tu tarjeta y vuelve a intentar el pago
+                      Double-check your card details and try the payment again
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <HelpCircle className="h-5 w-5 text-orange-600 mt-0.5" />
                   <div>
-                    <p className="font-medium text-sm">Usar otro método de pago</p>
+                    <p className="font-medium text-sm">Use another payment method</p>
                     <p className="text-xs text-muted-foreground">
-                      Prueba con otra tarjeta, efectivo o transferencia bancaria
+                      Try using another card, cash, or bank transfer
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
                   <MessageCircle className="h-5 w-5 text-green-600 mt-0.5" />
                   <div>
-                    <p className="font-medium text-sm">Contactar soporte</p>
-                    <p className="text-xs text-muted-foreground">Si el problema persiste, nuestro equipo te ayudará</p>
+                    <p className="font-medium text-sm">Contact support</p>
+                    <p className="text-xs text-muted-foreground">If the issue persists, our team will assist you</p>
                   </div>
                 </div>
               </div>
@@ -85,13 +85,13 @@ export default function CheckoutFailurePage() {
             <Button className="h-12">
               <Link href="/orders/checkout" className="flex items-center justify-center">
                 <RefreshCw className="mr-2 h-4 w-4" />
-                Intentar nuevamente
+                Try Again
               </Link>
             </Button>
             <Button variant="outline" className="h-12">
               <Link href="/" className="flex items-center justify-center">
                 <ArrowLeft className="mr-2 h-4 w-4" />
-                Volver a la tienda
+                Back to Store
               </Link>
             </Button>
           </div>
@@ -102,9 +102,9 @@ export default function CheckoutFailurePage() {
               <div className="flex items-start space-x-3">
                 <MessageCircle className="h-6 w-6 text-orange-600 mt-0.5" />
                 <div>
-                  <h4 className="font-medium text-orange-900 mb-2">¿Necesitas ayuda?</h4>
+                  <h4 className="font-medium text-orange-900 mb-2">Need help?</h4>
                   <p className="text-sm text-orange-800 mb-3">
-                    Nuestro equipo de soporte está disponible para ayudarte con cualquier problema de pago.
+                    Our support team is available to help you with any payment issue.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-2">
                     <Button size="sm" variant="outline" className="bg-white">
@@ -123,7 +123,7 @@ export default function CheckoutFailurePage() {
           {/* Payment ID Info */}
           {paymentId && (
             <div className="mt-4 text-center">
-              <p className="text-xs text-muted-foreground">ID de referencia: {paymentId}</p>
+              <p className="text-xs text-muted-foreground">Reference ID: {paymentId}</p>
             </div>
           )}
         </div>

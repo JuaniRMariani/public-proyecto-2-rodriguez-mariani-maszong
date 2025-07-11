@@ -1,13 +1,15 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { CheckCircle, Package, Truck, Mail, ArrowRight, Download } from "lucide-react"
+import { CheckCircle, Package, Truck, Mail, ArrowRight } from "lucide-react"
+import { useSession } from "next-auth/react"
 
 export default function CheckoutSuccessPage() {
+  const { data: session } = useSession()
   const searchParams = useSearchParams()
   const [orderDetails, setOrderDetails] = useState({
     paymentId: searchParams.get("payment_id") || "",
@@ -27,8 +29,8 @@ export default function CheckoutSuccessPage() {
             <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="h-12 w-12 text-green-600" />
             </div>
-            <h1 className="text-3xl font-bold text-green-800 mb-2">¡Pago exitoso!</h1>
-            <p className="text-lg text-green-700">Tu pedido ha sido confirmado y procesado</p>
+            <h1 className="text-3xl font-bold text-green-800 mb-2">Payment Successful!</h1>
+            <p className="text-lg text-green-700">Your order has been confirmed and is being processed</p>
           </div>
 
           {/* Order Details Card */}
@@ -36,51 +38,51 @@ export default function CheckoutSuccessPage() {
             <CardContent className="p-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h3 className="font-semibold text-lg mb-3">Detalles del pedido</h3>
+                  <h3 className="font-semibold text-lg mb-3">Order Details</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Número de pedido:</span>
+                      <span className="text-muted-foreground">Order Number:</span>
                       <span className="font-medium">{orderNumber}</span>
                     </div>
                     {orderDetails.paymentId && (
                       <div className="flex justify-between">
-                        <span className="text-muted-foreground">ID de pago:</span>
+                        <span className="text-muted-foreground">Payment ID:</span>
                         <span className="font-medium">{orderDetails.paymentId}</span>
                       </div>
                     )}
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Estado:</span>
-                      <span className="font-medium text-green-600">Aprobado</span>
+                      <span className="text-muted-foreground">Status:</span>
+                      <span className="font-medium text-green-600">Approved</span>
                     </div>
                     <div className="flex justify-between">
-                      <span className="text-muted-foreground">Fecha:</span>
-                      <span className="font-medium">{new Date().toLocaleDateString("es-AR")}</span>
+                      <span className="text-muted-foreground">Date:</span>
+                      <span className="font-medium">{new Date().toLocaleDateString("en-US")}</span>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="font-semibold text-lg mb-3">¿Qué sigue?</h3>
+                  <h3 className="font-semibold text-lg mb-3">What’s next?</h3>
                   <div className="space-y-3">
                     <div className="flex items-start space-x-3">
                       <Mail className="h-5 w-5 text-blue-600 mt-0.5" />
                       <div>
-                        <p className="font-medium text-sm">Confirmación por email</p>
-                        <p className="text-xs text-muted-foreground">Te enviaremos los detalles a tu correo</p>
+                        <p className="font-medium text-sm">Email Confirmation</p>
+                        <p className="text-xs text-muted-foreground">We’ll send the details to your email</p>
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
                       <Package className="h-5 w-5 text-orange-600 mt-0.5" />
                       <div>
-                        <p className="font-medium text-sm">Preparación del pedido</p>
-                        <p className="text-xs text-muted-foreground">1-2 días hábiles</p>
+                        <p className="font-medium text-sm">Order Preparation</p>
+                        <p className="text-xs text-muted-foreground">1–2 business days</p>
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
                       <Truck className="h-5 w-5 text-green-600 mt-0.5" />
                       <div>
-                        <p className="font-medium text-sm">Envío</p>
-                        <p className="text-xs text-muted-foreground">5-7 días hábiles</p>
+                        <p className="font-medium text-sm">Shipping</p>
+                        <p className="text-xs text-muted-foreground">5–7 business days</p>
                       </div>
                     </div>
                   </div>
@@ -90,16 +92,18 @@ export default function CheckoutSuccessPage() {
           </Card>
 
           {/* Action Buttons */}
-          <div className="grid grid-cols-1 md:grid-cols-1 gap-4 mb-6">
-            <Button className="h-12">
-              <Link href="/profile" className="flex items-center justify-center">
-                <Package className="mr-2 h-4 w-4" />
-                Ver mis pedidos
-              </Link>
-            </Button>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+            {session?.user &&
+              <Button className="h-12">
+                <Link href="/profile" className="flex items-center justify-center">
+                  <Package className="mr-2 h-4 w-4" />
+                  Go to Profile
+                </Link>
+              </Button>
+            }
             <Button variant="outline" className="h-12">
               <Link href="/" className="flex items-center justify-center">
-                Seguir comprando
+                Continue Shopping
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
@@ -113,12 +117,12 @@ export default function CheckoutSuccessPage() {
                   <span className="text-white text-xs font-bold">i</span>
                 </div>
                 <div>
-                  <h4 className="font-medium text-blue-900 mb-1">Información importante</h4>
+                  <h4 className="font-medium text-blue-900 mb-1">Important Information</h4>
                   <ul className="text-sm text-blue-800 space-y-1">
-                    <li>• Recibirás un email de confirmación en los próximos minutos</li>
-                    <li>• Podrás hacer seguimiento de tu pedido desde "Mis pedidos"</li>
-                    <li>• Si tienes alguna consulta, contáctanos por WhatsApp</li>
-                    <li>• Tu compra está protegida por la Garantía de Mercado Pago</li>
+                    <li>• You’ll receive a confirmation email in a few minutes</li>
+                    <li>• You can track your order from "My Orders"</li>
+                    <li>• If you have any questions, contact us via WhatsApp</li>
+                    <li>• Your purchase is protected by Mercado Pago Guarantee</li>
                   </ul>
                 </div>
               </div>

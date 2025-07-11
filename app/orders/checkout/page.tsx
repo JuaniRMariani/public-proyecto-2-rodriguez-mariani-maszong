@@ -1,6 +1,6 @@
 "use client"
 
-import { useContext, useEffect, useState, } from 'react'
+import { useContext, useEffect, useState, useTransition, } from 'react'
 import { CartContext } from '@/context/cart-context'
 import PaymentBrick from '@/components/mp-payment-brick'
 import { createPreferenceId } from '@/features/mercadopago/useMercadoPago'
@@ -12,8 +12,11 @@ import { Badge } from '@/components/ui/badge'
 import { Separator } from '@radix-ui/react-separator'
 import LoadingSpinner from '@/components/ui/loading-spinner'
 import LoadingOverlay from '@/components/ui/loading-overlay'
+import { useRouter } from 'next/navigation'
 
 export default function CheckoutPage() {
+  const router = useRouter()
+  const [isPending, startTransition ] = useTransition()
   const [isLoading, setIsLoading] = useState(true)
   const [isProcessingPayment, setIsProcessingPayment] = useState(false)
   const [isRedirecting, setIsRedirecting] = useState(false)
@@ -24,6 +27,13 @@ export default function CheckoutPage() {
   const shipping = subtotal >= 50 ? 0 : 10
   const tax = Math.round(subtotal * 0.21) // 21% IVA
   const total = subtotal + shipping + tax
+
+  const goToPage = (url: string) => {
+    startTransition(() => {
+      router.push(url)
+    })
+  }
+
 
   useEffect(() => {
     const createPreference = async () => {
@@ -100,7 +110,7 @@ export default function CheckoutPage() {
                 {preferenceId ? (
                     <div className="border rounded-lg bg-white">
                       <div className="text-center">
-                        <PaymentBrick preferenceId={preferenceId} setIsRedirecting={setIsRedirecting} setIsProcessingPayment={setIsProcessingPayment} />
+                        <PaymentBrick preferenceId={preferenceId} setIsRedirecting={setIsRedirecting} setIsProcessingPayment={setIsProcessingPayment} goToPage={goToPage} />
                       </div>
                     </div>
                 ) : (
@@ -229,9 +239,8 @@ export default function CheckoutPage() {
         </div>
       </div>
       <LoadingOverlay isLoading={isLoading} message="Preparing everything for your purchase..." />
-      <LoadingOverlay isLoading={isProcessingPayment} message="Almost done! Your payment is being processed…" />
+      <LoadingOverlay isLoading={isPending || isProcessingPayment} message="Almost done! Your payment is being processed…" />
       <LoadingOverlay isLoading={isRedirecting} message="Redirecting to Mercado Pago…" />
-
     </div>
   )
 }
