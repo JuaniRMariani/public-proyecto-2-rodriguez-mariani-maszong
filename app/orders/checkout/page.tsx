@@ -28,12 +28,19 @@ export default function CheckoutPage() {
   const tax = Math.round(subtotal * 0.21) // 21% IVA
   const total = subtotal + shipping + tax
 
+  const loading = isLoading || isPending || isProcessingPayment || isRedirecting
+
+  let loadingMessage = "Loading..."
+  if (isLoading) loadingMessage = "Preparing everything for your purchase..."
+  else if (isPending || isProcessingPayment) loadingMessage = "Almost done! Your payment is being processed…"
+  else if (isRedirecting) loadingMessage = "Redirecting to Mercado Pago…"
+
+
   const goToPage = (url: string) => {
     startTransition(() => {
       router.push(url)
     })
   }
-
 
   useEffect(() => {
     const createPreference = async () => {
@@ -238,9 +245,7 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
-      <LoadingOverlay isLoading={isLoading} message="Preparing everything for your purchase..." />
-      <LoadingOverlay isLoading={isPending || isProcessingPayment} message="Almost done! Your payment is being processed…" />
-      <LoadingOverlay isLoading={isRedirecting} message="Redirecting to Mercado Pago…" />
+      <LoadingOverlay isLoading={loading} message={loadingMessage} />
     </div>
   )
 }

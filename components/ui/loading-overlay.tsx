@@ -39,7 +39,7 @@ export default function LoadingOverlay({
         <Loader2 className={cn("animate-spin text-primary", sizeClasses[size])} />
         {message && (
           <p
-            className={cn("text-muted-foreground", size === "sm" ? "text-sm" : size === "lg" ? "text-lg" : "text-base")}
+            className={cn("text-foreground", size === "sm" ? "text-sm" : size === "lg" ? "text-lg" : "text-base")}
           >
             {message}
           </p>

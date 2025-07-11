@@ -4,6 +4,4 @@ export default function Loading() {
   return (
     <LoadingOverlay isLoading={true} message="Loading..." />
   )
-
-    
 }

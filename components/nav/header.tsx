@@ -50,6 +50,7 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isLoggingIn, setIsLoggingIn] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
   const [logoutDialogOpen, setLogoutDialogOpen] = useState(false);
   const [user, setUser] = useState<UserDTO | null>(null);
   const [confirmClearCart, setConfirmClearCart] = useState(false);
@@ -66,18 +67,24 @@ export default function Header() {
     fetchUser();
   }, [session?.user])
 
-  const handleRoutePush = (path: string) => {
+  const handleRoutePush = (url: string) => {
     startTransition(() => {
-      router.push(path);
+      router.push(url)
       setIsMenuOpen(false); // Close mobile menu after navigation
     })
   }
 
-
-  const goToPage = (url: string) => {
-    startTransition(() => {
-      router.push(url)
-    })
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout();
+      setLogoutDialogOpen(false);
+      handleRoutePush("/");
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
+      setIsLoggingOut(false);
+    }
   }
 
   return (
@@ -88,7 +95,7 @@ export default function Header() {
           {/* Logo */}
           <button
             className="cursor-pointer group flex items-center space-x-2 flex-shrink-0 transition-all duration-200 hover:scale-105"
-            onClick={() => goToPage("/")}
+            onClick={() => handleRoutePush("/")}
           >
             <Image
               src="/carabiner_icon.svg"
@@ -105,19 +112,19 @@ export default function Header() {
           <div className="hidden md:flex items-center space-x-4 text-sm">
             <button
               className="cursor-pointer hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
-              onClick={() => goToPage("/help")}
+              onClick={() => handleRoutePush("/help")}
             >
               Help
             </button>
             <button
               className="cursor-pointer hover:underline text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
-              onClick={() => goToPage("/contact")}
+              onClick={() => handleRoutePush("/contact")}
             >
               Contact
             </button>
             <button
               className="cursor-pointer hover:underline hidden sm:block text-gray-700 hover:text-green-600 transition-all duration-200 hover:scale-105"
-              onClick={() => goToPage("/stores")}
+              onClick={() => handleRoutePush("/stores")}
             >
               Stores 
             </button>
@@ -277,7 +284,7 @@ export default function Header() {
             <AlertDialogTitle>Are you sure you want to logout?</AlertDialogTitle>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogAction onClick={() => logout()} className="bg-green-600 hover:bg-green-700 focus:ring-green-600">
+            <AlertDialogAction onClick={handleLogout} className="bg-green-600 hover:bg-green-700 focus:ring-green-600">
               Confirm
             </AlertDialogAction>
             <AlertDialogCancel onClick={() => setLogoutDialogOpen(false)}>
@@ -303,7 +310,10 @@ export default function Header() {
         </AlertDialogContent>
       </AlertDialog>
 
-      <LoadingOverlay isLoading={isPending} message="Loading..." />
+      <LoadingOverlay
+        isLoading={isPending || isLoggingOut}
+        message={isLoggingOut ? "Logging out..." : "Loading..."}
+      />
     </header>
   )
 }
