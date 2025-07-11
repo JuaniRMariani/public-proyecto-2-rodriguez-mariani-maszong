@@ -34,16 +34,6 @@ export async function createOrder (orderData: CreateOrderPayload) {
     return orderToDTO(newOrder);
 }
 
-// export async function updateorder(id: string, orderData: UpdateOrderInput) {
-//     const requestToOrderSchema = updateOrderSchema.safeParse(orderData);
-//     if(!requestToorderSchema.success){
-//         throw new ValidationError("Error when update a order", 400);
-//     }
-//     const updatedOrder = await orderService.updateOrder(id, requestToorderSchema.data);
-    
-//     return orderToDTO(updatedOrder);
-// }
-
 export async function deleteOrder (id: string) {
     const deletedOrder = await orderService.deleteOrder(id);
     if(!deletedOrder){

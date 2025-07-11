@@ -47,6 +47,11 @@ mi-proyecto/
 - **Cloudinary**: Utilizamos Cloudinary para el manejo de imágenes y archivos estáticos, lo que nos permite una integración sencilla y eficiente con Next.js.
 - **Google OAuth**: Implementamos la autenticación con Google OAuth para una experiencia de usuario fluida y segura.
 
+### Notificaciones push
+
+Implementamos notificaciones push para mantener a los administradores informados sobre actualizaciones de productos o usuarios.
+**Importante**: Las notificaciones push funcionan solo en Chrome.
+
 ### Link de Despliegue
 
 https://climbgear.vercel.app

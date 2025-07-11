@@ -124,30 +124,6 @@ export const createOrder = async (newOrder: CreateOrderInput) => {
     });
 };
 
-// export const updateOrder = async (id: string, orderToUpdate: UpdateOrderInput) => {
-//     return await prisma.order.update({
-//         where: {id},
-//         data: {
-//             status: orderToUpdate.status,
-//             totalPrice: orderToUpdate.totalPrice,
-//             products: {
-//                 create: orderToUpdate.products.map(product => ({
-//                     product: {
-//                         connect: { id: product.productId }
-//                     },
-//                     quantity: product.quantity
-//                 }))
-//             }
-//         },
-//         include: {
-//             products: {
-//                 include: { 
-//                     product: true 
-//                 }
-//             }
-//         }
-//     })
-// }
 
 export const deleteOrder = async (id: string) => {
     return await prisma.order.delete({
