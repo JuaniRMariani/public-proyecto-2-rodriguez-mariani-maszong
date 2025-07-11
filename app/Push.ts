@@ -103,10 +103,10 @@ async function submitSubscription(subscription: PushSubscription): Promise<void>
 
 
 
-export async function sendWebPush(message: string | null): Promise<void> {
+export async function sendWebPush(title: string | null, message: string | null,): Promise<void> {
   const endPointUrl = '/api/web-push/send';
   const pushBody = {
-    title: 'Test Push',
+    title: title ?? 'Test Push Notification',
     body: message ?? 'This is a test push message',
     image: '/next.png',
     icon: 'nextjs.png',

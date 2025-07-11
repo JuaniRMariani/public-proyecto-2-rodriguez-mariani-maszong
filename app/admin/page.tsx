@@ -120,7 +120,7 @@ export default function AdminDashboard() {
       setUsers((prevUsers) => [...prevUsers, newUser])
       setShowUserForm(false)
 
-      handleNotificationPush("New User Added: "+ userData.username + " - " + userData.email)
+      handleNotificationPush("New User Added", "New user information: "+ userData.username + " - " + userData.email)
       
       toast.success("User created successfully")
     } catch (error: any) {
@@ -141,7 +141,7 @@ export default function AdminDashboard() {
       setEditingUser(null)
       setShowUserForm(false)
 
-      handleNotificationPush("User Updated: "+ userData.username + " - " + userData.email)
+      handleNotificationPush("User Updated", "This user has been updated: "+ userData.username + " - " + userData.email)
 
       toast.success("User updated successfully")
     } catch (error: any) {
@@ -156,7 +156,7 @@ export default function AdminDashboard() {
       await deleteUser(userData.id)
       setUsers((prevUsers) => prevUsers.filter((user) => user.id !== userData.id))
 
-      handleNotificationPush("User Deleted: "+ userData.username + " - " + userData.email)
+      handleNotificationPush("User Deleted", "This user has been deleted: "+ userData.username + " - " + userData.email)
 
       toast.success("User deleted successfully")
     } catch (error : any) {
@@ -176,7 +176,7 @@ export default function AdminDashboard() {
       ])
       setShowProductForm(false)
 
-      handleNotificationPush("New Product Added: "+ productData.brand + " - " + productData.name)
+      handleNotificationPush("New Product Added", "New product information: "+ productData.brand + " - " + productData.name)
 
       toast.success("Product added successfully")
     } catch (error: any) {
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
       setEditingProduct(null)
       setShowProductForm(false)
 
-      handleNotificationPush("Product Updated: "+ productData.brand + " - " + productData.name)
+      handleNotificationPush("Product Updated", "This product has been updated: "+ productData.brand + " - " + productData.name)
 
       toast.success("Product edited successfully")
     } catch (error: any) {
@@ -215,7 +215,7 @@ export default function AdminDashboard() {
       await deleteProduct(productData.id)
       setProducts(products.filter((product) => product.id !== productData.id))
 
-      handleNotificationPush("Product Deleted: "+ productData.brand + " - " + productData.name)
+      handleNotificationPush("Product Deleted", "This product has been deleted: "+ productData.brand + " - " + productData.name)
 
       toast.success("Product deleted successfully")
     } catch (error: any) {
@@ -226,7 +226,7 @@ export default function AdminDashboard() {
     }
   }
 
-  const handleNotificationPush = (message: string) => {
+  const handleNotificationPush = (title: string, message: string) => {
     if (unsupported) {
       toast.error("Web Push notifications are not supported in this browser")
       return
@@ -239,7 +239,7 @@ export default function AdminDashboard() {
       registerAndSubscribe(setSubscription)
     }
 
-    sendWebPush(message)
+    sendWebPush(title, message)
   }
 
   return (

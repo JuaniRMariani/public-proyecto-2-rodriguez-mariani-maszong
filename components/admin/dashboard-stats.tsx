@@ -115,8 +115,11 @@ export default function DashboardStats({ users, products, orders }: DashboardSta
                   <div className="text-right">
                     <p className="font-medium">${order.totalPrice}</p>
                     <Badge variant={
-                      order.status === "approved" ? "default" :
-                      "destructive"}>
+                      order.status === "approved" 
+                        ? "default" 
+                        : order.status === "pending" 
+                          ? "warning" 
+                          :"destructive"}>
                       {order.status}
                     </Badge>
                   </div>
