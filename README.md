@@ -52,6 +52,11 @@ mi-proyecto/
 Implementamos notificaciones push para mantener a los administradores informados sobre actualizaciones de productos o usuarios.
 **Importante**: Las notificaciones push funcionan solo en Chrome.
 
+### Cuenta de Administrador
+
+Username: admin
+Password: admin
+
 ### Link de Despliegue
 
 https://climbgear.vercel.app
