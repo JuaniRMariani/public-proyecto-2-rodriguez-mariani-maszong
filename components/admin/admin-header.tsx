@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, Package, ShoppingCart, TrendingUp, Users } from "lucide-react"
 
 export default function AdminHeader() {
   return (
@@ -18,6 +18,30 @@ export default function AdminHeader() {
             </Link>
             <div className="h-6 w-px bg-gray-300" />
             <h1 className="text-xl font-semibold text-gray-900">ClimbGear Admin</h1>
+            <Link href="/admin">
+              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                <TrendingUp className="h-4 w-4" />
+                Dashboard
+              </Button>
+            </Link>
+            <Link href="/admin/products">
+              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                <Package className="h-4 w-4" />
+                Products
+              </Button>
+            </Link>
+            <Link href="/admin/users">
+              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                <Users className="h-4 w-4" />
+                Users
+              </Button>
+            </Link>
+            <Link href="/admin/orders">
+              <Button variant="ghost" size="sm" className="flex items-center gap-2">
+                <ShoppingCart className="h-4 w-4" />
+                Orders
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
