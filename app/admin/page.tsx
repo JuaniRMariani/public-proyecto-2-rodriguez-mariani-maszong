@@ -7,14 +7,13 @@ import { getAllProducts } from "@/features/products/actions"
 import { getAllOrders } from "@/features/orders/actions"
 import { toast } from "sonner"
 import { OrderDTO } from "@/features/orders/types"
-import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, unsubscribe } from "../Push"
-import { Button } from "@/components/ui/button"
 import LoadingSpinner from "@/components/ui/loading-spinner"
 import { UserDTO } from "@/features/users/types"
 import { ProductDTO } from "@/features/products/types"
 
 
 export default function AdminDashboard() {
+
   const [users, setUsers] = useState<UserDTO[]>([])
   const [isLoadingUsers, setIsLoadingUsers] = useState(true)
   const [userError, setUserError] = useState<string | null>(null)
@@ -27,18 +26,6 @@ export default function AdminDashboard() {
   const [isLoadingOrders, setIsLoadingOrders] = useState(true)
   const [orderError, setOrderError] = useState(null)
 
-  const [unsupported, setUnsupported] = useState<boolean>(false);
-  const [subscription, setSubscription] = useState<PushSubscription | null>(null);
-
-  useEffect(() => {
-    const isUnsupported = notificationUnsupported();
-    setUnsupported(isUnsupported);
-    if (isUnsupported) {
-      return;
-    }
-    checkPermissionStateAndAct(setSubscription);
-  }, []);
-
 
   useEffect(() => {
     loadUsers()
@@ -50,12 +37,16 @@ export default function AdminDashboard() {
     try {
       setIsLoadingUsers(true)
       setUserError(null)
+
       const usersData = await getAllUsers()
+
       setUsers(usersData)
+
     } catch (error: any) {
       console.error("Error loading users:", error)
       setUserError(error.message || "Failed to load users")
       toast.error(error.message || "Failed to load users")
+
     } finally {
       setIsLoadingUsers(false)
     }
@@ -65,12 +56,16 @@ export default function AdminDashboard() {
     try {
       setIsLoadingProducts(true)
       setProductError(null)
+
       const productsData = await getAllProducts()
+
       setProducts(productsData)
+
     } catch (error: any) {
       console.error("Error loading products:", error)
       setProductError(error.message || "Failed to load products")
       toast.error(error.message || "Failed to load products")
+
     } finally {
       setIsLoadingProducts(false)
     }
@@ -80,17 +75,21 @@ export default function AdminDashboard() {
     try {
       setIsLoadingOrders(true)
       setOrderError(null)
+
       const ordersData = await getAllOrders()
+
       setOrders(
         ordersData.map((order: any) => ({
           ...order,
           userId: order.userId === null ? undefined : order.userId,
         }))
       );
+
     } catch (error: any) {
       console.error("Error loading orders:", error)
       setOrderError(error.message || "Failed to load orders")
       toast.error(error.message || "Failed to load orders")
+
     } finally {
       setIsLoadingOrders(false)
     }
@@ -104,35 +103,6 @@ export default function AdminDashboard() {
             <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
             <p className="text-gray-600 mt-2">Manage your ClimbGear store</p>
           </div>
-          <div className="flex flex-col items-center gap-4">
-            <Button
-              disabled={unsupported}
-              variant={
-                unsupported
-                ? 'default'
-                : subscription
-                  ? 'destructive'
-                  : 'default'
-              }
-              onClick={
-                subscription 
-                  ? () => unsubscribe(setSubscription) 
-                  : () => registerAndSubscribe(setSubscription)
-              }>
-              {unsupported
-                ? 'Notifications Unsupported'
-                : subscription
-                  ? 'Disable Notifications'
-                  : 'Allow Notifications'
-              }
-            </Button>
-              {unsupported
-                ? 'Notifications Unsupported'
-                : subscription
-                  ? 'Notifications Allowed'
-                  : 'Notifications Disabled'
-              }
-            </div>
         </div>
         
         <div className="space-y-6">

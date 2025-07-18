@@ -17,7 +17,6 @@ interface ProductsTableProps {
 }
 
 export default function ProductsTable({ products, onEdit, onDelete }: ProductsTableProps) {
-
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [productToDelete, setProductToDelete] = useState<ProductDTO | null>(null)
 
@@ -38,6 +37,11 @@ export default function ProductsTable({ products, onEdit, onDelete }: ProductsTa
     setDeleteDialogOpen(false)
     setProductToDelete(null)
   }
+
+  const handleEditClick = (product: ProductDTO) => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onEdit(product);
+  };
 
   return (
     <>
@@ -82,10 +86,7 @@ export default function ProductsTable({ products, onEdit, onDelete }: ProductsTa
                   <td className="py-3 px-4 text-sm text-muted-foreground">{product.createdAt.toLocaleDateString()}</td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                        onEdit(product)
-                        }}>
+                      <Button variant="ghost" size="sm" onClick={() => handleEditClick(product)}>
                         <Edit className="h-4 w-4" />
                       </Button>
                       <Button

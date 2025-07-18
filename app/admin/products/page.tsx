@@ -7,13 +7,16 @@ import ProductForm from "@/components/admin/product-form"
 import { getAllProducts, createProduct, updateProduct, deleteProduct } from "@/features/products/actions"
 import { toast } from "sonner"
 import { CreateProductPayload, ProductDTO, UpdateProductPayload } from "@/features/products/types"
-import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush, unsubscribe } from "../../Push"
-import { Button } from "@/components/ui/button"
+import { sendWebPush } from "../../Push"
 import LoadingSpinner from "@/components/ui/loading-spinner"
 import LoadingOverlay from "@/components/ui/loading-overlay"
+import { useContext } from "react"
+import { WebPushContext } from "@/context/web-push-context"
 
 
 export default function AdminProductDashboard() {
+  const { register, subscription, unsupported } = useContext(WebPushContext)
+
   const [deleteSomething, setDeleteSomething] = useState<string>("")
 
   const [products, setProducts] = useState<ProductDTO[]>([])
@@ -22,18 +25,6 @@ export default function AdminProductDashboard() {
 
   const [showProductForm, setShowProductForm] = useState(false)
   const [editingProduct, setEditingProduct] = useState<ProductDTO | null>(null)
-
-  const [unsupported, setUnsupported] = useState<boolean>(false);
-  const [subscription, setSubscription] = useState<PushSubscription | null>(null);
-
-  useEffect(() => {
-    const isUnsupported = notificationUnsupported();
-    setUnsupported(isUnsupported);
-    if (isUnsupported) {
-      return;
-    }
-    checkPermissionStateAndAct(setSubscription);
-  }, []);
 
 
   useEffect(() => {
@@ -124,7 +115,7 @@ export default function AdminProductDashboard() {
       return
     }
     if (!subscription ){
-      registerAndSubscribe(setSubscription)
+      register()
     }
 
     sendWebPush(title, message)
@@ -138,35 +129,6 @@ export default function AdminProductDashboard() {
             <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
             <p className="text-gray-600 mt-2">Manage your ClimbGear store</p>
           </div>
-          <div className="flex flex-col items-center gap-4">
-            <Button
-              disabled={unsupported}
-              variant={
-                unsupported
-                ? 'default'
-                : subscription
-                  ? 'destructive'
-                  : 'default'
-              }
-              onClick={
-                subscription 
-                  ? () => unsubscribe(setSubscription) 
-                  : () => registerAndSubscribe(setSubscription)
-              }>
-              {unsupported
-                ? 'Notifications Unsupported'
-                : subscription
-                  ? 'Disable Notifications'
-                  : 'Allow Notifications'
-              }
-            </Button>
-              {unsupported
-                ? 'Notifications Unsupported'
-                : subscription
-                  ? 'Notifications Allowed'
-                  : 'Notifications Disabled'
-              }
-            </div>
         </div>
 
             <div className="space-y-6">

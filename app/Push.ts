@@ -13,6 +13,7 @@ export function notificationUnsupported(): boolean {
 }
 
 export function checkPermissionStateAndAct(
+  userId: string | undefined,
   onSubscribe: (subs: PushSubscription | null) => void,
 ): void {
   const state: NotificationPermission = Notification.permission;
@@ -20,7 +21,7 @@ export function checkPermissionStateAndAct(
     case 'denied':
       break;
     case 'granted':
-      registerAndSubscribe(onSubscribe);
+      registerAndSubscribe(userId, onSubscribe);
       break;
     case 'default':
       break;
@@ -28,41 +29,52 @@ export function checkPermissionStateAndAct(
 }
 
 export async function registerAndSubscribe(
+  userId: string | undefined,
   onSubscribe: (subs: PushSubscription | null) => void,
 ): Promise<void> {
   try {
-    await navigator.serviceWorker.register(SERVICE_WORKER_FILE_PATH);
-    // Si ya existe una suscripción, la eliminamos
-    
-    await unsubscribe(onSubscribe);
+    await navigator.serviceWorker.register(SERVICE_WORKER_FILE_PATH);    
+    const registration = await navigator.serviceWorker.ready;
+    const existingSubscription = await registration.pushManager.getSubscription();
+        
+    if (!existingSubscription) 
+      await subscribe(userId, onSubscribe);
+    else 
+      onSubscribe(existingSubscription);
 
-    await subscribe(onSubscribe);
   } catch (e) {
     console.error('Failed to register service-worker: ', e);
   }
 }
 
-async function subscribe(onSubscribe: (subs: PushSubscription | null) => void): Promise<void> {
+async function subscribe(
+  userId: string | undefined,
+  onSubscribe: (subs: PushSubscription | null) => void
+): Promise<void> {
   
   try {
     const registration = await navigator.serviceWorker.ready;
     
+  const convertedKey = urlBase64ToUint8Array(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || '')
+    
     // Crear nueva suscripción con la VAPID actual
     const newSubscription = await registration.pushManager.subscribe({
       userVisibleOnly: true,
-      applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || '',
+      applicationServerKey: convertedKey,
     });
 
     console.info('Created subscription Object: ', newSubscription.toJSON());
 
-    await submitSubscription(newSubscription);
+    await submitSubscription(userId, newSubscription);
     onSubscribe(newSubscription);
   } catch (e) {
     console.error('Failed to subscribe cause of: ', e);
   }
 }
 
-export async function unsubscribe(onSubscribe: (subs: PushSubscription | null) => void): Promise<void> {
+export async function unsubscribe(
+  onSubscribe: (subs: PushSubscription | null) => void
+): Promise<void> {
     try{
         const registration = await navigator.serviceWorker.ready;
         const existingSubscription = await registration.pushManager.getSubscription();
@@ -70,6 +82,13 @@ export async function unsubscribe(onSubscribe: (subs: PushSubscription | null) =
         if (existingSubscription) {
             console.log('Unsubscribing existing push subscription...');
             await existingSubscription.unsubscribe();
+            
+            await fetch('/api/unsubscribe', {
+              method: 'POST',
+              body: JSON.stringify({ endpoint: existingSubscription.endpoint }),
+              headers: { 'Content-Type': 'application/json' },
+            });
+
             onSubscribe(null);
             console.log('Unsubscribed successfully.');
         }
@@ -79,14 +98,18 @@ export async function unsubscribe(onSubscribe: (subs: PushSubscription | null) =
     }
 }
 
-async function submitSubscription(subscription: PushSubscription): Promise<void> {
-  const endpointUrl = '/api/web-push/subscription';
+async function submitSubscription(
+  userId: string | undefined,
+  subscription: PushSubscription
+): Promise<void> {
+  const endpointUrl = '/api/subscription';
+
   const res = await fetch(endpointUrl, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ subscription }),
+    body: JSON.stringify({ userId, subscription }),
   });
   
     if (!res.ok) {
@@ -104,7 +127,12 @@ async function submitSubscription(subscription: PushSubscription): Promise<void>
 
 
 export async function sendWebPush(title: string | null, message: string | null,): Promise<void> {
-  const endPointUrl = '/api/web-push/send';
+  const endPointUrl = '/api/send';
+
+  const registration = await navigator.serviceWorker.ready;
+  const subscription = await registration.pushManager.getSubscription();
+        
+
   const pushBody = {
     title: title ?? 'Test Push Notification',
     body: message ?? 'This is a test push message',
@@ -113,14 +141,23 @@ export async function sendWebPush(title: string | null, message: string | null,)
     url: 'https://google.com',
   };
   
-  const res = await fetch(endPointUrl, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(pushBody),
-  });
+  if(subscription) {
+    const res = await fetch(endPointUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ endpoint: subscription.endpoint, pushBody}),
+    });
 
-  const result = await res.json();
-  console.log(result);
+    const result = await res.json();
+    console.log(result);
+  }
+}
+
+function urlBase64ToUint8Array(base64String: string): Uint8Array {
+  const padding = '='.repeat((4 - base64String.length % 4) % 4)
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/')
+  const rawData = atob(base64)
+  return Uint8Array.from([...rawData].map(char => char.charCodeAt(0)))
 }

@@ -3,8 +3,12 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Package, ShoppingCart, TrendingUp, Users } from "lucide-react"
+import { useContext } from "react"
+import { WebPushContext } from "@/context/web-push-context"
 
 export default function AdminHeader() {
+  const { register, unregister, subscription, unsupported } = useContext(WebPushContext)
+
   return (
     <header className="bg-white shadow-sm border-b">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -42,6 +46,29 @@ export default function AdminHeader() {
                 Orders
               </Button>
             </Link>
+          </div>
+          <div className="flex flex-col items-center gap-4">
+            <Button
+              disabled={unsupported}
+              variant={
+                unsupported
+                ? 'default'
+                : subscription
+                  ? 'destructive'
+                  : 'default'
+              }
+              onClick={
+                subscription 
+                  ? () => unregister() 
+                  : () => register()
+              }>
+              {unsupported
+                ? 'Notifications Unsupported'
+                : subscription
+                  ? 'Disable Notifications'
+                  : 'Allow Notifications'
+              }
+            </Button>
           </div>
         </div>
       </div>

@@ -38,6 +38,11 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
     setUserToDelete(null)
   }
 
+  const handleEditClick = (user: UserDTO) => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      onEdit(user);
+    };
+
   return (
     <>
     <Card>
@@ -78,10 +83,7 @@ export default function UsersTable({ users, onEdit, onDelete }: UsersTableProps)
                   <td className="py-3 px-4 text-sm text-muted-foreground">{user.createdAt.toLocaleDateString()}</td>
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="sm" onClick={() => {
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                        onEdit(user)}
-                        }>
+                      <Button variant="ghost" size="sm" onClick={() => handleEditClick(user)}>
                         <Edit className="h-4 w-4" />
                       </Button>
                       <Button

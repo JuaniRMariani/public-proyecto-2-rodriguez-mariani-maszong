@@ -1,6 +1,6 @@
+import { getSubscription } from '@/features/subscriptions/actions';
 import { NextRequest, NextResponse } from 'next/server';
 import webpush from 'web-push';
-import { readFile } from 'fs/promises';
 
 webpush.setVapidDetails(
   'mailto:santymaszong@gmail.com',
@@ -9,19 +9,21 @@ webpush.setVapidDetails(
 );
 
 export async function POST(request: NextRequest) {
-  let subscription;
+  let subscription = null;
+  const { endpoint, pushBody } = await request.json();
 
   try {
-    const data = await readFile('subscription.json', 'utf-8');
-    const parsed = JSON.parse(data);
+    const subscriptionData = await getSubscription(endpoint)
 
     subscription = {
-      endpoint: parsed.endpoint,
+      endpoint: subscriptionData?.endpoint || '',  
+      expirationTime: subscriptionData?.expirationTime ? subscriptionData.expirationTime : null,
       keys: {
-        p256dh: parsed.keys.p256dh,
-        auth: parsed.keys.auth,
+        p256dh: subscriptionData?.keys.p256dh || '',
+        auth: subscriptionData?.keys.auth || '',
       },
     };
+
   } catch (err) {
     return NextResponse.json(
       { error: 'No subscription found or invalid JSON', detail: String(err) },
@@ -37,8 +39,7 @@ export async function POST(request: NextRequest) {
   }
 
   console.log(subscription, 'subs');
-  const body = await request.json();
-  const pushPayload = JSON.stringify(body);
+  const pushPayload = JSON.stringify(pushBody);
 
   console.log("SubsPush",JSON.stringify(subscription, null, 2));
 
@@ -52,4 +53,3 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Failed to send notification', detail: error}, { status: 500 });
   }
 }
-

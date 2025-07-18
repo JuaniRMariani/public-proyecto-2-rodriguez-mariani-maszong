@@ -5,16 +5,20 @@ import UsersTable from "@/components/admin/users-table"
 import { getAllUsers, createUser, updateUser, deleteUser } from "@/features/users/actions"
 import { toast } from "sonner"
 import { CreateUserPayload, UpdateUserPayload, UserDTO } from "@/features/users/types"
-import { checkPermissionStateAndAct, notificationUnsupported, registerAndSubscribe, sendWebPush, unsubscribe } from "../../Push"
-import { Button } from "@/components/ui/button"
+import { sendWebPush } from "../../Push"
 import LoadingSpinner from "@/components/ui/loading-spinner"
 import UserCreationForm from "@/components/admin/user-creation-form"
 import UserUpdateForm from "@/components/admin/user-update-form"
 import LoadingOverlay from "@/components/ui/loading-overlay"
 import { Plus } from "lucide-react"
+import { useContext } from "react"
+import { WebPushContext } from "@/context/web-push-context"
+
 
 
 export default function AdminDashboard() {
+  const { register, subscription, unsupported } = useContext(WebPushContext)
+
   const [deleteSomething, setDeleteSomething] = useState<string>("")
 
   const [users, setUsers] = useState<UserDTO[]>([])
@@ -23,18 +27,6 @@ export default function AdminDashboard() {
 
   const [showUserForm, setShowUserForm] = useState(false)
   const [editingUser, setEditingUser] = useState<UserDTO | null>(null)
-
-  const [unsupported, setUnsupported] = useState<boolean>(false);
-  const [subscription, setSubscription] = useState<PushSubscription | null>(null);
-
-  useEffect(() => {
-    const isUnsupported = notificationUnsupported();
-    setUnsupported(isUnsupported);
-    if (isUnsupported) {
-      return;
-    }
-    checkPermissionStateAndAct(setSubscription);
-  }, []);
 
 
   useEffect(() => {
@@ -45,12 +37,16 @@ export default function AdminDashboard() {
     try {
       setIsLoadingUsers(true)
       setUserError(null)
+
       const usersData = await getAllUsers()
+
       setUsers(usersData)
+
     } catch (error: any) {
       console.error("Error loading users:", error)
       setUserError(error.message || "Failed to load users")
       toast.error(error.message || "Failed to load users")
+
     } finally {
       setIsLoadingUsers(false)
     }
@@ -121,7 +117,7 @@ export default function AdminDashboard() {
       return
     }
     if (!subscription ){
-      registerAndSubscribe(setSubscription)
+      register()
     }
 
     sendWebPush(title, message)
@@ -135,35 +131,6 @@ export default function AdminDashboard() {
             <h1 className="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
             <p className="text-gray-600 mt-2">Manage your ClimbGear store</p>
           </div>
-          <div className="flex flex-col items-center gap-4">
-            <Button
-              disabled={unsupported}
-              variant={
-                unsupported
-                ? 'default'
-                : subscription
-                  ? 'destructive'
-                  : 'default'
-              }
-              onClick={
-                subscription 
-                  ? () => unsubscribe(setSubscription) 
-                  : () => registerAndSubscribe(setSubscription)
-              }>
-              {unsupported
-                ? 'Notifications Unsupported'
-                : subscription
-                  ? 'Disable Notifications'
-                  : 'Allow Notifications'
-              }
-            </Button>
-              {unsupported
-                ? 'Notifications Unsupported'
-                : subscription
-                  ? 'Notifications Allowed'
-                  : 'Notifications Disabled'
-              }
-            </div>
         </div>
 
         <div className="space-y-6">

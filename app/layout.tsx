@@ -8,6 +8,7 @@ import { AuthProvider } from "@/context/auth-context";
 import { CartProvider } from "@/context/cart-context";
 import Footer from "@/components/nav/footer";
 import LayoutWrapper from "@/components/LayoutWrapper";
+import { WebPushProvider } from "@/context/web-push-context";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -101,10 +102,12 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-sans antialiased">
         <ClientSessionProvider>
           <AuthProvider>
-            <CartProvider>
-              <LayoutWrapper>{children}</LayoutWrapper>
-              <Footer />
-            </CartProvider>
+            <WebPushProvider>
+              <CartProvider>
+                <LayoutWrapper>{children}</LayoutWrapper>
+                <Footer />
+              </CartProvider>
+            </WebPushProvider>
           </AuthProvider>
         </ClientSessionProvider>
       </body>
