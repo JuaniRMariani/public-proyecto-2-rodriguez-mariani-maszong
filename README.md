@@ -11,30 +11,28 @@ Utilizamos `pnpm` como gestor de paquetes para una instalación más rápida y e
 **Estructura de carpetas: Feature-based Modular Architecture + Layered Structure**
 
 mi-proyecto/
-├── app/                      
-│   └── profile/
+├── app/ # Rutas principales de la aplicación (Next.js App Router)
+│   ├── profile/
 │   │   └── page.tsx
-│   ├── api/                      # Rutas API 
+│   └── api/ # Rutas API
 │       └── auth/
-│           ├── route.ts
-│
-├── features/                 # Módulos por funcionalidad
+│           └── route.ts
+├── features/ # Módulos por funcionalidad
 │   └── users/
-│       ├── components
-│       ├── hooks
-│       ├── services
-│       ├── types
-│       └── utils
-│
-├── lib/                      # Funciones generales (fetchers, helpers)
-|── components/               # Components 
-├── constants/                # Valores constantes (enums, roles, rutas)
-├── styles/                   # Estilos globales o por módulo
-├── public/                   # Archivos estáticos
-├── next.config.js            # Configuración de Next.js
-├── tsconfig.json             # Configuración de TypeScript
-└── package.json              # Dependencias
-└── tailwind.config.js        # Configuración de Tailwind CSS
+│       ├── components/
+│       ├── hooks/
+│       ├── services/
+│       ├── types/
+│       └── utils/
+├── lib/ # Funciones generales (fetchers, helpers, utilidades compartidas)
+├── components/ # Componentes de UI reutilizables (no específicos de una funcionalidad)
+├── constants/ # Valores constantes (enums, roles, rutas, etc.)
+├── styles/ # Estilos globales o por módulo (CSS, SASS, etc.)
+├── public/ # Archivos estáticos (imágenes, fuentes, etc.)
+├── next.config.js # Configuración de Next.js
+├── tsconfig.json # Configuración de TypeScript
+├── package.json # Dependencias y scripts del proyecto
+└── tailwind.config.js # Configuración de Tailwind CSS
 
 ### Decisiones de Diseño
 
