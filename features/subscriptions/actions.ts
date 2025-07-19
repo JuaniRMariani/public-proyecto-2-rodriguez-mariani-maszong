@@ -10,11 +10,7 @@ export async function getSubscription (endpoint: string){
     return subscription ? subscriptionToDTO(subscription) : null;
 }
 
-export async function createSubscription (subscriptionData: any){
-    // const requestToUserSchema = createUserSchema.safeParse(userData)
-    // if (!requestToUserSchema.success) {
-    //     throw new ValidationError(requestToUserSchema.error.message, 400);
-    // }
+export async function createSubscription (subscriptionData: any){    
     const newSubscription = await userService.createSubscription(subscriptionData);
 
     return subscriptionToDTO(newSubscription);

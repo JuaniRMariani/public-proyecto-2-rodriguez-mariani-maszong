@@ -5,7 +5,7 @@ import webpush from 'web-push';
 webpush.setVapidDetails(
   'mailto:santymaszong@gmail.com',
   process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || '',
-  process.env.NEXT_PUBLIC_VAPID_PRIVATE_KEY || '',
+  process.env.VAPID_PRIVATE_KEY || '',
 );
 
 export async function POST(request: NextRequest) {
@@ -38,14 +38,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  console.log(subscription, 'subs');
   const pushPayload = JSON.stringify(pushBody);
-
-  console.log("SubsPush",JSON.stringify(subscription, null, 2));
 
   try {
     const response = await webpush.sendNotification(subscription, pushPayload);
-    console.log("response",JSON.stringify(response, null, 2));
 
     return NextResponse.json({ success: true, response }, { status: 200 });
   } catch (error) {

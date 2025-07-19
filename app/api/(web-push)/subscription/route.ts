@@ -10,7 +10,6 @@ export async function POST(req: NextRequest) {
 
    try {
     const existing = await getSubscription(subscription.endpoint);
-    console.log("Existing USERID", userId);
     if (!existing) {
       await createSubscription({
         endpoint: subscription.endpoint,
@@ -23,7 +22,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Subscription set.' }, { status: 200 })
   } catch (error) {
     console.error(error);
-    console.log("Error to save Subscription", error);
     return NextResponse.json({ error: 'Error to save Subscription' }, { status: 500 });
   }
 }
