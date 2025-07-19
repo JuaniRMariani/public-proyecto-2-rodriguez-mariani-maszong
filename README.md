@@ -10,7 +10,7 @@ Utilizamos `pnpm` como gestor de paquetes para una instalación más rápida y e
 
 **Estructura de carpetas: Feature-based Modular Architecture + Layered Structure**
 
-mi-proyecto/
+`mi-proyecto/
 ├── app/ # Rutas principales de la aplicación (Next.js App Router)
 │   ├── profile/
 │   │   └── page.tsx
@@ -33,6 +33,7 @@ mi-proyecto/
 ├── tsconfig.json # Configuración de TypeScript
 ├── package.json # Dependencias y scripts del proyecto
 └── tailwind.config.js # Configuración de Tailwind CSS
+`
 
 ### Decisiones de Diseño
 
@@ -49,6 +50,10 @@ mi-proyecto/
 
 Implementamos notificaciones push para mantener a los administradores informados sobre actualizaciones de productos o usuarios.
 **Importante**: Las notificaciones push funcionan solo en Chrome.
+
+### IA Generativa
+
+**Gemini**: Utilizamos la API de Gemini para generar descripciones de productos automáticamente, mejorando la eficiencia en la creación de contenido.
 
 ### Cuenta de Administrador
 

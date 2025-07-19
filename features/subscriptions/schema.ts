@@ -1,5 +1,5 @@
 import z from "zod"
-import { EnumUser } from "./types"
+import { EnumUser } from "../users/types"
 
 export const createUserSchema = z.object({
     username: z
