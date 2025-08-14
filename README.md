@@ -10,7 +10,8 @@ Utilizamos `pnpm` como gestor de paquetes para una instalación más rápida y e
 
 **Estructura de carpetas: Feature-based Modular Architecture + Layered Structure**
 
-`mi-proyecto/
+```
+mi-proyecto/
 ├── app/ # Rutas principales de la aplicación (Next.js App Router)
 │   ├── profile/
 │   │   └── page.tsx
@@ -33,7 +34,7 @@ Utilizamos `pnpm` como gestor de paquetes para una instalación más rápida y e
 ├── tsconfig.json # Configuración de TypeScript
 ├── package.json # Dependencias y scripts del proyecto
 └── tailwind.config.js # Configuración de Tailwind CSS
-`
+```
 
 ### Decisiones de Diseño
 
